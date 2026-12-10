@@ -257,11 +257,11 @@
         <h3>1 · Demand forecast</h3>
         <p class="owner">Mohinuddin Shaikh · demand forecasting: method, evaluation, reproducibility</p>
         <p>The forecast works in two steps. First, it predicts <strong>total weekly units</strong> for the whole café as the average of the last 12 normal weeks. Second, it <strong>splits that total across items</strong> using each item’s average share of sales over the same 12 weeks. For weeks further ahead, each new forecast is added to the history and the average recalculated, so one rule covers any number of weeks.</p>
-        <p>The total comes first because single items are noisy: an item that sells five a week can easily sell three or eight by chance, while the café’s total is much steadier. This is <strong>top-down forecasting</strong>, and the item forecasts always add up to the total. Weeks are made comparable first: scaled to five trading days, short weeks set aside, one-off event weeks left out.</p>
+        <p>The total comes first because single items are noisy: an item selling about five a week swings about 35% by chance alone, while the café’s total swings about 6%. This is <strong>top-down forecasting</strong>, and the item forecasts always add up to the total. Weeks are made comparable first: scaled to five trading days, short weeks set aside, one-off event weeks left out.</p>
         <p>Each forecast comes with a <strong>likely range</strong> (the 5th to 95th percentile of the model’s own past errors) and a <strong>green, amber or red rating</strong> that says whether to plan from the number, from the range, or with a fixed stock level. It was tested with a <strong>walk-forward evaluation</strong>: from each past week, forecast up to 12 weeks ahead using only earlier data, then compare with what actually sold.</p>
         <div>
           <figure>
-            <div class="frame"><img src="reports/figures/forecast_workflow.png" alt="Six-step workflow: clean the sales lines, build a weekly table, forecast the total, split it across items, add a likely range from past misses, and plan using a green, amber or red rating" loading="lazy"></div>
+            <div class="frame"><img src="reports/figures/forecast_workflow.png" alt="Seven-step workflow: clean the sales lines, build a weekly table, forecast the total, split it across items, add a likely range from past misses, rate each item green, amber or red, then adjust for holidays and export to inventory" loading="lazy"></div>
             <figcaption>Fig. 8 · How the forecast is built, step by step.</figcaption>
           </figure>
           <figure style="max-width:760px">
@@ -269,6 +269,17 @@
             <figcaption>Fig. 9 · Example on synthetic data: forecast and likely range.</figcaption>
           </figure>
         </div>
+        <p><strong>Holidays.</strong> Holiday weeks follow last year’s pattern. If the café was effectively closed that week last year (2 or fewer trading days, like Thanksgiving and Christmas weeks), the forecast is scaled down to match. Otherwise one day is removed for each holiday it was closed last year. The owner can confirm planned closures or openings in the settings; no event calendar is needed, and every adjustment is listed with its reason.</p>
+        <figure style="max-width:760px">
+          <div class="frame"><img src="reports/figures/holiday_example_synthetic.png" alt="Synthetic example: weekly forecast bars from mid-November to early January, with the Thanksgiving and Christmas weeks scaled far down and the New Year week at zero" loading="lazy"></div>
+          <figcaption>Fig. 9b · Synthetic example: holiday weeks follow last year’s pattern.</figcaption>
+        </figure>
+        <p><strong>Hand-off to inventory.</strong> The forecast is exported with recipe names (week, item, forecast, low, high, rating). Hot and iced drinks are split using their sales share. The inventory model (card 2) uses <strong>daily demand = weekly forecast ÷ 7</strong> and <strong>safety stock = high − forecast</strong>.</p>
+        <p><strong>Tested on weeks it never saw.</strong> Besides the walk-forward test, the model can be frozen at a date and scored, without re-running, on every later week. That is harder than real use, where it re-runs every week.</p>
+        <figure style="max-width:760px">
+          <div class="frame"><img src="reports/figures/out_of_sample_synthetic.png" alt="Synthetic example: sales the model saw, a line where it was frozen, then eleven weeks of frozen forecast with a shaded likely range and the unseen actual sales staying inside it" loading="lazy"></div>
+          <figcaption>Fig. 9c · Synthetic example: a frozen forecast scored on 11 later weeks. Results on the real sales follow partner approval.</figcaption>
+        </figure>
         <p class="terms"><b>WAPE</b> (weighted absolute percentage error): all the units the forecast missed by, divided by all the units actually sold. 36.9% means that for every 100 items sold, the forecast was off by about 37 in total. <b>Walk-forward test:</b> we pretend to stand at many past weeks, forecast using only what was known then, and compare with what really sold. This tests the model the way it will be used.</p>
       </div>
 
@@ -379,7 +390,7 @@
       <h2>Simple beat complex</h2>
       <figure>
         <div class="frame"><img src="docs/figures/model-comparison.svg" alt="Bar chart of forecast error by model: top-down 36.9%, with yearly seasonality 36.9%, 12-week moving average 37.1%, month factors 37.5%, Holt damped trend 39.6%, seasonal blend 44.2%, XGBoost 45.7%, last week carried forward 47.2%, same week last year 56.7%" width="1000" height="480" loading="lazy"></div>
-        <figcaption>Fig. 12 · Forecast error (WAPE) by model. Draft numbers from our project paper; final results follow partner approval. Lower is better. The top-down model is the one we deliver.</figcaption>
+        <figcaption>Fig. 12 · Forecast error (WAPE) by model. Draft numbers from our project paper (14 past starting weeks, 4 weeks ahead); final results follow partner approval. Adding yearly seasonality did not help (it ties the plain model), so the simpler model is kept. Lower is better. The top-down model is the one we deliver.</figcaption>
       </figure>
       <div class="grid2" style="margin-top:12px">
         <div>
@@ -394,7 +405,7 @@
           <h3>Recommendations</h3>
           <ul class="clean">
             <li>Stock up for midweek; the weekend is the weakest stretch.</li>
-            <li>Build inventory and staffing ahead of September, the peak month.</li>
+            <li>Watch September: the busiest month so far, but with about 18 months of data not yet a confirmed yearly pattern.</li>
             <li>Plan downtime for late December to early January.</li>
             <li>Replace habit-based buying with the review and reorder rules.</li>
           </ul>
@@ -407,6 +418,7 @@
       <h2>What comes next</h2>
       <div class="grid2">
         <ul class="clean">
+          <li>Log sell-outs and pre-orders, because sales are not demand</li>
           <li>A daily model with day-of-week features</li>
           <li>Turn seasonality on once two full years of data exist</li>
           <li>Validate the inventory rules against real purchases and waste</li>
@@ -416,7 +428,7 @@
         </ul>
         <div class="card">
           <h3>Limitations</h3>
-          <p style="margin:0">Sales records show what sold, not what customers wanted when an item ran out. Seasonality needs at least two full years of data. Known events (holidays, large pre-orders) should be entered as adjustments. Custom-order history exists only from the website onward.</p>
+          <p style="margin:0">Sales records show what sold, not what customers wanted when an item ran out. Seasonality needs at least two full years of data. US holidays are now handled automatically; local events and large pre-orders are entered as event multipliers or planned closures. Custom-order history exists only from the website onward.</p>
         </div>
       </div>
     </section>

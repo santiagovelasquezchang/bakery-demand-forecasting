@@ -30,7 +30,7 @@ The forecast, each week, gives:
 
 The method is deliberately simple so the owner can understand and trust it: an average of recent weeks, split across items by their usual share. We tested it the way it would have been used, on more than 50 past weeks, each time using only the data available on that date.
 
-![Six-step workflow: clean the sales lines, build a weekly table, forecast the total, split it across items, add a likely range from past misses, and plan using a green, amber or red rating.](reports/figures/forecast_workflow.png)
+![Seven-step workflow: clean the sales lines, build a weekly table, forecast the total, split it across items, add a likely range from past misses, rate each item green, amber or red, then adjust for holidays and export to inventory.](reports/figures/forecast_workflow.png)
 
 ## 1 · The problem and why it matters
 
@@ -139,13 +139,23 @@ The scanner is a web app that turns any phone into a stock scanner. Staff scan, 
 
 The forecast works in two steps. First, it predicts **total weekly units** for the whole cafe as the average of the last 12 normal weeks. Second, it **splits that total across items** using each item's average share of sales over the same 12 weeks. For forecasts further ahead, each new week's forecast is added to the history and the average is recalculated, so one rule covers any number of weeks.
 
-We forecast the total first because single items are noisy. An item that sells five a week can easily sell three or eight by pure chance, while the total for the whole cafe is much steadier. Forecasting a total and dividing it is known as top-down forecasting (Hyndman & Athanasopoulos, 2021, ch. 11), and it has a useful side effect: the item forecasts always add up to the total.
+We forecast the total first because single items are noisy. An item selling about five a week swings about 35% from week to week by chance alone, while the total for the whole cafe swings about 6%. Forecasting a total and dividing it is known as top-down forecasting (Hyndman & Athanasopoulos, 2021, ch. 11), and it has a useful side effect: the item forecasts always add up to the total.
 
 Before forecasting, weeks are made comparable. Every week is scaled to five trading days, weeks with fewer than three trading days are set aside, and one-off event weeks are left out so they do not inflate the average for months afterwards.
 
 Each forecast comes with a **likely range**: the 5th to 95th percentile of the model's own past errors (Williams & Goodman, 1971). We tested the method with a walk-forward evaluation (Tashman, 2000): from each past week, forecast up to 12 weeks ahead using only earlier data, then compare with what actually sold.
 
 ![Synthetic example: about 30 weeks of total weekly units with a 12-week average, followed by an eight-week forecast that stays close to the recent average, with a shaded likely range around it.](reports/figures/forecast_example_synthetic.png)
+
+**Holidays.** Holiday weeks follow last year's pattern. If the cafe was effectively closed that week last year (2 or fewer trading days), the forecast is scaled to match; otherwise one day is removed for each holiday it was closed last year. The owner can list planned closures or openings in the settings file (`planned_closures`, `planned_open`, `event_multipliers`); no event calendar is needed. The code is in `src/forecasting/holidays.py`, and every adjustment is written to `holiday_plan.csv` with its reason.
+
+![Synthetic example: weekly forecast bars from mid-November to early January. The Thanksgiving and Christmas weeks are scaled far down because the made-up cafe had only one trading day in those weeks the year before, and the New Year week is zero.](reports/figures/holiday_example_synthetic.png)
+
+**Hand-off to inventory.** The forecast is also exported with recipe names (`inventory_forecast.csv`: week, item, forecast, low, high, rating), using the `inventory_name_map` setting. Drinks sold hot and iced are split using their sales share (`drink_splits`), and low and high are split the same way. The inventory model (4.2) uses **daily demand = weekly forecast ÷ 7** and **safety stock = high − forecast**. The mapping itself is written to `inventory_name_map.csv` so it can be checked.
+
+**Out-of-sample test.** Besides the walk-forward test, the model can be frozen at a date and scored, without re-running, on every later week it never saw (`--study-end`). This is harder than live use, where the forecast is re-run every week. On the synthetic data:
+
+![Synthetic example: total weekly units the model saw, a vertical line where the model was frozen, then eleven weeks of frozen forecast as a dashed line with a shaded likely range, and the unseen actual sales staying inside the range.](reports/figures/out_of_sample_synthetic.png)
 
 ### 4.2 Inventory framework: from forecast to purchase orders
 
@@ -241,19 +251,24 @@ The admin portal isn't pictured because it needs a real login and shows real cus
 
 **[placeholder: pending partner approval]** Aggregate accuracy of the method against simple rules ("same as last week", "same week last year"), how often the likely range contained the actual result, and what this means for weekly planning.
 
-<!-- TODO (team): the draft below comes from the project paper (14 rolling origins, 4-week horizon). Align it with the walk-forward evaluation in section 4.1 and confirm the numbers can be shown before the repository goes public. -->
+<!-- TODO (team): the numbers below are from the project paper's test (14 starting weeks, 4 weeks ahead). The forecasting slides use the 54-week walk-forward test (up to 12 weeks ahead): items 38.8%, store 15.9%. Pick one test and use it in the repo, poster and slides. -->
+
+*Test used below: 14 past starting weeks, forecasting 4 weeks ahead each time (project paper).*
 
 ![Bar chart of forecast error by model: top-down 36.9%, top-down with yearly seasonality 36.9%, 12-week moving average 37.1%, month factors 37.5%, Holt damped trend 39.6%, seasonal blend 44.2%, XGBoost 45.7%, last week carried forward 47.2%, same week last year 56.7%](docs/figures/model-comparison.svg)
 
+- **Yearly seasonality did not help.** The "top-down + yearly seasonality" bar ties the plain model at 36.9%, so the simpler model is kept.
 - **Simple beat complex.** Every model that tried to predict movement lost to the one that estimated the level carefully. XGBoost scored 45.7% WAPE (total units missed divided by total units sold), which we attribute to having only about 1,260 training rows for 18 series.
 - **About 10 points better than the owner's natural baseline** (47.2% for carrying last week forward) and 20 points better than "same week last year". High-volume items forecast better, at roughly 20–30% error.
 - **The day of the week is the biggest unused signal.** Wednesday sells about five times as many units as Saturday, so a daily model is the next test.
+- **Tested on weeks the model never saw** *[results pending partner approval]*. A forecast frozen in mid-August was scored on the following 11 weeks of real sales against "same as last week", for total units, walk-in revenue and single items, with the share of weeks inside the likely range and the error by planning rating (green, amber, red). The same method on synthetic data is shown in 4.1.
+- **Accuracy at the ordering level** *[pending partner approval]*: error for 4-week totals for the whole cafe and for coffee, the level at which supplies are ordered. Single items cannot get this low: chance alone puts them at 15 to 40%.
 - **The ordering site and the scanner work as prototypes** and now record custom orders and stock counts as structured data.
 
 ### Recommendations for the owners
 
 - Stock up for midweek: Wednesday is the strongest day, and the weekend is the weakest stretch.
-- Build up inventory and staffing ahead of September, the peak month.
+- Watch September: it was the busiest month in the data so far, but with about 18 months of history this is not yet a confirmed yearly pattern (harmonic F-test, p = 0.21).
 - Plan downtime or smaller orders for late December to early January, the slowest period.
 - Use the twice-weekly dairy review and reorder points instead of buying on habit, with counts from the scanner.
 
@@ -261,8 +276,9 @@ The admin portal isn't pictured because it needs a real login and shows real cus
 
 *CAP domains VI and VII · Owner: **[placeholder: owner TBD]***
 
-For the forecast: sales records show what sold, not what customers wanted when an item ran out; seasonality cannot be estimated reliably until at least two full years of data exist; known events (holidays, local events, large pre-orders) should be entered as adjustments. Custom-order history exists only from the website onward. Deployment and maintenance plan to follow.
+For the forecast: sales records show what sold, not what customers wanted when an item ran out; seasonality cannot be estimated reliably until at least two full years of data exist. US holidays are now handled automatically; local events and large pre-orders are entered as `event_multipliers` or planned closures. Custom-order history exists only from the website onward. Deployment and maintenance plan to follow.
 
+- **Sales are not demand:** log sell-outs and pre-orders so lost sales can be estimated.
 - **Daily model** with day-of-week features.
 - **Validate the inventory framework** against actual purchases and waste.
 - **Synthetic scan log** so the scanner pipeline runs end to end, then feed scans into the dashboard.
@@ -288,9 +304,24 @@ nbstripout --install                 # clears notebook outputs automatically on 
 python src/make_synthetic_data.py    # 1. create data/synthetic/sample_sales.csv
 python src/run_forecast.py           # 2. walk-forward test + next 4 weeks of forecasts
 python src/plot_figures.py           # 3. redraw the figures in reports/figures/
+
+python src/run_forecast.py --study-end 2025-08-18   # out-of-sample test on synthetic data
+python src/run_forecast.py --live                   # next weeks only, holidays applied
+python -m pytest tests                              # checks for the holiday rules
 ```
 
-`run_forecast.py` prints the error of the model and of two simple benchmarks, and how often actual sales fell inside the likely range. It writes `accuracy.csv`, `coverage.csv` and `forecast.csv` to `reports/output/` (not committed).
+`run_forecast.py` prints the error of the model and of two simple benchmarks, and how often actual sales fell inside the likely range. It writes to `reports/output/` (not committed):
+
+| File | What it holds |
+|---|---|
+| `accuracy.csv`, `coverage.csv` | walk-forward test results |
+| `forecast.csv` | next weeks per item (sales names), likely range and rating |
+| `holiday_plan.csv` | holiday factor, trading days and reason for each forecast week |
+| `inventory_forecast.csv` | the forecast with recipe names, for the inventory model |
+| `inventory_name_map.csv` | sales name → recipe name and share |
+| `out_of_sample.csv`, `out_of_sample_summary.csv` | with `--study-end`: forecast vs actual per item and week, and the three errors |
+
+With `--study-end`, the printout gives the error for total units, walk-in revenue and single items, each compared with "same as last week", plus how often actuals fell inside the likely range and the error by planning rating.
 
 To run on real data, copy `config/settings.example.json` to `data/settings.json` and point it at your files. Everything in `data/` except `data/README.md` and `data/synthetic/` is git-ignored, so real data and its settings stay on your machine.
 
@@ -334,14 +365,18 @@ bakery-demand-forecasting/
 ├── docs/figures/                project-wide figures and website screenshots
 ├── notebooks/                   [placeholder] analysis notebooks, outputs cleared
 ├── reports/
-│   └── figures/                 forecast figures
+│   ├── figures/                 forecast figures (synthetic data)
+│   └── output/                  git-ignored: forecast.csv, holiday_plan.csv, inventory_forecast.csv, ...
+├── tests/                       checks for the holiday rules (pytest)
 ├── supabase/                    website database schema, row-level security, order checks, email function
 └── src/
     ├── forecasting/             the forecasting package
     │   ├── config.py            settings and defaults
     │   ├── data_prep.py         cleaning, weekly calendar, item-by-week table
     │   ├── model.py             top-down recursive forecast
-    │   └── evaluation.py        walk-forward test and likely ranges
+    │   ├── evaluation.py        walk-forward test and likely ranges
+    │   ├── holidays.py          US holiday factors and owner overrides
+    │   └── export.py            hand-off to inventory (recipe names, hot/iced split)
     ├── make_synthetic_data.py   generates the sample dataset
     ├── run_forecast.py          runs the test and the forecast
     ├── plot_figures.py          draws the README figures
