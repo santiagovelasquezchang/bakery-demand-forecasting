@@ -287,6 +287,8 @@ For the forecast: sales records show what sold, not what customers wanted when a
 
 ## How to reproduce
 
+All environment variables, secrets, config files and file locations are listed in **[SETUP.md](SETUP.md)**, together with what is still missing.
+
 ### Forecast (Python, under a minute)
 
 <!-- Section owner: Mohinuddin Shaikh -->
@@ -354,6 +356,7 @@ Open `src/barcode_reader/index.html` and press **Sample**. No install, account o
 ```
 bakery-demand-forecasting/
 ├── README.md
+├── SETUP.md                     environment variables, file locations, setup steps, open items
 ├── index.html                   project page: this README as a web page (future GitHub Pages site)
 ├── requirements.txt             Python packages for the forecast
 ├── package.json, .env.example   ordering website tooling
