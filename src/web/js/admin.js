@@ -504,7 +504,10 @@ async function unblockRange(from, to) {
 function showTab(tab) {
   A.tab = tab;
   $$('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === tab));
-  $$('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
+  // The café tabs (one per teammate, only on pages that load js/cafe.js) share one panel; cafe.js draws the right one.
+  const cafeTab = typeof CAFE_SECTIONS !== 'undefined' && tab in CAFE_SECTIONS;
+  $$('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== (cafeTab ? 'cafe' : tab); });
+  if (cafeTab) { Cafe.section = tab; renderCafe(); }
   if (tab === 'summary') renderSummary();
   if (tab === 'catalog') renderCatalog();
 }
@@ -752,9 +755,12 @@ function askNewPassword() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   if (!sb) { showView('setup'); return; }
-  wireLogin();
   wireApp();
   wireCatalog();
+  if (typeof wireCafe === 'function') wireCafe();
+  // portal-demo.html: no login, invented data kept in this browser (js/demo-portal.js).
+  if (sb.isDemoPortal) { enterApp(); return; }
+  wireLogin();
   sb.auth.onAuthStateChange((event) => {
     if (event === 'PASSWORD_RECOVERY') setTimeout(askNewPassword, 0);
   });

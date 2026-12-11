@@ -243,7 +243,7 @@ Every order is stored with the fields in the schema in section 2, which gives th
 | ![Cake builder on the Color step with a live preview and price](docs/figures/site/3-builder.jpg) **Builder.** Seven steps; the drawing and price update with each choice. | ![Cart with deposit and a pickup calendar where blocked days are striped](docs/figures/site/4-cart.jpg) **Cart and calendar.** Grey = too soon, striped = blocked by the owner. |
 | ![Order received with an order number](docs/figures/site/5-confirm.jpg) **Order received.** Order number right away; nothing charged until the owner accepts. | ![Quote request form with photo upload](docs/figures/site/6-quote.jpg) **Quote request.** For designs the builder can't cover. |
 
-The admin portal isn't pictured because it needs a real login and shows real customer orders.
+**Portal demo.** The real admin portal needs a login and shows real customer orders, so it isn't pictured. `src/web/portal-demo.html` is a copy anyone can open: no login, a placeholder bakery name and invented customers, orders and café data, all kept in the visitor's browser. Everything works: the order calendar, accepting or declining (with a preview of the email the customer would get), blocking days, deposits, the printable summary, prices and menu, and the café tabs (forecast, purchasing, inventory, counter orders and stock). Orders sent from the demo shop in the same browser show up there, and price changes made there show up in the shop.
 
 ## 5 · Results and recommendations
 
@@ -283,7 +283,7 @@ For the forecast: sales records show what sold, not what customers wanted when a
 - **Validate the inventory framework** against actual purchases and waste.
 - **Synthetic scan log** so the scanner pipeline runs end to end, then feed scans into the dashboard.
 - **Recipe-based ingredient planning** for confirmed custom cake orders, using the website's order data.
-- **Online deposit payments** and a demo mode for the admin portal.
+- **Online deposit payments.**
 
 ## How to reproduce
 
@@ -335,7 +335,7 @@ To run on real data, copy `config/settings.example.json` to `data/settings.json`
 python3 -m http.server 8080   # from the repository folder; or, with Node.js installed: npm start
 ```
 
-Open http://localhost:8080 for the project page (`index.html`, the web version of this README). The ordering demo is at http://localhost:8080/src/web/. With the placeholder values in `src/web/js/config.js`, the site runs in **demo mode**: the catalog comes from `src/web/js/data.js`, the calendar blocks Mondays plus a few sample days, and orders are saved in your browser (open the console and run `DemoBackend.requests()` to see them).
+Open http://localhost:8080 for the project page (`index.html`, the web version of this README). The ordering demo is at http://localhost:8080/src/web/. With the placeholder values in `src/web/js/config.js`, the site runs in **demo mode**: the catalog comes from `src/web/js/data.js`, the calendar blocks Mondays plus a few sample days, and orders are saved in your browser (open the console and run `DemoBackend.requests()` to see them). The portal demo is at http://localhost:8080/src/web/portal-demo.html; it needs no login and reads those orders.
 
 To connect a real backend:
 
@@ -384,7 +384,11 @@ bakery-demand-forecasting/
     ├── run_forecast.py          runs the test and the forecast
     ├── plot_figures.py          draws the README figures
     ├── web/                     ordering website and admin portal (HTML, CSS, JavaScript; no build step)
-    │   └── js/demo-backend.js   local stand-in for the database, used in demo mode
+    │   ├── portal-demo.html     admin portal demo: no login, invented data kept in the browser
+    │   ├── js/demo-backend.js   local stand-in for the database, used in demo mode
+    │   ├── js/demo-portal.js    local stand-in for the database, used by the portal demo
+    │   ├── js/cafe.js           café tabs of the portal (forecast, purchasing, inventory, counter, stock)
+    │   └── js/cafe-sample.js, cafe-demo.js   sample café data for the portal demo
     └── barcode_reader/          [pending pull request] Inventory Capture scanner
 ```
 
