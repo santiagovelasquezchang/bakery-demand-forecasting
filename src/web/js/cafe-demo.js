@@ -41,20 +41,20 @@
       ['ING-10', 'Paper cups 12 oz', 'Packaging', 'each', 'Case of 1,000', 410, 380, 300, 'Periodic Review (P-Model)', 122],
     ].map(([id, name, group, unit, packSize, stock, needNextWeek, threshold, policy, hoursAgo]) =>
       ({ id, name, group, unit, packSize, stock, needNextWeek, threshold, policy, countedAt: ago(hoursAgo), unconverted: false }));
-    const ledger = items.map((i) => ({ at: i.countedAt, id: i.id, name: i.name, reason: 'count', order: null, note: 'Conteo de ejemplo', change: i.stock, unit: i.unit, after: i.stock }));
+    const ledger = items.map((i) => ({ at: i.countedAt, id: i.id, name: i.name, reason: 'count', order: null, note: 'Sample count', change: i.stock, unit: i.unit, after: i.stock }));
     const orders = [];
     const add = (hoursAgo, customer, type, status, lines, notes = '') => orders.push(makeOrder({ createdAt: ago(hoursAgo), customer, type, status, notes, lines }, orders.length + 1));
     add(4.2, 'Ana', 'Takeout', 'Preparing', [['Latte', 2], ['Cinnamon Roll', 1]]);
     add(3.6, '', 'Dine-in', 'Completed', [['Americano', 1], ['Beef Empanada', 2]]);
-    add(2.4, 'Luis', 'Pickup', 'New', [['Chicken Empanada', 3]], 'Recoge a las 12');
-    add(1.1, 'Sofía', 'Takeout', 'Ready', [['Capuccino', 1], ['Tres Leches slice', 1]], 'Leche de avena');
+    add(2.4, 'Luis', 'Pickup', 'New', [['Chicken Empanada', 3]], 'Picking up at noon');
+    add(1.1, 'Sofía', 'Takeout', 'Ready', [['Capuccino', 1], ['Tres Leches slice', 1]], 'Oat milk');
     return {
       menu: MENU.map(([item, category, price]) => ({ item, category, price, available: item !== 'Spring Brownie', hasRecipe: item in RECIPES })),
       items, ledger, orders, deductOn: false, deducted: [], seq: orders.length,
       products: [
-        { code: '070038000563', name: 'Leche entera 1 gal', onHand: 9, ingredientId: 'ING-1', expiry: day(2) },
-        { code: '021000658831', name: 'Queso crema 8 oz', onHand: 4, ingredientId: '', expiry: day(9) },
-        { code: 'NB-MW8LERQJ', name: 'Bocadillo de guayaba', onHand: 10, ingredientId: '', expiry: day(40) },
+        { code: '070038000563', name: 'Whole milk 1 gal', onHand: 9, ingredientId: 'ING-1', expiry: day(2) },
+        { code: '021000658831', name: 'Cream cheese 8 oz', onHand: 4, ingredientId: '', expiry: day(9) },
+        { code: 'NB-MW8LERQJ', name: 'Guava paste bar', onHand: 10, ingredientId: '', expiry: day(40) },
       ],
     };
   }
@@ -99,26 +99,17 @@
     items: db.items.map((i) => ({ ...i, low: i.threshold !== null && i.stock < i.threshold, short: i.needNextWeek !== null && i.stock < i.needNextWeek })),
   });
 
-  const PLANNER_HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
-    body{font-family:system-ui,sans-serif;margin:24px;color:#3a2a2a} h1{font-size:20px} table{border-collapse:collapse;width:100%;font-size:14px}
-    th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left} td.r,th.r{text-align:right} .tag{background:#FFF1CF;border-radius:999px;padding:2px 8px;font-size:12px}
-    </style></head><body><h1>Plan de compras (ejemplo)</h1><p>Generado con el pronóstico de la próxima semana, las recetas y las existencias.</p>
-    <table><thead><tr><th>Ingrediente</th><th class="r">Hace falta</th><th class="r">Hay</th><th class="r">Comprar</th><th>Proveedor</th></tr></thead><tbody>
-    <tr><td>Whole milk</td><td class="r">420 oz</td><td class="r">340 oz</td><td class="r"><b>1 galón</b></td><td>Kroger</td></tr>
-    <tr><td>Empanada dough discs</td><td class="r">70</td><td class="r">38</td><td class="r"><b>1 paquete</b></td><td>Restaurant Depot</td></tr>
-    <tr><td>Shredded chicken</td><td class="r">80 oz</td><td class="r">64 oz</td><td class="r"><b>1 bandeja</b></td><td>Costco</td></tr>
-    <tr><td>Whipped cream</td><td class="r">18 cups</td><td class="r">14 cups</td><td class="r"><b>1 cuarto</b> <span class="tag">vence en 10 días</span></td><td>Kroger</td></tr>
-    </tbody></table></body></html>`;
+  // Compras shows a demo copy of the planner dashboard with invented data (js/planner-demo.js).
+
 
   Object.assign(CafeSource, {
     // The demo bar at the top of portal-demo.html already says it's sample data; no banner on every café screen.
     isSample: false,
 
     async planner() {
-      return { runDate: day(0), html: PLANNER_HTML, toBuy: [
-        { name: 'Whole milk', packs: 1, unit: 'gallon' }, { name: 'Empanada dough discs', packs: 1, unit: 'pack' },
-        { name: 'Shredded chicken', packs: 1, unit: 'tray' }, { name: 'Whipped cream', packs: 1, unit: 'quart' },
-      ] };
+      const { D, html } = PlannerDemo.html();
+      const toBuy = D.orders.filter((o) => o.scenario === 'prediction').map((o) => ({ name: o.name, packs: o.packs, unit: o.pack_label }));
+      return { runDate: D.run_date, html, toBuy };
     },
 
     async inventory() {
@@ -143,7 +134,7 @@
     async counterMenu() { return { items: load().menu.filter((m) => m.available), orderTypes: ['Dine-in', 'Takeout', 'Pickup'] }; },
     async updateMenuItem(item, patch) {
       const m = load().menu.find((x) => x.item === item);
-      if (!m) return { error: 'no existe' };
+      if (!m) return { error: 'not found' };
       Object.assign(m, patch);
       save();
       return { error: null };
@@ -153,7 +144,7 @@
       return { orders: load().orders.filter((o) => o.day === d).sort((a, b) => b.createdAt.localeCompare(a.createdAt)) };
     },
     async createCounterOrder(o) {
-      if (!o.items?.length) return { error: 'el pedido está vacío' };
+      if (!o.items?.length) return { error: 'the order is empty' };
       const dup = load().orders.find((x) => x.ref && x.ref === o.ref);
       if (dup) return { data: { order: dup, duplicate: true } };
       db.seq += 1;
@@ -166,7 +157,7 @@
     },
     async setCounterStatus(id, status) {
       const o = load().orders.find((x) => x.id === id);
-      if (!o) return { error: 'no existe' };
+      if (!o) return { error: 'not found' };
       const was = o.status;
       o.status = status;
       // Automatic deduction: once per delivered order, given back if it leaves Entregado.
@@ -211,14 +202,14 @@
     },
     async invSetThreshold(id, threshold) {
       const i = load().items.find((x) => x.id === id);
-      if (!i) return { error: 'no existe' };
+      if (!i) return { error: 'not found' };
       i.threshold = threshold;
       save();
       return { error: null };
     },
     async invSetDeduct(on) { load().deductOn = Boolean(on); save(); return { error: null }; },
 
-    async importSales() { return { error: 'en la demo no se suben ventas (usa los datos de ejemplo)' }; },
+    async importSales() { return { error: "the demo doesn't upload sales (it uses the sample data)" }; },
   });
 
   window.CafeDemo = { reset() { db = seed(); save(); } };
