@@ -82,7 +82,6 @@
 
     .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .person { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
-    .person b { display: block; }
     .person span { font-size: 14px; color: var(--muted); }
     footer { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
@@ -191,7 +190,7 @@
 
       <div class="card" style="margin-top:22px">
         <h3>Data foundation: one shared database</h3>
-        <p class="owner">Sourabh Salunke · database, data cleaning and inventory layer</p>
+        <p class="owner">database, data cleaning and inventory layer</p>
         <p>The partner supplied exports as CSV files. Instead of each of us working from a different copy, they were loaded into one <strong>Supabase (PostgreSQL) database</strong> and cleaned with SQL inside it. The whole team now works from the same, consistent source, and the raw files never enter this repository.</p>
         <figure>
           <div class="frame"><img src="reports/figures/data_flow.png" alt="Data flow from partner CSV exports into a Supabase PostgreSQL database, where SQL cleaning prepares the sales, ingredients, recipes and inventory tables, which feed replenishment models, a weekly planner model and a dashboard" width="1822" height="840" loading="lazy"></div>
@@ -211,7 +210,7 @@
     <section id="capture">
       <div class="label">CAP domain III · Where our data begins</div>
       <h2>Inventory Capture: a phone scan replaces a paper count</h2>
-      <p class="owner">Abhishek Roushan · barcode scanner app</p>
+      <p class="owner">barcode scanner app</p>
       <p>Stock used to be counted on paper and typed into a sheet later, if at all. The scanner is a web app that turns any phone into a stock scanner: staff scan a product, confirm the quantity and an optional expiry date, and the scan is saved as one row, even offline. Stock data now arrives clean, timestamped and ready to plan production from.</p>
       <figure>
         <div class="frame"><img src="docs/figures/inventory-capture/flow.png" alt="Before: paper counts typed into a sheet later, if at all. Replaced by five steps: scan, read with four readers where two frames must agree, confirm quantity and expiry, save one row per scan even offline, and use it in the dashboard, API and production plan" width="1600" height="572" loading="lazy"></div>
@@ -255,7 +254,7 @@
 
       <div class="card" style="margin-top:22px">
         <h3>1 · Demand forecast</h3>
-        <p class="owner">Mohinuddin Shaikh · demand forecasting: method, evaluation, reproducibility</p>
+        <p class="owner">demand forecasting: method, evaluation, reproducibility</p>
         <p>The forecast works in two steps. First, it predicts <strong>total weekly units</strong> for the whole café as the average of the last 12 normal weeks. Second, it <strong>splits that total across items</strong> using each item’s average share of sales over the same 12 weeks. For weeks further ahead, each new forecast is added to the history and the average recalculated, so one rule covers any number of weeks.</p>
         <p>The total comes first because single items are noisy: an item selling about five a week swings about 35% by chance alone, while the café’s total swings about 6%. This is <strong>top-down forecasting</strong>, and the item forecasts always add up to the total. Weeks are made comparable first: scaled to five trading days, short weeks set aside, one-off event weeks left out.</p>
         <p>Each forecast comes with a <strong>likely range</strong> (the 5th to 95th percentile of the model’s own past errors) and a <strong>green, amber or red rating</strong> that says whether to plan from the number, from the range, or with a fixed stock level. It was tested with a <strong>walk-forward evaluation</strong>: from each past week, forecast up to 12 weeks ahead using only earlier data, then compare with what actually sold.</p>
@@ -285,7 +284,7 @@
 
       <div class="card" style="margin-top:16px">
         <h3>2 · Inventory framework: from forecast to purchase orders</h3>
-        <p class="owner">Sun Xuan · inventory models, replenishment logic and procurement pipeline</p>
+        <p class="owner">inventory models, replenishment logic and procurement pipeline</p>
         <p>The forecast says how many lattes or pastries will sell. The bakery, though, buys milk by the gallon, beans by the bag and cups by the case. This framework turns predicted sales into <strong>exact order quantities</strong>, while respecting shelf life, supplier lead times and minimum order sizes.</p>
         <figure>
           <div class="frame"><img src="docs/figures/inventory-pipeline.svg" alt="Four phases: demand ingestion reads the weekly forecast; BOM explosion multiplies it by recipe usage; each ingredient goes through its class rule; purchase orders are rounded up to whole packs and split into a supermarket list and an online order sheet" width="1000" height="330" loading="lazy"></div>
@@ -314,14 +313,14 @@
 
       <div class="card" style="margin-top:16px">
         <h3>3 · Dashboard</h3>
-        <p class="owner">Sourabh Salunke · data cleaning, dashboard and reporting</p>
+        <p class="owner">data cleaning, dashboard and reporting</p>
         <p>Planned: a dashboard on this site that shows current stock levels and the weekly order plan, reading directly from the shared database (Fig. 2b), so the owner sees what is on the shelf and what to buy in one place.</p>
         <div class="todo">Screenshot to come once the dashboard is built, using synthetic or approved data.</div>
       </div>
 
       <div class="card" style="margin-top:16px">
         <h3>4 · Online ordering system</h3>
-        <p class="owner">Santiago Velasquez · ordering website: front end, back end and admin portal</p>
+        <p class="owner">ordering website: front end, back end and admin portal</p>
         <p><strong>The problem it solves.</strong> Custom cake orders had no data at all: they arrived by calls, texts and chat messages, so details got lost, prices were worked out by hand each time, and there was no record to learn from. The website replaces those threads with one guided ordering process, and every order is saved in the same structured format (the tables in Fig. 2). That gives the business, and our forecast, a clean source of custom-order data for the first time.</p>
         <p><strong>How a customer orders.</strong></p>
         <ol class="steps">
@@ -435,14 +434,14 @@
 
     <section id="team">
       <div class="label">Team</div>
-      <h2>Who built what</h2>
+      <h2>Project roles</h2>
       <div class="team">
-        <div class="person"><b>Mohinuddin Shaikh</b><span>Demand forecasting: method, evaluation, reproducibility</span></div>
-        <div class="person"><b>Sourabh Salunke</b><span>Database, data cleaning, inventory layer, dashboard</span></div>
-        <div class="person"><b>Sun Xuan</b><span>Inventory framework, replenishment models</span></div>
-        <div class="person"><b>Santiago Velasquez</b><span>Ordering website: front end, back end, admin portal</span></div>
-        <div class="person"><b>Abhishek Roushan</b><span>Inventory Capture, barcode scanner app</span></div>
-        <div class="person"><b>Prateek Jaiswal</b><span>Faculty mentor</span></div>
+        <div class="person"><span>Demand forecasting: method, evaluation, reproducibility</span></div>
+        <div class="person"><span>Database, data cleaning, inventory layer, dashboard</span></div>
+        <div class="person"><span>Inventory framework, replenishment models</span></div>
+        <div class="person"><span>Ordering website: front end, back end, admin portal</span></div>
+        <div class="person"><span>Inventory Capture, barcode scanner app</span></div>
+        <div class="person"><span>Faculty mentor</span></div>
       </div>
       <p style="margin-top:22px;font-size:14px;color:var(--muted)">Built with Python (pandas, NumPy, SciPy, statsmodels, matplotlib), HTML/CSS/JavaScript, Supabase, and ZXing and Quagga2 for barcode reading. Code and full documentation are in the <a href="README.md">README</a>.</p>
     </section>
