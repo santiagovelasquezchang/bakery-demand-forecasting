@@ -16,11 +16,11 @@ Small food businesses rarely have a data team. Our partner, a small bakery cafe,
 
 Over one semester our team built five connected pieces:
 
-1. **A weekly demand forecast** for the cafe's best-selling items (Mohinuddin Shaikh).
-2. **Inventory Capture**, a phone scanner that replaces paper stock counts (Abhishek Roushan).
-3. **An inventory framework** that turns the forecast into shopping lists (Sun Xuan).
-4. **A dashboard** that shows the owner sales trends and what to prepare (Sourabh Salunke).
-5. **An online ordering website** with a two-factor admin portal, so custom cake orders arrive as structured data (Santiago Velasquez).
+1. **A weekly demand forecast** for the cafe's best-selling items.
+2. **Inventory Capture**, a phone scanner that replaces paper stock counts.
+3. **An inventory framework** that turns the forecast into shopping lists.
+4. **A dashboard** that shows the owner sales trends and what to prepare.
+5. **An online ordering website** with a two-factor admin portal, so custom cake orders arrive as structured data.
 
 The forecast, each week, gives:
 
@@ -34,7 +34,7 @@ The method is deliberately simple so the owner can understand and trust it: an a
 
 ## 1 · The problem and why it matters
 
-*CAP domains I and II · Owner: **[placeholder: owner TBD]***
+*CAP domains I and II*
 
 <!-- TODO (owner): rewrite in your own words, ~150–250 words. Draft taken from the paper. Intro figure from Task List #3 goes here. -->
 
@@ -52,7 +52,7 @@ We structured the work with a consulting-case approach (clarifying questions, st
 
 ## 2 · The data
 
-*CAP domain III · Owner: Sourabh Salunke (data cleaning)*
+*CAP domain III*
 
 <!-- TODO (owner): review wording with the partner. Keep it general: no raw rows, column names copied from their systems, or exact dollar figures. -->
 
@@ -72,8 +72,6 @@ Custom cake orders and stock counts were the main data gaps: one lived only in c
 ![Entity-relationship diagram with tables for customers, orders, order items, products, categories, ingredients, product ingredients and custom cake requests](docs/figures/er-diagram.webp)
 
 ### 2.1 Data Foundation: Database and Inventory Layer
-
-*Owner: Sourabh Salunke (database, data cleaning, inventory layer)*
 
 **One shared database turns the partner's raw exports into inventory data a weekly planner can use.**
 
@@ -95,8 +93,6 @@ Each ingredient follows one of three replenishment policies, chosen by how fast 
 *Limitation: ingredient costs are rough estimates until the partner supplies real figures. No partner data is stored in this repository.*
 
 ## 3 · Inventory Capture
-
-*Owner: Abhishek Roushan (scanner and Inventory Capture section)*
 
 **A phone scan replaces a paper count, so stock data arrives clean, timestamped and ready to plan production from.**
 
@@ -121,19 +117,15 @@ The scanner is a web app that turns any phone into a stock scanner. Staff scan, 
 
 **Disclosure.** We show the tool, never what it scanned. Code, setup and a demo with generated barcodes can be public; product lists, scan history, item photos, database keys and anything from the partner's shelves stay private.
 
-<!-- TODO (Abhishek): the scanner code lives in src/barcode_reader/ and docs/inventory-capture.md on the branch docs/inventory-capture. Push that branch to this repository and open the pull request so it can be reviewed and merged. -->
+<!-- TODO: the scanner code lives in src/barcode_reader/ and docs/inventory-capture.md on the branch docs/inventory-capture. Push that branch to this repository and open the pull request so it can be reviewed and merged. -->
 
 ## 4 · Approach and methodology
 
-*CAP domains IV and V · Owners: section leads below*
+*CAP domains IV and V*
 
 ![Five-step workflow: question, data, models, tools, decisions](docs/figures/methodology-workflow.svg)
 
 ### 4.1 The forecasting method
-
-<!-- Section owner: Mohinuddin Shaikh -->
-
-*Owner: Mohinuddin Shaikh (demand forecasting: method, evaluation, reproducibility)*
 
 **Weekly, item-level sales forecasts with an honest margin of error, built for a small bakery cafe that plans production by hand.**
 
@@ -158,8 +150,6 @@ Each forecast comes with a **likely range**: the 5th to 95th percentile of the m
 ![Synthetic example: total weekly units the model saw, a vertical line where the model was frozen, then eleven weeks of frozen forecast as a dashed line with a shaded likely range, and the unseen actual sales staying inside the range.](reports/figures/out_of_sample_synthetic.png)
 
 ### 4.2 Inventory framework: from forecast to purchase orders
-
-*Owner: Sun Xuan (inventory models, replenishment logic, procurement pipeline)*
 
 A lightweight, data-driven inventory framework for small food and beverage businesses such as independent cafes and bakeries. It bridges the gap between **predictive sales forecasting** and **prescriptive procurement**, translating anticipated customer demand into exact raw material order quantities while respecting real-world constraints like shelf life, minimum order quantities (MOQ) and supplier lead times.
 
@@ -189,7 +179,7 @@ A lightweight, data-driven inventory framework for small food and beverage busin
 
 **Control and waste mitigation.** New stock goes behind existing stock (first in, first out), and open dairy gets a "use-by" label. Real consumption = theoretical BOM usage + waste, so staff log closing counts and waste to keep the digital inventory aligned with physical stock.
 
-**What I did**
+**What we did**
 
 1. **Designed the relational data schema.** Built the `Raw_Material_Master` and `Recipe_BOM` from scratch, with 1:N and M:N relationships between menu items and raw materials, and standardized all units of measurement to US customary units for consistent conversion.
 2. **Structured the replenishment logic.** Researched, selected and adapted industry-standard models (ROP, P-model, visual red line) to the realities of a small cafe, including shelf-life limits and exact supplier lead times.
@@ -205,19 +195,15 @@ A lightweight, data-driven inventory framework for small food and beverage busin
 
 ### 4.3 Dashboard
 
-*Owner: Sourabh Salunke (dashboard, reporting)*
-
 **Planned.** A dashboard on the project site will show current stock levels and the weekly order plan, built on the database and inventory layer described in section 2.1. <!-- TODO (owner): add a screenshot with synthetic or approved data once it is built. -->
 
 ### 4.4 Online ordering website
-
-*Owner: Santiago Velasquez (website front end and back end, online ordering)*
 
 ![Flow diagram: the customer chooses a cake, picks an open date and sends the order; a database function checks it and saves it; the owner reviews it in the admin portal and accepts or declines; an edge function emails the customer](docs/figures/order-flow.svg)
 
 *Figure: how an order moves through the system. Top row: what the customer does. Middle: the database checks and stores it. Bottom: what the owner does.*
 
-Custom cake orders were the one part of the business with no data at all: they arrived by calls, texts and chat messages, details got lost, and prices were worked out by hand each time. I built a website, front end and back end, that replaces those threads with one guided ordering process.
+Custom cake orders were the one part of the business with no data at all: they arrived by calls, texts and chat messages, details got lost, and prices were worked out by hand each time. We built a website, front end and back end, that replaces those threads with one guided ordering process.
 
 1. **Choose a cake** in one of three ways: a ready-made cake from the shop, a cake designed in a seven-step builder (size, flavor, filling, icing, color, message, review), or a quote request for anything unusual.
 2. **See the price at every step.** The builder draws the cake as it is designed and updates the total with each choice.
@@ -247,7 +233,7 @@ Every order is stored with the fields in the schema in section 2, which gives th
 
 ## 5 · Results and recommendations
 
-*CAP domains V and VI · Owner: **[placeholder: owner TBD]***
+*CAP domains V and VI*
 
 **[placeholder: pending partner approval]** Aggregate accuracy of the method against simple rules ("same as last week", "same week last year"), how often the likely range contained the actual result, and what this means for weekly planning.
 
@@ -274,7 +260,7 @@ Every order is stored with the fields in the schema in section 2, which gives th
 
 ## 6 · Limitations and next steps
 
-*CAP domains VI and VII · Owner: **[placeholder: owner TBD]***
+*CAP domains VI and VII*
 
 For the forecast: sales records show what sold, not what customers wanted when an item ran out; seasonality cannot be estimated reliably until at least two full years of data exist. US holidays are now handled automatically; local events and large pre-orders are entered as `event_multipliers` or planned closures. Custom-order history exists only from the website onward. Deployment and maintenance plan to follow.
 
@@ -290,8 +276,6 @@ For the forecast: sales records show what sold, not what customers wanted when a
 All environment variables, secrets, config files and file locations are listed in **[SETUP.md](SETUP.md)**, together with what is still missing.
 
 ### Forecast (Python, under a minute)
-
-<!-- Section owner: Mohinuddin Shaikh -->
 
 Requires Python 3.10 or newer. Everything below runs on the synthetic sample data in under a minute.
 
@@ -349,7 +333,7 @@ To connect a real backend:
 
 ### Inventory Capture scanner
 
-Open `src/barcode_reader/index.html` and press **Sample**. No install, account or data needed. Live camera, database and admin page are placeholders until the partner approves. *(Code arrives with Abhishek's pull request.)*
+Open `src/barcode_reader/index.html` and press **Sample**. No install, account or data needed. Live camera, database and admin page are placeholders until the partner approves. *(Code arrives with the scanner pull request.)*
 
 ## Repository structure
 
@@ -398,14 +382,12 @@ Python (pandas, NumPy, SciPy, statsmodels, matplotlib), Git and GitHub. Website:
 
 ## Team
 
-| Name | Role | LinkedIn (optional) |
-|---|---|---|
-| Mohinuddin Shaikh | Demand forecasting: method, evaluation, reproducibility | |
-| Abhishek Roushan | Inventory Capture: barcode scanner app | |
-| Sun Xuan | Inventory framework: replenishment models, recipe BOM, procurement pipeline | |
-| Sourabh Salunke | Database, data cleaning, inventory layer, dashboard | |
-| Santiago Velasquez | Ordering website: front end, back end and admin portal | |
-| Prateek Jaiswal | Faculty mentor | |
+- Demand forecasting: method, evaluation, reproducibility
+- Inventory Capture: barcode scanner app
+- Inventory framework: replenishment models, recipe BOM, procurement pipeline
+- Database, data cleaning, inventory layer, dashboard
+- Ordering website: front end, back end and admin portal
+- Faculty mentor
 
 ## Literature that shaped the project
 
