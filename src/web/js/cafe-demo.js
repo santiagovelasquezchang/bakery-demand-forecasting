@@ -41,20 +41,20 @@
       ['ING-10', 'Paper cups 12 oz', 'Packaging', 'each', 'Case of 1,000', 410, 380, 300, 'Periodic Review (P-Model)', 122],
     ].map(([id, name, group, unit, packSize, stock, needNextWeek, threshold, policy, hoursAgo]) =>
       ({ id, name, group, unit, packSize, stock, needNextWeek, threshold, policy, countedAt: ago(hoursAgo), unconverted: false }));
-    const ledger = items.map((i) => ({ at: i.countedAt, id: i.id, name: i.name, reason: 'count', order: null, note: 'Conteo de ejemplo', change: i.stock, unit: i.unit, after: i.stock }));
+    const ledger = items.map((i) => ({ at: i.countedAt, id: i.id, name: i.name, reason: 'count', order: null, note: 'Sample count', change: i.stock, unit: i.unit, after: i.stock }));
     const orders = [];
     const add = (hoursAgo, customer, type, status, lines, notes = '') => orders.push(makeOrder({ createdAt: ago(hoursAgo), customer, type, status, notes, lines }, orders.length + 1));
     add(4.2, 'Ana', 'Takeout', 'Preparing', [['Latte', 2], ['Cinnamon Roll', 1]]);
     add(3.6, '', 'Dine-in', 'Completed', [['Americano', 1], ['Beef Empanada', 2]]);
-    add(2.4, 'Luis', 'Pickup', 'New', [['Chicken Empanada', 3]], 'Recoge a las 12');
-    add(1.1, 'Sofía', 'Takeout', 'Ready', [['Capuccino', 1], ['Tres Leches slice', 1]], 'Leche de avena');
+    add(2.4, 'Luis', 'Pickup', 'New', [['Chicken Empanada', 3]], 'Picking up at noon');
+    add(1.1, 'Sofía', 'Takeout', 'Ready', [['Capuccino', 1], ['Tres Leches slice', 1]], 'Oat milk');
     return {
       menu: MENU.map(([item, category, price]) => ({ item, category, price, available: item !== 'Spring Brownie', hasRecipe: item in RECIPES })),
       items, ledger, orders, deductOn: false, deducted: [], seq: orders.length,
       products: [
-        { code: '070038000563', name: 'Leche entera 1 gal', onHand: 9, ingredientId: 'ING-1', expiry: day(2) },
-        { code: '021000658831', name: 'Queso crema 8 oz', onHand: 4, ingredientId: '', expiry: day(9) },
-        { code: 'NB-MW8LERQJ', name: 'Bocadillo de guayaba', onHand: 10, ingredientId: '', expiry: day(40) },
+        { code: '070038000563', name: 'Whole milk 1 gal', onHand: 9, ingredientId: 'ING-1', expiry: day(2) },
+        { code: '021000658831', name: 'Cream cheese 8 oz', onHand: 4, ingredientId: '', expiry: day(9) },
+        { code: 'NB-MW8LERQJ', name: 'Guava paste bar', onHand: 10, ingredientId: '', expiry: day(40) },
       ],
     };
   }
@@ -134,7 +134,7 @@
     async counterMenu() { return { items: load().menu.filter((m) => m.available), orderTypes: ['Dine-in', 'Takeout', 'Pickup'] }; },
     async updateMenuItem(item, patch) {
       const m = load().menu.find((x) => x.item === item);
-      if (!m) return { error: 'no existe' };
+      if (!m) return { error: 'not found' };
       Object.assign(m, patch);
       save();
       return { error: null };
@@ -144,7 +144,7 @@
       return { orders: load().orders.filter((o) => o.day === d).sort((a, b) => b.createdAt.localeCompare(a.createdAt)) };
     },
     async createCounterOrder(o) {
-      if (!o.items?.length) return { error: 'el pedido está vacío' };
+      if (!o.items?.length) return { error: 'the order is empty' };
       const dup = load().orders.find((x) => x.ref && x.ref === o.ref);
       if (dup) return { data: { order: dup, duplicate: true } };
       db.seq += 1;
@@ -157,7 +157,7 @@
     },
     async setCounterStatus(id, status) {
       const o = load().orders.find((x) => x.id === id);
-      if (!o) return { error: 'no existe' };
+      if (!o) return { error: 'not found' };
       const was = o.status;
       o.status = status;
       // Automatic deduction: once per delivered order, given back if it leaves Entregado.
@@ -202,14 +202,14 @@
     },
     async invSetThreshold(id, threshold) {
       const i = load().items.find((x) => x.id === id);
-      if (!i) return { error: 'no existe' };
+      if (!i) return { error: 'not found' };
       i.threshold = threshold;
       save();
       return { error: null };
     },
     async invSetDeduct(on) { load().deductOn = Boolean(on); save(); return { error: null }; },
 
-    async importSales() { return { error: 'en la demo no se suben ventas (usa los datos de ejemplo)' }; },
+    async importSales() { return { error: "the demo doesn't upload sales (it uses the sample data)" }; },
   });
 
   window.CafeDemo = { reset() { db = seed(); save(); } };

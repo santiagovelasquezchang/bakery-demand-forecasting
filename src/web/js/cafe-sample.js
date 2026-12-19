@@ -60,7 +60,7 @@ const CafeSource = (() => {
       }
       return {
         last7: 6491, prev7: 6062,
-        monthLabel: new Date().toLocaleDateString('es-US', { month: 'long' }),
+        monthLabel: new Date().toLocaleDateString('en-US', { month: 'long' }),
         monthToDate: 13495, monthProjected: 26556, avgPerDay: 1057,
         weekly, monthly,
       };
@@ -76,17 +76,17 @@ const CafeSource = (() => {
       const at = (h) => new Date(Date.now() - h * 36e5).toISOString();
       return {
         scans: [
-          { at: at(1), code: '070038000563', product: 'Leche entera 1 gal', change: 6, onHand: 9 },
-          { at: at(3), code: '021000658831', product: 'Queso crema 8 oz', change: -2, onHand: 4 },
-          { at: at(20), code: 'NB-MW8LERQJ', product: 'Bocadillo de guayaba', change: 10, onHand: 10 },
+          { at: at(1), code: '070038000563', product: 'Whole milk 1 gal', change: 6, onHand: 9 },
+          { at: at(3), code: '021000658831', product: 'Cream cheese 8 oz', change: -2, onHand: 4 },
+          { at: at(20), code: 'NB-MW8LERQJ', product: 'Guava paste bar', change: 10, onHand: 10 },
         ],
         expiring: [
-          { code: '070038000563', name: 'Leche entera 1 gal', onHand: 9, expiry: addDays(t, 2) },
-          { code: '021000658831', name: 'Queso crema 8 oz', onHand: 4, expiry: addDays(t, 9) },
+          { code: '070038000563', name: 'Whole milk 1 gal', onHand: 9, expiry: addDays(t, 2) },
+          { code: '021000658831', name: 'Cream cheese 8 oz', onHand: 4, expiry: addDays(t, 9) },
         ],
         products: [
-          { code: '070038000563', name: 'Leche entera 1 gal', onHand: 9, ingredientId: '' },
-          { code: '021000658831', name: 'Queso crema 8 oz', onHand: 4, ingredientId: '' },
+          { code: '070038000563', name: 'Whole milk 1 gal', onHand: 9, ingredientId: '' },
+          { code: '021000658831', name: 'Cream cheese 8 oz', onHand: 4, ingredientId: '' },
         ],
         ingredients: [{ id: 'ING-1', name: 'Whole milk' }, { id: 'ING-2', name: 'Cream cheese' }],
         scannerUrl: '',
@@ -112,7 +112,7 @@ const CafeSource = (() => {
           { id: id(4), createdAt: at(10, 42), customer: 'Ana', type: 'Takeout', status: 'Preparing', summary: '2× Latte, 1× Cinnamon Roll', notes: '', total: 11.5 },
           { id: id(3), createdAt: at(9, 58), customer: '', type: 'Dine-in', status: 'Completed', summary: '1× Americano, 2× Beef Empanada', notes: '', total: 10.5 },
           { id: id(2), createdAt: at(9, 15), customer: 'Luis', type: 'Pickup', status: 'Cancelled', summary: '3× Arepa', notes: 'Cliente no vino', total: 7.5 },
-          { id: id(1), createdAt: at(8, 31), customer: 'Sofía', type: 'Takeout', status: 'Completed', summary: '1× Capuccino, 1× Nutella pastry', notes: 'Leche de avena', total: 8 },
+          { id: id(1), createdAt: at(8, 31), customer: 'Sofía', type: 'Takeout', status: 'Completed', summary: '1× Capuccino, 1× Nutella pastry', notes: 'Oat milk', total: 8 },
         ],
       };
     },
@@ -145,7 +145,7 @@ const CafeSource = (() => {
     async counterMenu() {
       return { items: (await this.menu()).filter((i) => i.available), orderTypes: ['Dine-in', 'Takeout', 'Pickup'] };
     },
-    async createCounterOrder() { return { error: 'es una vista previa: inicia sesión para guardar pedidos' }; },
+    async createCounterOrder() { return { error: 'this is a preview: sign in to save orders' }; },
 
     async linkProduct() { return { error: 'sample' }; },
     async updateIngredient() { return { error: 'sample' }; },
@@ -154,9 +154,9 @@ const CafeSource = (() => {
     // Cary's stock: real data only.
     async invOverview() { return null; },
     async invLedger() { return null; },
-    async invCount() { return { error: 'inicia sesión' }; },
+    async invCount() { return { error: 'sign in first' }; },
     async invSetThreshold() { return { error: 'sample' }; },
     async invSetDeduct() { return { error: 'sample' }; },
-    async importSales() { return { error: 'Inicia sesión para subir ventas.' }; },
+    async importSales() { return { error: 'Sign in to upload sales.' }; },
   };
 })();

@@ -65,7 +65,7 @@ const DemoPortal = (() => {
       quote(504, { created_at: ago(80), status: 'accepted', responded_at: ago(75), occasion: 'Birthday', servings: 40, event_date: day(5), budget: '$200', customer_name: 'Noah Park', email: 'noah.park@example.com', phone: '(555) 845-6620', description: 'Dinosaur theme for a 6-year-old, chocolate cake, green buttercream.', quoted_price: 185, deposit_paid: true, deposit_paid_at: ago(70) }),
       quote(505, { created_at: ago(20), kind: 'catering', package: 'Dessert table', occasion: 'Catering', servings: 60, event_date: day(18), budget: '$500', customer_name: 'Brightside Dental', email: 'events@example.com', phone: '(555) 300-4400', description: 'Office holiday party: mini tres leches cups, cookies and coffee for about 60 people.' }),
     ];
-    const blocked_dates = [day(15), day(16), day(17)].map((d) => ({ day: d, note: 'Vacaciones (ejemplo)', created_at: ago(200) }));
+    const blocked_dates = [day(15), day(16), day(17)].map((d) => ({ day: d, note: 'Vacation (sample)', created_at: ago(200) }));
 
     const catalog_products = DEFAULT_CATALOG.products.map((p, i) => ({ ...clone(p), active: true, sort: i + 1, updated_at: ago(300) }));
     const groups = Object.entries(OPTION_GROUPS);
@@ -266,7 +266,7 @@ const DemoPortal = (() => {
     storage: {
       from: () => ({
         async createSignedUrls() { return ok([]); },
-        async upload() { return { data: null, error: { message: 'En la demo no se guardan fotos.' } }; },
+        async upload() { return { data: null, error: { message: "The demo doesn't save photos." } }; },
         getPublicUrl: () => ok({ publicUrl: '' }),
       }),
     },

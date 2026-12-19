@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portal demo — Sample Bakery</title>
-  <meta name="description" content="Demo del portal de administración con datos de ejemplo. No necesita cuenta.">
+  <meta name="description" content="Admin portal demo with sample data. No account needed.">
   <link rel="icon" href="assets/img/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,26 +15,26 @@
 <body data-page="admin">
 
   <div class="app" data-view="app" hidden>
-    <div class="demo-bar" role="note"><span><strong>Demo, datos de ejemplo.</strong> Los clientes y pedidos son inventados y los cambios se guardan solo en este navegador. Ningún correo se envía.</span>
-      <a class="link-btn" href="index.html" target="_blank" rel="noopener">Abrir la tienda demo</a>
-      <button class="link-btn" type="button" data-demo-reset>Reiniciar demo</button></div>
+    <div class="demo-bar" role="note"><span><strong>Demo with sample data.</strong> Customers and orders are made up, and changes are saved only in this browser. No emails are sent.</span>
+      <a class="link-btn" href="index.html" target="_blank" rel="noopener">Open the demo shop</a>
+      <button class="link-btn" type="button" data-demo-reset>Reset demo</button></div>
     <header class="topbar">
       <div class="brand"><img src="assets/img/logo.svg" alt=""><span>Sample Bakery</span></div>
       <nav class="tabs" role="tablist">
-        <button role="tab" data-tab="calendar" aria-selected="true">Calendario</button>
-        <button role="tab" data-tab="orders" aria-selected="false">Órdenes <span class="count" data-count="orders"></span></button>
-        <button role="tab" data-tab="quotes" aria-selected="false">Cotizaciones <span class="count" data-count="quotes"></span></button>
-        <button role="tab" data-tab="summary" aria-selected="false">Resumen</button>
-        <button role="tab" data-tab="catalog" aria-selected="false">Precios y menú</button>
+        <button role="tab" data-tab="calendar" aria-selected="true">Calendar</button>
+        <button role="tab" data-tab="orders" aria-selected="false">Orders <span class="count" data-count="orders"></span></button>
+        <button role="tab" data-tab="quotes" aria-selected="false">Quotes <span class="count" data-count="quotes"></span></button>
+        <button role="tab" data-tab="summary" aria-selected="false">Summary</button>
+        <button role="tab" data-tab="catalog" aria-selected="false">Prices &amp; menu</button>
         <span class="tabs-sep" aria-hidden="true"></span>
-        <button role="tab" data-tab="forecast" aria-selected="false">Pronóstico</button>
-        <button role="tab" data-tab="purchasing" aria-selected="false">Compras</button>
-        <button role="tab" data-tab="stock" aria-selected="false">Inventario</button>
-        <button role="tab" data-tab="counter" aria-selected="false">Mostrador</button>
-        <button role="tab" data-tab="materials" aria-selected="false">Existencias</button>
+        <button role="tab" data-tab="forecast" aria-selected="false">Forecast</button>
+        <button role="tab" data-tab="purchasing" aria-selected="false">Purchasing</button>
+        <button role="tab" data-tab="stock" aria-selected="false">Inventory</button>
+        <button role="tab" data-tab="counter" aria-selected="false">Counter</button>
+        <button role="tab" data-tab="materials" aria-selected="false">Stock</button>
       </nav>
       <div class="topbar-right">
-        <button class="icon-btn" type="button" data-refresh title="Actualizar" aria-label="Actualizar">
+        <button class="icon-btn" type="button" data-refresh title="Refresh" aria-label="Refresh">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
         </button>
               </div>
@@ -45,16 +45,16 @@
         <div class="cal-layout">
           <div>
             <div class="cal-head">
-              <button class="icon-btn" type="button" data-month="-1" aria-label="Mes anterior">‹</button>
+              <button class="icon-btn" type="button" data-month="-1" aria-label="Previous month">‹</button>
               <h1 data-month-label></h1>
-              <button class="icon-btn" type="button" data-month="1" aria-label="Mes siguiente">›</button>
-              <button class="btn btn-outline btn-sm" type="button" data-today>Hoy</button>
+              <button class="icon-btn" type="button" data-month="1" aria-label="Next month">›</button>
+              <button class="btn btn-outline btn-sm" type="button" data-today>Today</button>
             </div>
             <div class="legend">
-              <span><i class="dot accepted"></i>Orden aceptada</span>
-              <span><i class="dot quote"></i>Cotización aceptada</span>
-              <span><i class="dot pending"></i>Pendiente de responder</span>
-              <span><i class="dot blocked"></i>Día bloqueado</span>
+              <span><i class="dot accepted"></i>Accepted order</span>
+              <span><i class="dot quote"></i>Accepted quote</span>
+              <span><i class="dot pending"></i>Awaiting reply</span>
+              <span><i class="dot blocked"></i>Blocked day</span>
             </div>
             <div class="cal-grid" data-calendar></div>
           </div>
@@ -64,8 +64,8 @@
 
       <section data-panel="orders" hidden>
         <div class="list-head">
-          <h1>Órdenes</h1>
-          <input class="input search-box" type="search" data-search="orders" placeholder="Buscar por nombre o número" aria-label="Buscar órdenes">
+          <h1>Orders</h1>
+          <input class="input search-box" type="search" data-search="orders" placeholder="Search by name or number" aria-label="Search orders">
           <div class="filters" data-filter-group="orders"></div>
         </div>
         <div class="cards" data-list="orders"></div>
@@ -73,22 +73,22 @@
 
       <section data-panel="quotes" hidden>
         <div class="list-head">
-          <h1>Cotizaciones</h1>
-          <input class="input search-box" type="search" data-search="quotes" placeholder="Buscar por nombre o número" aria-label="Buscar cotizaciones">
+          <h1>Quotes</h1>
+          <input class="input search-box" type="search" data-search="quotes" placeholder="Search by name or number" aria-label="Search quotes">
           <div class="filters" data-filter-group="quotes"></div>
         </div>
         <div class="cards" data-list="quotes"></div>
       </section>
 
       <section data-panel="summary" hidden>
-        <div class="list-head no-print"><h1>Resumen</h1></div>
+        <div class="list-head no-print"><h1>Summary</h1></div>
         <div data-summary-body></div>
       </section>
 
       <section data-panel="catalog" hidden>
         <div class="list-head">
-          <h1>Precios y menú</h1>
-          <div class="filters" data-cat-tabs role="group" aria-label="Secciones del menú"></div>
+          <h1>Prices &amp; menu</h1>
+          <div class="filters" data-cat-tabs role="group" aria-label="Menu sections"></div>
         </div>
         <div data-cat-body></div>
       </section>
@@ -96,7 +96,7 @@
       <section data-panel="cafe" hidden>
         <div class="list-head">
           <div><h1 data-cafe-title>Café</h1><p class="muted cafe-about" data-cafe-about></p></div>
-          <div class="filters" data-cafe-tabs role="group" aria-label="Partes de esta sección"></div>
+          <div class="filters" data-cafe-tabs role="group" aria-label="Parts of this section"></div>
         </div>
         <div data-cafe-body></div>
       </section>
@@ -123,7 +123,7 @@
   <script src="js/admin.js"></script>
   <script>
     document.querySelector('[data-demo-reset]').addEventListener('click', async () => {
-      if (!confirm('¿Volver a los datos de ejemplo del principio? Se borran los cambios que hiciste en esta demo.')) return;
+      if (!confirm('Go back to the original sample data? This erases the changes you made in this demo.')) return;
       DemoPortal.reset();
       CafeDemo.reset();
       location.reload();

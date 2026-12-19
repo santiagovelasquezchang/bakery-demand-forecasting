@@ -39,7 +39,7 @@ def main() -> None:
     html = re.sub(r'<link rel="stylesheet" href="(css/[^"]+)">', css, html)
     html = re.sub(r'<script src="(js/[^"]+)"></script>', js, html)
     # The demo shop is a separate set of pages, so the single file has no link to it.
-    html = re.sub(r'\s*<a class="link-btn" href="index.html"[^>]*>Abrir la tienda demo</a>', "", html)
+    html = re.sub(r'\s*<a class="link-btn" href="index.html"[^>]*>Open the demo shop</a>', "", html)
     html = inline_images(html)
 
     # Check the page's own markup (template strings inside scripts build links at run time).

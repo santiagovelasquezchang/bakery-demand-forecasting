@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portal demo — Sample Bakery</title>
-  <meta name="description" content="Demo del portal de administración con datos de ejemplo. No necesita cuenta.">
+  <meta name="description" content="Admin portal demo with sample data. No account needed.">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiNBMzFCM0IiLz48cmVjdCB4PSIxNiIgeT0iMzAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNGRkZCRjMiLz48cmVjdCB4PSIyMiIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiNGN0Q5REYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjQzlBMjRCIi8+PC9zdmc+Cg==">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -803,25 +803,25 @@ body[data-page="admin"] { background: var(--cream-50); }
 <body data-page="admin">
 
   <div class="app" data-view="app" hidden>
-    <div class="demo-bar" role="note"><span><strong>Demo, datos de ejemplo.</strong> Los clientes y pedidos son inventados y los cambios se guardan solo en este navegador. Ningún correo se envía.</span>
-      <button class="link-btn" type="button" data-demo-reset>Reiniciar demo</button></div>
+    <div class="demo-bar" role="note"><span><strong>Demo with sample data.</strong> Customers and orders are made up, and changes are saved only in this browser. No emails are sent.</span>
+      <button class="link-btn" type="button" data-demo-reset>Reset demo</button></div>
     <header class="topbar">
       <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiNBMzFCM0IiLz48cmVjdCB4PSIxNiIgeT0iMzAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNGRkZCRjMiLz48cmVjdCB4PSIyMiIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiNGN0Q5REYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjQzlBMjRCIi8+PC9zdmc+Cg==" alt=""><span>Sample Bakery</span></div>
       <nav class="tabs" role="tablist">
-        <button role="tab" data-tab="calendar" aria-selected="true">Calendario</button>
-        <button role="tab" data-tab="orders" aria-selected="false">Órdenes <span class="count" data-count="orders"></span></button>
-        <button role="tab" data-tab="quotes" aria-selected="false">Cotizaciones <span class="count" data-count="quotes"></span></button>
-        <button role="tab" data-tab="summary" aria-selected="false">Resumen</button>
-        <button role="tab" data-tab="catalog" aria-selected="false">Precios y menú</button>
+        <button role="tab" data-tab="calendar" aria-selected="true">Calendar</button>
+        <button role="tab" data-tab="orders" aria-selected="false">Orders <span class="count" data-count="orders"></span></button>
+        <button role="tab" data-tab="quotes" aria-selected="false">Quotes <span class="count" data-count="quotes"></span></button>
+        <button role="tab" data-tab="summary" aria-selected="false">Summary</button>
+        <button role="tab" data-tab="catalog" aria-selected="false">Prices &amp; menu</button>
         <span class="tabs-sep" aria-hidden="true"></span>
-        <button role="tab" data-tab="forecast" aria-selected="false">Pronóstico</button>
-        <button role="tab" data-tab="purchasing" aria-selected="false">Compras</button>
-        <button role="tab" data-tab="stock" aria-selected="false">Inventario</button>
-        <button role="tab" data-tab="counter" aria-selected="false">Mostrador</button>
-        <button role="tab" data-tab="materials" aria-selected="false">Existencias</button>
+        <button role="tab" data-tab="forecast" aria-selected="false">Forecast</button>
+        <button role="tab" data-tab="purchasing" aria-selected="false">Purchasing</button>
+        <button role="tab" data-tab="stock" aria-selected="false">Inventory</button>
+        <button role="tab" data-tab="counter" aria-selected="false">Counter</button>
+        <button role="tab" data-tab="materials" aria-selected="false">Stock</button>
       </nav>
       <div class="topbar-right">
-        <button class="icon-btn" type="button" data-refresh title="Actualizar" aria-label="Actualizar">
+        <button class="icon-btn" type="button" data-refresh title="Refresh" aria-label="Refresh">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
         </button>
               </div>
@@ -832,16 +832,16 @@ body[data-page="admin"] { background: var(--cream-50); }
         <div class="cal-layout">
           <div>
             <div class="cal-head">
-              <button class="icon-btn" type="button" data-month="-1" aria-label="Mes anterior">‹</button>
+              <button class="icon-btn" type="button" data-month="-1" aria-label="Previous month">‹</button>
               <h1 data-month-label></h1>
-              <button class="icon-btn" type="button" data-month="1" aria-label="Mes siguiente">›</button>
-              <button class="btn btn-outline btn-sm" type="button" data-today>Hoy</button>
+              <button class="icon-btn" type="button" data-month="1" aria-label="Next month">›</button>
+              <button class="btn btn-outline btn-sm" type="button" data-today>Today</button>
             </div>
             <div class="legend">
-              <span><i class="dot accepted"></i>Orden aceptada</span>
-              <span><i class="dot quote"></i>Cotización aceptada</span>
-              <span><i class="dot pending"></i>Pendiente de responder</span>
-              <span><i class="dot blocked"></i>Día bloqueado</span>
+              <span><i class="dot accepted"></i>Accepted order</span>
+              <span><i class="dot quote"></i>Accepted quote</span>
+              <span><i class="dot pending"></i>Awaiting reply</span>
+              <span><i class="dot blocked"></i>Blocked day</span>
             </div>
             <div class="cal-grid" data-calendar></div>
           </div>
@@ -851,8 +851,8 @@ body[data-page="admin"] { background: var(--cream-50); }
 
       <section data-panel="orders" hidden>
         <div class="list-head">
-          <h1>Órdenes</h1>
-          <input class="input search-box" type="search" data-search="orders" placeholder="Buscar por nombre o número" aria-label="Buscar órdenes">
+          <h1>Orders</h1>
+          <input class="input search-box" type="search" data-search="orders" placeholder="Search by name or number" aria-label="Search orders">
           <div class="filters" data-filter-group="orders"></div>
         </div>
         <div class="cards" data-list="orders"></div>
@@ -860,22 +860,22 @@ body[data-page="admin"] { background: var(--cream-50); }
 
       <section data-panel="quotes" hidden>
         <div class="list-head">
-          <h1>Cotizaciones</h1>
-          <input class="input search-box" type="search" data-search="quotes" placeholder="Buscar por nombre o número" aria-label="Buscar cotizaciones">
+          <h1>Quotes</h1>
+          <input class="input search-box" type="search" data-search="quotes" placeholder="Search by name or number" aria-label="Search quotes">
           <div class="filters" data-filter-group="quotes"></div>
         </div>
         <div class="cards" data-list="quotes"></div>
       </section>
 
       <section data-panel="summary" hidden>
-        <div class="list-head no-print"><h1>Resumen</h1></div>
+        <div class="list-head no-print"><h1>Summary</h1></div>
         <div data-summary-body></div>
       </section>
 
       <section data-panel="catalog" hidden>
         <div class="list-head">
-          <h1>Precios y menú</h1>
-          <div class="filters" data-cat-tabs role="group" aria-label="Secciones del menú"></div>
+          <h1>Prices &amp; menu</h1>
+          <div class="filters" data-cat-tabs role="group" aria-label="Menu sections"></div>
         </div>
         <div data-cat-body></div>
       </section>
@@ -883,7 +883,7 @@ body[data-page="admin"] { background: var(--cream-50); }
       <section data-panel="cafe" hidden>
         <div class="list-head">
           <div><h1 data-cafe-title>Café</h1><p class="muted cafe-about" data-cafe-about></p></div>
-          <div class="filters" data-cafe-tabs role="group" aria-label="Partes de esta sección"></div>
+          <div class="filters" data-cafe-tabs role="group" aria-label="Parts of this section"></div>
         </div>
         <div data-cafe-body></div>
       </section>
@@ -1134,7 +1134,7 @@ const DemoPortal = (() => {
       quote(504, { created_at: ago(80), status: 'accepted', responded_at: ago(75), occasion: 'Birthday', servings: 40, event_date: day(5), budget: '$200', customer_name: 'Noah Park', email: 'noah.park@example.com', phone: '(555) 845-6620', description: 'Dinosaur theme for a 6-year-old, chocolate cake, green buttercream.', quoted_price: 185, deposit_paid: true, deposit_paid_at: ago(70) }),
       quote(505, { created_at: ago(20), kind: 'catering', package: 'Dessert table', occasion: 'Catering', servings: 60, event_date: day(18), budget: '$500', customer_name: 'Brightside Dental', email: 'events@example.com', phone: '(555) 300-4400', description: 'Office holiday party: mini tres leches cups, cookies and coffee for about 60 people.' }),
     ];
-    const blocked_dates = [day(15), day(16), day(17)].map((d) => ({ day: d, note: 'Vacaciones (ejemplo)', created_at: ago(200) }));
+    const blocked_dates = [day(15), day(16), day(17)].map((d) => ({ day: d, note: 'Vacation (sample)', created_at: ago(200) }));
 
     const catalog_products = DEFAULT_CATALOG.products.map((p, i) => ({ ...clone(p), active: true, sort: i + 1, updated_at: ago(300) }));
     const groups = Object.entries(OPTION_GROUPS);
@@ -1335,7 +1335,7 @@ const DemoPortal = (() => {
     storage: {
       from: () => ({
         async createSignedUrls() { return ok([]); },
-        async upload() { return { data: null, error: { message: 'En la demo no se guardan fotos.' } }; },
+        async upload() { return { data: null, error: { message: "The demo doesn't save photos." } }; },
         getPublicUrl: () => ok({ publicUrl: '' }),
       }),
     },
@@ -2471,19 +2471,19 @@ function initBuilder() {
 
 </script>
   <script>
-// "Precios y menú" tab: the baker edits ready-made cakes, Custom Cake Builder options and site settings.
+// "Prices & menu" tab: the baker edits ready-made cakes, Custom Cake Builder options and site settings.
 // Everything saves straight to Supabase; the public site reads it on the next page load.
 const Cat = { view: 'products', loaded: false, products: [], options: [], settings: {} };
 
 const OPTION_SECTIONS = [
-  { grp: 'size', title: 'Tamaños', help: 'Precio base según el tamaño. En "Medidas" escribe el diámetro de cada piso en pulgadas, de abajo hacia arriba (ej. 10, 8, 6); con eso calculamos las porciones.', priceLabel: 'Precio', tiers: true },
-  { grp: 'flavor', title: 'Sabores de bizcocho', help: 'Precio extra por cada piso con ese sabor. Deja $0 si está incluido.', priceLabel: 'Extra por piso' },
-  { grp: 'filling', title: 'Rellenos', help: 'Precio extra por cada piso.', priceLabel: 'Extra por piso', detail: 'Descripción corta' },
-  { grp: 'style', title: 'Decoración', help: 'Precio extra por cada piso. "Dibujo" es cómo se ve en la vista previa del pastel.', priceLabel: 'Extra por piso', detail: 'Descripción corta', looks: { smooth: 'Liso', naked: 'Semi-desnudo', vintage: 'Vintage', drip: 'Con chorreado', fruit: 'Fruta y flores', floral: 'Flores de crema' } },
-  { grp: 'color', title: 'Colores', help: 'Color principal del pastel.', priceLabel: 'Extra', hex: true },
-  { grp: 'accent', title: 'Detalles metálicos', help: 'Dorado, plateado, etc. Se cobra una vez por pastel.', priceLabel: 'Extra', hex: true },
-  { grp: 'topper', title: 'Toppers', help: 'Se cobra una vez por pastel.', priceLabel: 'Extra', detail: 'Descripción corta', looks: { none: 'Ninguno', hbd: 'Happy Birthday', numbers: 'Velas de número', name: 'Nombre', flowers: 'Flores' } },
-  { grp: 'shape', title: 'Formas', help: 'Precio extra por la forma.', priceLabel: 'Extra' },
+  { grp: 'size', title: 'Sizes', help: 'Base price by size. In "Diameters" type each tier\'s diameter in inches, bottom to top (e.g. 10, 8, 6); that\'s how servings are worked out.', priceLabel: 'Price', tiers: true },
+  { grp: 'flavor', title: 'Cake flavors', help: 'Extra price for each tier in that flavor. Leave $0 if it\'s included.', priceLabel: 'Extra per tier' },
+  { grp: 'filling', title: 'Fillings', help: 'Extra price for each tier.', priceLabel: 'Extra per tier', detail: 'Short description' },
+  { grp: 'style', title: 'Decoration', help: 'Extra price for each tier. "Drawing" is how it looks in the cake preview.', priceLabel: 'Extra per tier', detail: 'Short description', looks: { smooth: 'Smooth', naked: 'Semi-naked', vintage: 'Vintage', drip: 'Drip', fruit: 'Fruit & flowers', floral: 'Buttercream flowers' } },
+  { grp: 'color', title: 'Colors', help: 'Main color of the cake.', priceLabel: 'Extra', hex: true },
+  { grp: 'accent', title: 'Metallic accents', help: 'Gold, silver, etc. Charged once per cake.', priceLabel: 'Extra', hex: true },
+  { grp: 'topper', title: 'Toppers', help: 'Charged once per cake.', priceLabel: 'Extra', detail: 'Short description', looks: { none: 'None', hbd: 'Happy Birthday', numbers: 'Number candles', name: 'Name', flowers: 'Flowers' } },
+  { grp: 'shape', title: 'Shapes', help: 'Extra price for the shape.', priceLabel: 'Extra' },
 ];
 
 const slugify = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'item';
@@ -2496,7 +2496,7 @@ const priceVal = (v) => {
   const n = Number(v);
   return Number.isFinite(n) && n >= 0 && n < 10000 ? Math.round(n * 100) / 100 : null;
 };
-const saved = (extra = '') => { toast(`Guardado${extra}. Ya se ve en la página web.`); loadCatalog(); };
+const saved = (extra = '') => { toast(`Saved${extra}. It already shows on the website.`); loadCatalog(); };
 
 async function catLoad() {
   const [p, o, s] = await Promise.all([
@@ -2504,7 +2504,7 @@ async function catLoad() {
     sb.from('builder_options').select('*').order('sort').order('label'),
     sb.from('site_settings').select('*'),
   ]);
-  if (p.error || o.error || s.error) { toast('No se pudo cargar el menú.'); return false; }
+  if (p.error || o.error || s.error) { toast("Couldn't load the menu."); return false; }
   Cat.products = p.data;
   Cat.options = o.data;
   Cat.settings = Object.fromEntries(s.data.map((r) => [r.key, r.value]));
@@ -2513,26 +2513,26 @@ async function catLoad() {
 }
 
 async function renderCatalog() {
-  const views = [['products', 'Pasteles listos'], ['builder', 'Pastel personalizado'], ['settings', 'Ajustes del sitio']];
+  const views = [['products', 'Ready-made cakes'], ['builder', 'Custom cake'], ['settings', 'Site settings']];
   $('[data-cat-tabs]').innerHTML = views.map(([id, label]) =>
     `<button type="button" class="filter" data-cat-view="${id}" aria-pressed="${Cat.view === id}">${label}</button>`).join('');
   const body = $('[data-cat-body]');
   if (!Cat.loaded) {
-    body.innerHTML = '<div class="empty-list">Cargando menú…</div>';
-    if (!(await catLoad())) { body.innerHTML = '<div class="empty-list">No se pudo cargar el menú.</div>'; return; }
+    body.innerHTML = '<div class="empty-list">Loading menu…</div>';
+    if (!(await catLoad())) { body.innerHTML = '<div class="empty-list">Couldn\'t load the menu.</div>'; return; }
   }
   const open = $$('.opt-section[open] [data-opt-add]', body).map((f) => f.dataset.optAdd);
   body.innerHTML = { products: catProductsView, builder: catBuilderView, settings: catSettingsView }[Cat.view]();
   open.forEach((g) => { const d = body.querySelector(`[data-opt-add="${g}"]`)?.closest('details'); if (d) d.open = true; });
 }
 
-/* ---------- Pasteles listos ---------- */
+/* ---------- Ready-made cakes ---------- */
 
 function catProductsView() {
   return `
     <div class="cat-intro">
-      <p>Estos son los pasteles que los clientes pueden pedir directo en la tienda. <a class="link-arrow" href="shop.html" target="_blank" rel="noopener">Ver la tienda →</a></p>
-      <button class="btn btn-primary" type="button" data-prod-new>+ Agregar pastel</button>
+      <p>These are the cakes customers can order straight from the shop. <a class="link-arrow" href="shop.html" target="_blank" rel="noopener">See the shop →</a></p>
+      <button class="btn btn-primary" type="button" data-prod-new>+ Add cake</button>
     </div>
     <div class="prod-list">
       ${Cat.products.map((p, i) => {
@@ -2542,25 +2542,25 @@ function catProductsView() {
           <div class="prod-main">
             <h3>${escapeHtml(p.name)}</h3>
             <div class="meta">${p.sizes.map((s) => `${escapeHtml(s.label)}: <strong>${money(s.price)}</strong>`).join(' · ')}</div>
-            ${p.active ? '' : '<span class="badge declined" style="margin-top:6px;display:inline-block">Oculto en la web</span>'}
+            ${p.active ? '' : '<span class="badge declined" style="margin-top:6px;display:inline-block">Hidden on the website</span>'}
           </div>
           <div class="prod-actions">
-            <label class="switch" title="Visible en la web"><input type="checkbox" data-prod-active="${p.id}"${p.active ? ' checked' : ''}><span></span><em>Visible</em></label>
-            <button class="icon-btn" type="button" data-prod-move="${p.id}:-1" aria-label="Subir"${i === 0 ? ' disabled' : ''}>↑</button>
-            <button class="icon-btn" type="button" data-prod-move="${p.id}:1" aria-label="Bajar"${i === Cat.products.length - 1 ? ' disabled' : ''}>↓</button>
-            <button class="btn btn-outline btn-sm" type="button" data-prod-edit="${p.id}">Editar</button>
+            <label class="switch" title="Visible on the website"><input type="checkbox" data-prod-active="${p.id}"${p.active ? ' checked' : ''}><span></span><em>Visible</em></label>
+            <button class="icon-btn" type="button" data-prod-move="${p.id}:-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}>↑</button>
+            <button class="icon-btn" type="button" data-prod-move="${p.id}:1" aria-label="Move down"${i === Cat.products.length - 1 ? ' disabled' : ''}>↓</button>
+            <button class="btn btn-outline btn-sm" type="button" data-prod-edit="${p.id}">Edit</button>
           </div>
-          <span class="sr-only">Desde ${money(from)}</span>
+          <span class="sr-only">From ${money(from)}</span>
         </article>`;
-      }).join('') || '<div class="empty-list">Aún no hay pasteles. Agrega el primero.</div>'}
+      }).join('') || '<div class="empty-list">No cakes yet. Add the first one.</div>'}
     </div>`;
 }
 
 function sizeRow(s) {
   return `<div class="size-row" data-size-row data-size-id="${escapeHtml(s.id)}">
-    <input class="input" name="size_label" value="${escapeHtml(s.label)}" placeholder='ej. 8" · serves 20–24' maxlength="60" required aria-label="Tamaño">
-    <div class="money-input"><span>$</span><input class="input" name="size_price" type="number" min="0" step="0.01" value="${s.price ?? ''}" required aria-label="Precio"></div>
-    <button class="remove" type="button" data-size-del aria-label="Quitar tamaño">Quitar</button>
+    <input class="input" name="size_label" value="${escapeHtml(s.label)}" placeholder='e.g. 8" · serves 20–24' maxlength="60" required aria-label="Size">
+    <div class="money-input"><span>$</span><input class="input" name="size_price" type="number" min="0" step="0.01" value="${s.price ?? ''}" required aria-label="Price"></div>
+    <button class="remove" type="button" data-size-del aria-label="Remove size">Remove</button>
   </div>`;
 }
 
@@ -2568,46 +2568,46 @@ function openProductEditor(p) {
   const isNew = !p;
   p = p || { name: '', tag: '', description: '', image_url: null, sizes: [{ id: 's1', label: '', price: '' }], flavors: [], active: true };
   openModal(`
-    <h2>${isNew ? 'Nuevo pastel' : 'Editar pastel'}</h2>
-    <p class="muted" style="font-size:14px">Escríbelo como quieres que lo lean los clientes (la página está en inglés).</p>
-    <div class="field" style="margin-top:16px"><label for="p-name">Nombre</label><input class="input" id="p-name" name="name" value="${escapeHtml(p.name)}" maxlength="80" required></div>
-    <div class="field"><label for="p-tag">Etiqueta corta <span class="muted" style="font-weight:400">(opcional, ej. Fresh &amp; Floral)</span></label><input class="input" id="p-tag" name="tag" value="${escapeHtml(p.tag || '')}" maxlength="40"></div>
-    <div class="field"><label for="p-desc">Descripción</label><textarea class="textarea" id="p-desc" name="description" maxlength="600" style="min-height:90px">${escapeHtml(p.description || '')}</textarea></div>
+    <h2>${isNew ? 'New cake' : 'Edit cake'}</h2>
+    <p class="muted" style="font-size:14px">Write it the way you want customers to read it.</p>
+    <div class="field" style="margin-top:16px"><label for="p-name">Name</label><input class="input" id="p-name" name="name" value="${escapeHtml(p.name)}" maxlength="80" required></div>
+    <div class="field"><label for="p-tag">Short tag <span class="muted" style="font-weight:400">(optional, e.g. Fresh &amp; Floral)</span></label><input class="input" id="p-tag" name="tag" value="${escapeHtml(p.tag || '')}" maxlength="40"></div>
+    <div class="field"><label for="p-desc">Description</label><textarea class="textarea" id="p-desc" name="description" maxlength="600" style="min-height:90px">${escapeHtml(p.description || '')}</textarea></div>
     <div class="field">
-      <span class="label">Foto</span>
+      <span class="label">Photo</span>
       <div class="photo-pick">
-        <div class="prod-thumb" data-photo-preview>${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="">` : '<span class="muted" style="font-size:12px">Sin foto</span>'}</div>
-        <label class="btn btn-outline btn-sm">Subir foto<input type="file" accept="image/jpeg,image/png,image/webp" data-photo-file hidden></label>
-        ${p.image_url ? '<button class="link-btn" type="button" data-photo-clear>Quitar foto</button>' : ''}
+        <div class="prod-thumb" data-photo-preview>${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="">` : '<span class="muted" style="font-size:12px">No photo</span>'}</div>
+        <label class="btn btn-outline btn-sm">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" data-photo-file hidden></label>
+        ${p.image_url ? '<button class="link-btn" type="button" data-photo-clear>Remove photo</button>' : ''}
       </div>
     </div>
     <div class="field">
-      <span class="label">Tamaños y precios</span>
+      <span class="label">Sizes and prices</span>
       <div data-sizes>${p.sizes.map(sizeRow).join('')}</div>
-      <button class="link-btn" type="button" data-size-add style="padding-left:0">+ Agregar tamaño</button>
+      <button class="link-btn" type="button" data-size-add style="padding-left:0">+ Add size</button>
     </div>
-    <div class="field"><label for="p-flavors">Sabores que puede elegir el cliente <span class="muted" style="font-weight:400">(uno por línea; vacío = sin opción de sabor)</span></label>
+    <div class="field"><label for="p-flavors">Flavors the customer can pick <span class="muted" style="font-weight:400">(one per line; empty = no flavor choice)</span></label>
       <textarea class="textarea" id="p-flavors" name="flavors" style="min-height:90px">${escapeHtml((p.flavors || []).join('\n'))}</textarea></div>
-    <label class="check-line"><input type="checkbox" name="active"${p.active ? ' checked' : ''}> Visible en la página web</label>
+    <label class="check-line"><input type="checkbox" name="active"${p.active ? ' checked' : ''}> Visible on the website</label>
     <div class="modal-actions" style="justify-content:space-between">
-      ${isNew ? '<span></span>' : `<button class="btn btn-outline" type="button" data-prod-delete="${p.id}" style="border-color:var(--maroon-600)">Eliminar pastel</button>`}
-      <div style="display:flex;gap:10px">${cancelBtn}<button class="btn btn-primary" type="submit">Guardar</button></div>
+      ${isNew ? '<span></span>' : `<button class="btn btn-outline" type="button" data-prod-delete="${p.id}" style="border-color:var(--maroon-600)">Delete cake</button>`}
+      <div style="display:flex;gap:10px">${cancelBtn}<button class="btn btn-primary" type="submit">Save</button></div>
     </div>`,
   async (form, btn) => {
     const sizes = $$('[data-size-row]', form).map((r) => ({
       id: r.dataset.sizeId, label: r.querySelector('[name="size_label"]').value.trim(), price: priceVal(r.querySelector('[name="size_price"]').value),
     }));
-    if (!sizes.length) { toast('Agrega al menos un tamaño con precio.'); return; }
-    if (sizes.some((s) => !s.label || s.price === null)) { toast('Revisa los tamaños: cada uno necesita nombre y precio.'); return; }
+    if (!sizes.length) { toast('Add at least one size with a price.'); return; }
+    if (sizes.some((s) => !s.label || s.price === null)) { toast('Check the sizes: each one needs a name and a price.'); return; }
     btn.disabled = true;
     let image = form.dataset.image === undefined ? p.image_url : form.dataset.image || null;
     const file = form.querySelector('[data-photo-file]').files[0];
     if (file) {
       const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
-      if (!ext || file.size > 5 * 1024 * 1024) { btn.disabled = false; toast('La foto debe ser JPG, PNG o WEBP de máximo 5 MB.'); return; }
+      if (!ext || file.size > 5 * 1024 * 1024) { btn.disabled = false; toast('The photo must be a JPG, PNG or WEBP of 5 MB at most.'); return; }
       const path = `products/${crypto.randomUUID()}.${ext}`;
       const up = await sb.storage.from('catalog').upload(path, file, { contentType: file.type });
-      if (up.error) { btn.disabled = false; toast('No se pudo subir la foto.'); return; }
+      if (up.error) { btn.disabled = false; toast("Couldn't upload the photo."); return; }
       image = sb.storage.from('catalog').getPublicUrl(path).data.publicUrl;
     }
     const flavors = form.flavors.value.split('\n').map((f) => f.trim()).filter(Boolean).slice(0, 30);
@@ -2619,7 +2619,7 @@ function openProductEditor(p) {
       ? await sb.from('catalog_products').insert({ ...row, id: uniqueSlug(slugify(row.name).padEnd(2, '0'), Cat.products.map((x) => x.id)), sort: Math.max(0, ...Cat.products.map((x) => x.sort)) + 1 })
       : await sb.from('catalog_products').update(row).eq('id', p.id);
     btn.disabled = false;
-    if (res.error) { toast('No se pudo guardar.'); return; }
+    if (res.error) { toast("Couldn't save."); return; }
     modal().close();
     await catLoad();
     renderCatalog();
@@ -2639,12 +2639,12 @@ function openProductEditor(p) {
     if (f) form.querySelector('[data-photo-preview]').innerHTML = `<img src="${URL.createObjectURL(f)}" alt="">`;
   };
   const clear = form.querySelector('[data-photo-clear]');
-  if (clear) clear.onclick = () => { form.dataset.image = ''; form.querySelector('[data-photo-preview]').innerHTML = '<span class="muted" style="font-size:12px">Sin foto</span>'; clear.remove(); };
+  if (clear) clear.onclick = () => { form.dataset.image = ''; form.querySelector('[data-photo-preview]').innerHTML = '<span class="muted" style="font-size:12px">No photo</span>'; clear.remove(); };
   const del = form.querySelector('[data-prod-delete]');
   if (del) del.onclick = async () => {
-    if (!confirm(`¿Eliminar "${p.name}" de la tienda? Si solo quieres esconderlo por un tiempo, desmarca "Visible".`)) return;
+    if (!confirm(`Delete "${p.name}" from the shop? If you only want to hide it for a while, untick "Visible".`)) return;
     const { error } = await sb.from('catalog_products').delete().eq('id', p.id);
-    if (error) { toast('No se pudo eliminar.'); return; }
+    if (error) { toast("Couldn't delete."); return; }
     modal().close();
     await catLoad();
     renderCatalog();
@@ -2659,54 +2659,54 @@ async function moveProduct(id, dir) {
   const list = [...Cat.products];
   [list[i], list[j]] = [list[j], list[i]];
   const results = await Promise.all(list.map((p, k) => (p.sort === k + 1 ? null : sb.from('catalog_products').update({ sort: k + 1 }).eq('id', p.id))));
-  if (results.some((r) => r?.error)) { toast('No se pudo reordenar.'); return; }
+  if (results.some((r) => r?.error)) { toast("Couldn't reorder."); return; }
   await catLoad();
   renderCatalog();
 }
 
-/* ---------- Pastel personalizado ---------- */
+/* ---------- Custom cake ---------- */
 
 function optionRowHtml(o, sec) {
   const metaField = sec.tiers
-    ? `<label class="mini-field">Medidas (pulgadas)<input class="input" data-opt-meta="diameters" value="${escapeHtml((o.meta.diameters || []).join(', '))}" placeholder="10, 8, 6" style="width:130px"></label>
-       <label class="mini-field">Alto por piso<input class="input" type="number" min="1" max="12" step="0.5" data-opt-meta="height" value="${Number(o.meta.height || 4)}" style="width:90px"></label>
-       <span class="mini-field">Porciones<span class="serves-preview">${servesPreview(o.meta)}</span></span>`
+    ? `<label class="mini-field">Diameters (inches)<input class="input" data-opt-meta="diameters" value="${escapeHtml((o.meta.diameters || []).join(', '))}" placeholder="10, 8, 6" style="width:130px"></label>
+       <label class="mini-field">Height per tier<input class="input" type="number" min="1" max="12" step="0.5" data-opt-meta="height" value="${Number(o.meta.height || 4)}" style="width:90px"></label>
+       <span class="mini-field">Servings<span class="serves-preview">${servesPreview(o.meta)}</span></span>`
     : sec.looks
-      ? `<label class="mini-field">Dibujo<select class="select" data-opt-meta="look">${Object.entries(sec.looks).map(([k, v]) => `<option value="${k}"${(o.meta.look || Object.keys(sec.looks)[0]) === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`
+      ? `<label class="mini-field">Drawing<select class="select" data-opt-meta="look">${Object.entries(sec.looks).map(([k, v]) => `<option value="${k}"${(o.meta.look || Object.keys(sec.looks)[0]) === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`
       : sec.hex
         ? `<label class="mini-field">Color<input type="color" data-opt-meta="hex" value="${/^#[0-9a-f]{6}$/i.test(o.meta.hex || '') ? o.meta.hex : '#ffffff'}"></label>`
         : '';
   return `<div class="opt-row${o.active ? '' : ' hidden-item'}" data-opt="${o.id}">
-    <label class="switch" title="Visible en la web"><input type="checkbox" data-opt-active${o.active ? ' checked' : ''}><span></span></label>
-    <label class="mini-field grow">Nombre<input class="input" data-opt-field="label" value="${escapeHtml(o.label)}" maxlength="80"></label>
+    <label class="switch" title="Visible on the website"><input type="checkbox" data-opt-active${o.active ? ' checked' : ''}><span></span></label>
+    <label class="mini-field grow">Name<input class="input" data-opt-field="label" value="${escapeHtml(o.label)}" maxlength="80"></label>
     ${sec.detail ? `<label class="mini-field grow">${sec.detail}<input class="input" data-opt-field="detail" value="${escapeHtml(o.detail || '')}" maxlength="120"></label>` : ''}
     ${metaField}
     <label class="mini-field">${sec.priceLabel}<div class="money-input"><span>$</span><input class="input" type="number" min="0" step="0.01" data-opt-field="price" value="${Number(o.price)}"></div></label>
-    <button class="remove" type="button" data-opt-del aria-label="Eliminar ${escapeHtml(o.label)}"${o.key === 'none' ? ' hidden' : ''}>Eliminar</button>
+    <button class="remove" type="button" data-opt-del aria-label="Delete ${escapeHtml(o.label)}"${o.key === 'none' ? ' hidden' : ''}>Delete</button>
   </div>`;
 }
 
 function servesPreview(meta) {
   const size = { diameters: meta.diameters, height: meta.height };
   const party = servingsFor(size, 'round', 'party');
-  return party ? `~${party} fiesta · ~${servingsFor(size, 'round', 'wedding')} boda` : '—';
+  return party ? `~${party} party · ~${servingsFor(size, 'round', 'wedding')} wedding` : '—';
 }
 
 function catBuilderView() {
   return `
     <div class="cat-intro">
-      <p>Opciones y precios del <strong>Custom Cake Builder</strong>. Los cambios se guardan solos. <a class="link-arrow" href="builder.html" target="_blank" rel="noopener">Probar el builder →</a></p>
+      <p>Options and prices for the <strong>Custom Cake Builder</strong>. Changes save on their own. <a class="link-arrow" href="builder.html" target="_blank" rel="noopener">Try the builder →</a></p>
     </div>
     ${OPTION_SECTIONS.map((sec) => {
       const rows = Cat.options.filter((o) => o.grp === sec.grp);
       return `<details class="panel-card opt-section"${sec.grp === 'size' ? ' open' : ''}>
-        <summary><h2>${sec.title}</h2><span class="muted">${rows.filter((r) => r.active).length} visibles</span></summary>
+        <summary><h2>${sec.title}</h2><span class="muted">${rows.filter((r) => r.active).length} visible</span></summary>
         <p class="hint" style="margin:6px 0 14px">${sec.help}</p>
         <div class="opt-rows">${rows.map((o) => optionRowHtml(o, sec)).join('')}</div>
         <form class="add-opt" data-opt-add="${sec.grp}" novalidate>
-          <input class="input" name="label" placeholder="Nueva opción" maxlength="80" required aria-label="Nueva opción en ${sec.title}">
+          <input class="input" name="label" placeholder="New option" maxlength="80" required aria-label="New option in ${sec.title}">
           <div class="money-input"><span>$</span><input class="input" name="price" type="number" min="0" step="0.01" value="0" required aria-label="${sec.priceLabel}"></div>
-          <button class="btn btn-primary btn-sm" type="submit">Agregar</button>
+          <button class="btn btn-primary btn-sm" type="submit">Add</button>
         </form>
       </details>`;
     }).join('')}`;
@@ -2717,12 +2717,12 @@ async function saveOption(id, patch) {
   clearTimeout(optTimers.get(id));
   optTimers.set(id, setTimeout(async () => {
     const { error } = await sb.from('builder_options').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id);
-    if (error) { toast('No se pudo guardar el cambio.'); return; }
+    if (error) { toast("Couldn't save the change."); return; }
     saved();
   }, 400));
 }
 
-/* ---------- Ajustes ---------- */
+/* ---------- Settings ---------- */
 
 function catSettingsView() {
   const lead = Cat.settings.lead_days || { ready: 7, custom: 7 };
@@ -2732,33 +2732,33 @@ function catSettingsView() {
   return `
     <form class="cafe-grid" data-settings novalidate>
       <div class="panel-card">
-        <h2>Días de anticipación</h2>
-        <p class="muted" style="font-size:14px;margin-top:4px">Con cuántos días mínimo te pueden hacer un pedido.</p>
+        <h2>Lead time</h2>
+        <p class="muted" style="font-size:14px;margin-top:4px">The minimum number of days ahead customers can order.</p>
         <div class="field-row" style="margin-top:16px">
-          <div class="field"><label for="s-ready">Pasteles listos</label><input class="input" id="s-ready" name="ready" type="number" min="1" max="60" value="${Number(lead.ready)}" required></div>
-          <div class="field"><label for="s-custom">Personalizados y cotizaciones</label><input class="input" id="s-custom" name="custom" type="number" min="1" max="120" value="${Number(lead.custom)}" required></div>
+          <div class="field"><label for="s-ready">Ready-made cakes</label><input class="input" id="s-ready" name="ready" type="number" min="1" max="60" value="${Number(lead.ready)}" required></div>
+          <div class="field"><label for="s-custom">Custom cakes and quotes</label><input class="input" id="s-custom" name="custom" type="number" min="1" max="120" value="${Number(lead.custom)}" required></div>
         </div>
-        <h2 style="margin-top:24px">Anticipo</h2>
-        <div class="field" style="margin-top:12px;max-width:220px"><label for="s-dep">Porcentaje que se cobra para confirmar</label>
+        <h2 style="margin-top:24px">Deposit</h2>
+        <div class="field" style="margin-top:12px;max-width:220px"><label for="s-dep">Percent charged to confirm</label>
           <div class="money-input"><input class="input" id="s-dep" name="deposit" type="number" min="0" max="100" step="1" value="${Number(deposit.percent)}" required style="padding-left:16px"><span style="left:auto;right:14px">%</span></div></div>
-        <h2 style="margin-top:24px">Tamaño de las porciones</h2>
-        <p class="muted" style="font-size:14px;margin-top:4px">Pulgadas cúbicas por porción. El cliente elige fiesta o boda en el builder.</p>
+        <h2 style="margin-top:24px">Serving size</h2>
+        <p class="muted" style="font-size:14px;margin-top:4px">Cubic inches per serving. The customer picks party or wedding in the builder.</p>
         <div class="field-row" style="margin-top:12px">
-          <div class="field"><label for="s-party">Fiesta</label><input class="input" id="s-party" name="party" type="number" min="1" max="60" step="0.5" value="${Number(portions.party)}" required></div>
-          <div class="field"><label for="s-wedding">Boda</label><input class="input" id="s-wedding" name="wedding" type="number" min="1" max="60" step="0.5" value="${Number(portions.wedding)}" required></div>
+          <div class="field"><label for="s-party">Party</label><input class="input" id="s-party" name="party" type="number" min="1" max="60" step="0.5" value="${Number(portions.party)}" required></div>
+          <div class="field"><label for="s-wedding">Wedding</label><input class="input" id="s-wedding" name="wedding" type="number" min="1" max="60" step="0.5" value="${Number(portions.wedding)}" required></div>
         </div>
-        <h2 style="margin-top:24px">Coffee shop en la página</h2>
-        <p class="muted" style="font-size:14px;margin-top:4px">Aparece al final de la página de inicio. Escríbelo en inglés.</p>
-        <div class="field" style="margin-top:16px"><label for="s-cname">Nombre</label><input class="input" id="s-cname" name="cname" value="${escapeHtml(cafe.name || '')}" maxlength="80"></div>
-        <div class="field"><label for="s-caddr">Dirección</label><textarea class="textarea" id="s-caddr" name="caddr" maxlength="200" style="min-height:70px" placeholder="123 Main St, Your Town">${escapeHtml(cafe.address || '')}</textarea></div>
-        <div class="field"><label for="s-chours">Horario</label><textarea class="textarea" id="s-chours" name="chours" maxlength="200" style="min-height:70px" placeholder="Tue–Sun 7am–5pm">${escapeHtml(cafe.hours || '')}</textarea></div>
-        <div class="field"><label for="s-cnote">Frase corta</label><input class="input" id="s-cnote" name="cnote" value="${escapeHtml(cafe.note || '')}" maxlength="140"></div>
-        <button class="btn btn-primary" type="submit">Guardar ajustes</button>
+        <h2 style="margin-top:24px">Coffee shop on the website</h2>
+        <p class="muted" style="font-size:14px;margin-top:4px">Shows at the bottom of the home page.</p>
+        <div class="field" style="margin-top:16px"><label for="s-cname">Name</label><input class="input" id="s-cname" name="cname" value="${escapeHtml(cafe.name || '')}" maxlength="80"></div>
+        <div class="field"><label for="s-caddr">Address</label><textarea class="textarea" id="s-caddr" name="caddr" maxlength="200" style="min-height:70px" placeholder="123 Main St, Your Town">${escapeHtml(cafe.address || '')}</textarea></div>
+        <div class="field"><label for="s-chours">Hours</label><textarea class="textarea" id="s-chours" name="chours" maxlength="200" style="min-height:70px" placeholder="Tue–Sun 7am–5pm">${escapeHtml(cafe.hours || '')}</textarea></div>
+        <div class="field"><label for="s-cnote">Short line</label><input class="input" id="s-cnote" name="cnote" value="${escapeHtml(cafe.note || '')}" maxlength="140"></div>
+        <button class="btn btn-primary" type="submit">Save settings</button>
       </div>
       <aside class="panel-card">
-        <h3>Así se ve en la web</h3>
-        <p class="hint">La dirección y el horario solo aparecen si los llenas. Con dirección, se muestra un botón "Get directions" que abre Google Maps.</p>
-        <a class="link-arrow" href="index.html#cafe" target="_blank" rel="noopener">Ver en la página →</a>
+        <h3>How it looks on the website</h3>
+        <p class="hint">The address and hours only show if you fill them in. With an address, a "Get directions" button opens Google Maps.</p>
+        <a class="link-arrow" href="index.html#cafe" target="_blank" rel="noopener">See it on the website →</a>
       </aside>
     </form>`;
 }
@@ -2779,10 +2779,10 @@ function wireCatalog() {
       const row = t.closest('[data-opt]');
       const o = Cat.options.find((x) => x.id === row.dataset.opt);
       const left = Cat.options.filter((x) => x.grp === o.grp && x.active && x.id !== o.id);
-      if (!left.length) { toast('Debe quedar al menos una opción visible en esta sección.'); return; }
-      if (!confirm(`¿Eliminar "${o.label}"? Si solo quieres esconderla por un tiempo, apaga el interruptor.`)) return;
+      if (!left.length) { toast('At least one option in this section must stay visible.'); return; }
+      if (!confirm(`Delete "${o.label}"? If you only want to hide it for a while, turn off the switch.`)) return;
       const { error } = await sb.from('builder_options').delete().eq('id', o.id);
-      if (error) { toast('No se pudo eliminar.'); return; }
+      if (error) { toast("Couldn't delete."); return; }
       Cat.options = Cat.options.filter((x) => x.id !== o.id);
       renderCatalog();
       saved();
@@ -2793,7 +2793,7 @@ function wireCatalog() {
     const t = e.target;
     if (t.dataset.prodActive) {
       const { error } = await sb.from('catalog_products').update({ active: t.checked }).eq('id', t.dataset.prodActive);
-      if (error) { toast('No se pudo guardar.'); t.checked = !t.checked; return; }
+      if (error) { toast("Couldn't save."); t.checked = !t.checked; return; }
       Cat.products.find((p) => p.id === t.dataset.prodActive).active = t.checked;
       renderCatalog();
       saved();
@@ -2805,7 +2805,7 @@ function wireCatalog() {
     if ('optActive' in t.dataset) {
       if (!t.checked && !Cat.options.some((x) => x.grp === o.grp && x.active && x.id !== o.id)) {
         t.checked = true;
-        toast('Debe quedar al menos una opción visible en esta sección.');
+        toast('At least one option in this section must stay visible.');
         return;
       }
       o.active = t.checked;
@@ -2816,21 +2816,21 @@ function wireCatalog() {
       let v = t.value.trim();
       if (f === 'price') {
         v = priceVal(v);
-        if (v === null) { toast('Escribe un precio válido.'); t.value = o.price; return; }
+        if (v === null) { toast('Type a valid price.'); t.value = o.price; return; }
       }
-      if (f === 'label' && !v) { toast('El nombre no puede quedar vacío.'); t.value = o.label; return; }
+      if (f === 'label' && !v) { toast("The name can't be empty."); t.value = o.label; return; }
       o[f] = f === 'detail' ? v || null : v;
       saveOption(o.id, { [f]: o[f] });
     } else if (t.dataset.optMeta) {
       const k = t.dataset.optMeta;
       if (k === 'diameters') {
         const d = t.value.split(/[,\s]+/).map(Number).filter((x) => x > 0 && x <= 30).slice(0, 3);
-        if (!d.length) { toast('Escribe al menos un diámetro, ej. 8 o 10, 8, 6'); t.value = (o.meta.diameters || []).join(', '); return; }
+        if (!d.length) { toast('Type at least one diameter, e.g. 8 or 10, 8, 6'); t.value = (o.meta.diameters || []).join(', '); return; }
         o.meta = { ...o.meta, diameters: d, tiers: d.length };
         t.value = d.join(', ');
       } else if (k === 'height') {
         const h = Number(t.value);
-        if (!(h > 0 && h <= 12)) { toast('Escribe una altura válida en pulgadas.'); t.value = o.meta.height || 4; return; }
+        if (!(h > 0 && h <= 12)) { toast('Type a valid height in inches.'); t.value = o.meta.height || 4; return; }
         o.meta = { ...o.meta, height: h };
       } else {
         o.meta = { ...o.meta, [k]: t.value };
@@ -2848,7 +2848,7 @@ function wireCatalog() {
       const grp = f.dataset.optAdd;
       const label = f.label.value.trim();
       const price = priceVal(f.price.value);
-      if (!label || price === null) { toast('Escribe el nombre y un precio válido.'); return; }
+      if (!label || price === null) { toast('Type a name and a valid price.'); return; }
       const sec = OPTION_SECTIONS.find((x) => x.grp === grp);
       const same = Cat.options.filter((o) => o.grp === grp);
       const meta = sec.tiers ? { tiers: 1, diameters: [8], height: 4 } : sec.looks ? { look: Object.keys(sec.looks)[0] } : sec.hex ? { hex: '#ffffff' } : {};
@@ -2856,7 +2856,7 @@ function wireCatalog() {
         grp, key: uniqueSlug(slugify(label), same.map((o) => o.key)), label, price, meta, active: true,
         sort: Math.max(0, ...same.map((o) => o.sort)) + 1,
       }).select().single();
-      if (error) { toast('No se pudo agregar.'); return; }
+      if (error) { toast("Couldn't add it."); return; }
       Cat.options.push(data);
       renderCatalog();
       const sectionEl = $$('.opt-section', panel).find((d) => d.querySelector(`[data-opt-add="${grp}"]`));
@@ -2872,7 +2872,7 @@ function wireCatalog() {
         { key: 'cafe', value: { name: f.cname.value.trim(), address: f.caddr.value.trim(), hours: f.chours.value.trim(), note: f.cnote.value.trim() } },
       ].map((r) => ({ ...r, updated_at: new Date().toISOString() }));
       const { error } = await sb.from('site_settings').upsert(rows);
-      if (error) { toast('No se pudieron guardar los ajustes.'); return; }
+      if (error) { toast("Couldn't save the settings."); return; }
       rows.forEach((r) => { Cat.settings[r.key] = r.value; });
       saved();
     }
@@ -2943,7 +2943,7 @@ const CafeSource = (() => {
       }
       return {
         last7: 6491, prev7: 6062,
-        monthLabel: new Date().toLocaleDateString('es-US', { month: 'long' }),
+        monthLabel: new Date().toLocaleDateString('en-US', { month: 'long' }),
         monthToDate: 13495, monthProjected: 26556, avgPerDay: 1057,
         weekly, monthly,
       };
@@ -2959,17 +2959,17 @@ const CafeSource = (() => {
       const at = (h) => new Date(Date.now() - h * 36e5).toISOString();
       return {
         scans: [
-          { at: at(1), code: '070038000563', product: 'Leche entera 1 gal', change: 6, onHand: 9 },
-          { at: at(3), code: '021000658831', product: 'Queso crema 8 oz', change: -2, onHand: 4 },
-          { at: at(20), code: 'NB-MW8LERQJ', product: 'Bocadillo de guayaba', change: 10, onHand: 10 },
+          { at: at(1), code: '070038000563', product: 'Whole milk 1 gal', change: 6, onHand: 9 },
+          { at: at(3), code: '021000658831', product: 'Cream cheese 8 oz', change: -2, onHand: 4 },
+          { at: at(20), code: 'NB-MW8LERQJ', product: 'Guava paste bar', change: 10, onHand: 10 },
         ],
         expiring: [
-          { code: '070038000563', name: 'Leche entera 1 gal', onHand: 9, expiry: addDays(t, 2) },
-          { code: '021000658831', name: 'Queso crema 8 oz', onHand: 4, expiry: addDays(t, 9) },
+          { code: '070038000563', name: 'Whole milk 1 gal', onHand: 9, expiry: addDays(t, 2) },
+          { code: '021000658831', name: 'Cream cheese 8 oz', onHand: 4, expiry: addDays(t, 9) },
         ],
         products: [
-          { code: '070038000563', name: 'Leche entera 1 gal', onHand: 9, ingredientId: '' },
-          { code: '021000658831', name: 'Queso crema 8 oz', onHand: 4, ingredientId: '' },
+          { code: '070038000563', name: 'Whole milk 1 gal', onHand: 9, ingredientId: '' },
+          { code: '021000658831', name: 'Cream cheese 8 oz', onHand: 4, ingredientId: '' },
         ],
         ingredients: [{ id: 'ING-1', name: 'Whole milk' }, { id: 'ING-2', name: 'Cream cheese' }],
         scannerUrl: '',
@@ -2995,7 +2995,7 @@ const CafeSource = (() => {
           { id: id(4), createdAt: at(10, 42), customer: 'Ana', type: 'Takeout', status: 'Preparing', summary: '2× Latte, 1× Cinnamon Roll', notes: '', total: 11.5 },
           { id: id(3), createdAt: at(9, 58), customer: '', type: 'Dine-in', status: 'Completed', summary: '1× Americano, 2× Beef Empanada', notes: '', total: 10.5 },
           { id: id(2), createdAt: at(9, 15), customer: 'Luis', type: 'Pickup', status: 'Cancelled', summary: '3× Arepa', notes: 'Cliente no vino', total: 7.5 },
-          { id: id(1), createdAt: at(8, 31), customer: 'Sofía', type: 'Takeout', status: 'Completed', summary: '1× Capuccino, 1× Nutella pastry', notes: 'Leche de avena', total: 8 },
+          { id: id(1), createdAt: at(8, 31), customer: 'Sofía', type: 'Takeout', status: 'Completed', summary: '1× Capuccino, 1× Nutella pastry', notes: 'Oat milk', total: 8 },
         ],
       };
     },
@@ -3028,7 +3028,7 @@ const CafeSource = (() => {
     async counterMenu() {
       return { items: (await this.menu()).filter((i) => i.available), orderTypes: ['Dine-in', 'Takeout', 'Pickup'] };
     },
-    async createCounterOrder() { return { error: 'es una vista previa: inicia sesión para guardar pedidos' }; },
+    async createCounterOrder() { return { error: 'this is a preview: sign in to save orders' }; },
 
     async linkProduct() { return { error: 'sample' }; },
     async updateIngredient() { return { error: 'sample' }; },
@@ -3037,10 +3037,10 @@ const CafeSource = (() => {
     // Cary's stock: real data only.
     async invOverview() { return null; },
     async invLedger() { return null; },
-    async invCount() { return { error: 'inicia sesión' }; },
+    async invCount() { return { error: 'sign in first' }; },
     async invSetThreshold() { return { error: 'sample' }; },
     async invSetDeduct() { return { error: 'sample' }; },
-    async importSales() { return { error: 'Inicia sesión para subir ventas.' }; },
+    async importSales() { return { error: 'Sign in to upload sales.' }; },
   };
 })();
 
@@ -3224,20 +3224,20 @@ const CafeSource = (() => {
       ['ING-10', 'Paper cups 12 oz', 'Packaging', 'each', 'Case of 1,000', 410, 380, 300, 'Periodic Review (P-Model)', 122],
     ].map(([id, name, group, unit, packSize, stock, needNextWeek, threshold, policy, hoursAgo]) =>
       ({ id, name, group, unit, packSize, stock, needNextWeek, threshold, policy, countedAt: ago(hoursAgo), unconverted: false }));
-    const ledger = items.map((i) => ({ at: i.countedAt, id: i.id, name: i.name, reason: 'count', order: null, note: 'Conteo de ejemplo', change: i.stock, unit: i.unit, after: i.stock }));
+    const ledger = items.map((i) => ({ at: i.countedAt, id: i.id, name: i.name, reason: 'count', order: null, note: 'Sample count', change: i.stock, unit: i.unit, after: i.stock }));
     const orders = [];
     const add = (hoursAgo, customer, type, status, lines, notes = '') => orders.push(makeOrder({ createdAt: ago(hoursAgo), customer, type, status, notes, lines }, orders.length + 1));
     add(4.2, 'Ana', 'Takeout', 'Preparing', [['Latte', 2], ['Cinnamon Roll', 1]]);
     add(3.6, '', 'Dine-in', 'Completed', [['Americano', 1], ['Beef Empanada', 2]]);
-    add(2.4, 'Luis', 'Pickup', 'New', [['Chicken Empanada', 3]], 'Recoge a las 12');
-    add(1.1, 'Sofía', 'Takeout', 'Ready', [['Capuccino', 1], ['Tres Leches slice', 1]], 'Leche de avena');
+    add(2.4, 'Luis', 'Pickup', 'New', [['Chicken Empanada', 3]], 'Picking up at noon');
+    add(1.1, 'Sofía', 'Takeout', 'Ready', [['Capuccino', 1], ['Tres Leches slice', 1]], 'Oat milk');
     return {
       menu: MENU.map(([item, category, price]) => ({ item, category, price, available: item !== 'Spring Brownie', hasRecipe: item in RECIPES })),
       items, ledger, orders, deductOn: false, deducted: [], seq: orders.length,
       products: [
-        { code: '070038000563', name: 'Leche entera 1 gal', onHand: 9, ingredientId: 'ING-1', expiry: day(2) },
-        { code: '021000658831', name: 'Queso crema 8 oz', onHand: 4, ingredientId: '', expiry: day(9) },
-        { code: 'NB-MW8LERQJ', name: 'Bocadillo de guayaba', onHand: 10, ingredientId: '', expiry: day(40) },
+        { code: '070038000563', name: 'Whole milk 1 gal', onHand: 9, ingredientId: 'ING-1', expiry: day(2) },
+        { code: '021000658831', name: 'Cream cheese 8 oz', onHand: 4, ingredientId: '', expiry: day(9) },
+        { code: 'NB-MW8LERQJ', name: 'Guava paste bar', onHand: 10, ingredientId: '', expiry: day(40) },
       ],
     };
   }
@@ -3317,7 +3317,7 @@ const CafeSource = (() => {
     async counterMenu() { return { items: load().menu.filter((m) => m.available), orderTypes: ['Dine-in', 'Takeout', 'Pickup'] }; },
     async updateMenuItem(item, patch) {
       const m = load().menu.find((x) => x.item === item);
-      if (!m) return { error: 'no existe' };
+      if (!m) return { error: 'not found' };
       Object.assign(m, patch);
       save();
       return { error: null };
@@ -3327,7 +3327,7 @@ const CafeSource = (() => {
       return { orders: load().orders.filter((o) => o.day === d).sort((a, b) => b.createdAt.localeCompare(a.createdAt)) };
     },
     async createCounterOrder(o) {
-      if (!o.items?.length) return { error: 'el pedido está vacío' };
+      if (!o.items?.length) return { error: 'the order is empty' };
       const dup = load().orders.find((x) => x.ref && x.ref === o.ref);
       if (dup) return { data: { order: dup, duplicate: true } };
       db.seq += 1;
@@ -3340,7 +3340,7 @@ const CafeSource = (() => {
     },
     async setCounterStatus(id, status) {
       const o = load().orders.find((x) => x.id === id);
-      if (!o) return { error: 'no existe' };
+      if (!o) return { error: 'not found' };
       const was = o.status;
       o.status = status;
       // Automatic deduction: once per delivered order, given back if it leaves Entregado.
@@ -3385,14 +3385,14 @@ const CafeSource = (() => {
     },
     async invSetThreshold(id, threshold) {
       const i = load().items.find((x) => x.id === id);
-      if (!i) return { error: 'no existe' };
+      if (!i) return { error: 'not found' };
       i.threshold = threshold;
       save();
       return { error: null };
     },
     async invSetDeduct(on) { load().deductOn = Boolean(on); save(); return { error: null }; },
 
-    async importSales() { return { error: 'en la demo no se suben ventas (usa los datos de ejemplo)' }; },
+    async importSales() { return { error: "the demo doesn't upload sales (it uses the sample data)" }; },
   });
 
   window.CafeDemo = { reset() { db = seed(); save(); } };
@@ -3411,11 +3411,11 @@ const Cafe = {
   allIngredients: false, counterDay: null, usageFrom: null, usageTo: null,
 };
 
-const WEEKDAYS_ES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-const WD_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const WEEKDAYS_ES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WD_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const HEAT = ['#F7E7E3', '#EFC8C8', '#E09AA2', '#C9637A', '#A31B3B', '#6E0F27'];
 
-const num = (n, d = 0) => Number(n).toLocaleString('es-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+const num = (n, d = 0) => Number(n).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
 const usd = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
 const fmtQty = (n, unit) => {
   const v = Number(n);
@@ -3434,37 +3434,37 @@ const hourLabel = (h) => `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}`;
 
 // Moin's traffic light: how much to trust each item's forecast.
 const RATING_ES = {
-  green: ['Planear con el número', 'green'],
-  amber: ['Planear con el rango', 'amber'],
-  red: ['Usar nivel fijo', 'red'],
+  green: ['Plan from the number', 'green'],
+  amber: ['Plan from the range', 'amber'],
+  red: ['Use a fixed level', 'red'],
 };
 
 // Each teammate's part of the project is its own portal tab (the tab id is the key).
 const CAFE_SECTIONS = {
   forecast: {
-    title: 'Pronóstico', owner: 'Moin',
-    about: 'Cuánto se va a vender, cuánto hornear cada día y a qué horas llega más gente.',
-    views: [['production', 'Producción'], ['hours', 'Horas pico'], ['sales', 'Ventas']],
+    title: 'Forecast', owner: 'Moin',
+    about: 'How much will sell, how much to bake each day and when the café gets busiest.',
+    views: [['production', 'Production'], ['hours', 'Peak hours'], ['sales', 'Sales']],
   },
   purchasing: {
-    title: 'Compras', owner: 'Sourabh',
-    about: 'Qué comprar para los próximos días, a partir del pronóstico, las recetas y lo que ya hay.',
-    views: [['inventory', 'Lista de compras'], ['ingredients', 'Ingredientes'], ['pos', 'Subir ventas']],
+    title: 'Purchasing', owner: 'Sourabh',
+    about: 'What to buy for the coming days, from the forecast, the recipes and what is already on hand.',
+    views: [['inventory', 'Shopping list'], ['ingredients', 'Ingredients'], ['pos', 'Upload sales']],
   },
   stock: {
-    title: 'Inventario', owner: 'Abhishek',
-    about: 'Lo que hay en el café, contado con el escáner de códigos de barras.',
-    views: [['stock', 'Inventario']],
+    title: 'Inventory', owner: 'Abhishek',
+    about: 'What the café has on hand, counted with the barcode scanner.',
+    views: [['stock', 'Inventory']],
   },
   counter: {
-    title: 'Mostrador', owner: 'Abhishek',
-    about: 'Tomar los pedidos del mostrador del café, seguirlos hasta entregarlos y ver los ingredientes que gastan.',
-    views: [['take', 'Tomar pedido'], ['counter', 'Pedidos'], ['usage', 'Ingredientes usados'], ['menu', 'Menú y precios']],
+    title: 'Counter', owner: 'Abhishek',
+    about: 'Take café counter orders, follow them until they are handed over and see the ingredients they use.',
+    views: [['take', 'Take order'], ['counter', 'Orders'], ['usage', 'Ingredients used'], ['menu', 'Menu & prices']],
   },
   materials: {
-    title: 'Existencias', owner: 'Cary',
-    about: 'Cuánto hay de cada material: se descuenta solo con cada pedido entregado, se corrige con los conteos y avisa cuando algo va a faltar.',
-    views: [['levels', 'Existencias'], ['count', 'Contar'], ['ledger', 'Movimientos']],
+    title: 'Stock', owner: 'Cary',
+    about: 'How much of each material is on hand: it goes down with each order handed over, is corrected by counts, and warns when something will run short.',
+    views: [['levels', 'Stock levels'], ['count', 'Count'], ['ledger', 'Movements']],
   },
 };
 
@@ -3472,14 +3472,14 @@ async function renderCafe() {
   const sec = CAFE_SECTIONS[Cafe.section];
   Cafe.view = Cafe.views[Cafe.section];
   document.querySelector('[data-cafe-title]').textContent = sec.title;
-  document.querySelector('[data-cafe-about]').innerHTML = `${escapeHtml(sec.about)} <span class="owner-chip">Parte de ${escapeHtml(sec.owner)}</span>`;
+  document.querySelector('[data-cafe-about]').innerHTML = `${escapeHtml(sec.about)} <span class="owner-chip">${escapeHtml(sec.owner)}'s part</span>`;
   document.querySelector('[data-cafe-tabs]').innerHTML = sec.views.length < 2 ? '' : sec.views.map(([id, label]) =>
     `<button type="button" class="filter" data-cafe-view="${id}" aria-pressed="${Cafe.view === id}">${label}</button>`).join('');
   const body = document.querySelector('[data-cafe-body]');
   const banner = CafeSource.isSample
-    ? '<div class="sample-banner"><strong>Vista previa con datos de ejemplo.</strong> Los números reales aparecerán cuando conectemos el punto de venta y el modelo de pronóstico.</div>'
+    ? '<div class="sample-banner"><strong>Preview with sample data.</strong> Real numbers will show once the point of sale and the forecast model are connected.</div>'
     : CafeSource.dataThrough
-      ? `<div class="sample-banner">Datos de ventas hasta el <strong>${escapeHtml(new Date(CafeSource.dataThrough + 'T12:00').toLocaleDateString('es-US', { day: 'numeric', month: 'long', year: 'numeric' }))}</strong>. Sube una exportación nueva del punto de venta para actualizar los números.</div>`
+      ? `<div class="sample-banner">Sales data through <strong>${escapeHtml(new Date(CafeSource.dataThrough + 'T12:00').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }))}</strong>. Upload a new point-of-sale export to update the numbers.</div>`
       : '';
   const views = {
     production: viewProduction, hours: viewHours, sales: viewSales,
@@ -3495,31 +3495,31 @@ async function renderCafe() {
   if (Cafe.view === 'inventory') wirePlanner(body);
 }
 
-/* ---------- Producción ---------- */
+/* ---------- Production ---------- */
 
 async function viewProduction() {
   const days = Array.from({ length: 7 }, (_, i) => localDay(i + 1));
   if (!days.includes(Cafe.planDay)) Cafe.planDay = days[0];
   const plan = await CafeSource.productionPlan(Cafe.planDay, Cafe.serviceLevel);
   const sl = Cafe.serviceLevel;
-  Cafe.copyText = `Hornear — ${dayLabel(Cafe.planDay)}\n` + plan.rows.map((r) => `• ${r.item}: ${r.plan}`).join('\n');
+  Cafe.copyText = `Bake — ${dayLabel(Cafe.planDay)}\n` + plan.rows.map((r) => `• ${r.item}: ${r.plan}`).join('\n');
 
   return `
-    <div class="chips-row" role="group" aria-label="Día" style="margin-bottom:16px">
-      ${days.map((d, i) => `<button type="button" class="filter" data-plan-day="${d}" aria-pressed="${d === Cafe.planDay}">${i === 0 ? 'Mañana' : escapeHtml(dayLabel(d))}</button>`).join('')}
+    <div class="chips-row" role="group" aria-label="Day" style="margin-bottom:16px">
+      ${days.map((d, i) => `<button type="button" class="filter" data-plan-day="${d}" aria-pressed="${d === Cafe.planDay}">${i === 0 ? 'Tomorrow' : escapeHtml(dayLabel(d))}</button>`).join('')}
     </div>
     <div class="cafe-grid">
       <div class="panel-card">
         <div class="panel-head">
           <div>
-            <h2>${escapeHtml(dayLabel(Cafe.planDay))} — qué hornear</h2>
-            <p class="muted">Cuánto se espera vender de cada producto y cuánto conviene hornear.</p>
+            <h2>${escapeHtml(dayLabel(Cafe.planDay))} — what to bake</h2>
+            <p class="muted">How much of each product is expected to sell and how much to bake.</p>
           </div>
-          ${plan.usuallyClosed ? '' : '<button class="btn btn-outline btn-sm" type="button" data-copy>Copiar lista</button>'}
+          ${plan.usuallyClosed ? '' : '<button class="btn btn-outline btn-sm" type="button" data-copy>Copy list</button>'}
         </div>
-        ${plan.usuallyClosed ? '<div class="warn amber">Normalmente el café no abre este día de la semana.</div>' : `
+        ${plan.usuallyClosed ? '<div class="warn amber">The café is usually closed on this day of the week.</div>' : `
         <table class="data-table">
-          <thead><tr><th>Producto</th><th class="r">Se venden normalmente</th><th class="r">Rango probable</th><th class="r">Hornear</th>${plan.rows.some((r) => r.rating) ? '<th>Confianza</th>' : ''}</tr></thead>
+          <thead><tr><th>Product</th><th class="r">Usually sells</th><th class="r">Likely range</th><th class="r">Bake</th>${plan.rows.some((r) => r.rating) ? '<th>Confidence</th>' : ''}</tr></thead>
           <tbody>${plan.rows.map((r) => `<tr>
             <td>${escapeHtml(r.item)}</td><td class="r">${num(r.expected)}</td>
             <td class="r muted">${num(r.low)}–${num(r.high)}</td>
@@ -3529,22 +3529,22 @@ async function viewProduction() {
       </div>
       <aside class="side-stack">
         <div class="panel-card">
-          <h3>¿Qué tanto quieres evitar quedarte sin producto?</h3>
-          <div class="seg" role="group" aria-label="Nivel de servicio">
+          <h3>How much do you want to avoid running out?</h3>
+          <div class="seg" role="group" aria-label="Service level">
             ${[0.7, 0.8, 0.9, 0.95].map((v) => `<button type="button" data-sl="${v}" aria-pressed="${sl === v}">${Math.round(v * 100)}%</button>`).join('')}
           </div>
-          <p class="hint">Con ${Math.round(sl * 100)}%, en ${Math.round(sl * 100)} de cada 100 días te alcanza lo horneado. Más alto = menos días agotados, pero más sobrante.</p>
+          <p class="hint">At ${Math.round(sl * 100)}%, what you bake is enough on ${Math.round(sl * 100)} of every 100 days. Higher = fewer sold-out days, but more leftovers.</p>
         </div>
         <div class="panel-card">
-          <h3>Qué tan acertado es</h3>
-          ${plan.accuracy === null ? '<p class="muted" style="font-size:14px">Aún no hay suficientes datos para medirlo.</p>'
-            : `<span class="stat-num">±${Math.round(plan.accuracy * 100)}%</span><p class="hint" style="margin-top:4px">Error promedio por producto en una semana, medido probando el modelo con semanas pasadas.</p>`}
+          <h3>How accurate it is</h3>
+          ${plan.accuracy === null ? '<p class="muted" style="font-size:14px">There isn’t enough data to measure it yet.</p>'
+            : `<span class="stat-num">±${Math.round(plan.accuracy * 100)}%</span><p class="hint" style="margin-top:4px">Average error per product in a week, measured by testing the model on past weeks.</p>`}
         </div>
       </aside>
     </div>`;
 }
 
-/* ---------- Horas pico ---------- */
+/* ---------- Peak hours ---------- */
 
 async function viewHours() {
   const hm = await CafeSource.busyHours();
@@ -3560,28 +3560,28 @@ async function viewHours() {
     <div class="panel-card">
       <div class="panel-head">
         <div>
-          <h2>Clientes por hora</h2>
-          <p class="muted">Promedio de clientes por hora. Toca un día para ver el personal sugerido.</p>
+          <h2>Customers per hour</h2>
+          <p class="muted">Average customers per hour. Tap a day to see suggested staffing.</p>
         </div>
-        <div class="scale" aria-hidden="true"><span>Menos</span>${HEAT.map((c) => `<i style="background:${c}"></i>`).join('')}<span>Más</span></div>
+        <div class="scale" aria-hidden="true"><span>Fewer</span>${HEAT.map((c) => `<i style="background:${c}"></i>`).join('')}<span>More</span></div>
       </div>
       <div class="heat-wrap">
-        <table class="heat" aria-label="Clientes promedio por día y hora">
+        <table class="heat" aria-label="Average customers by day and hour">
           <thead><tr><th></th>${hm.hours.map((h) => `<th scope="col">${hourLabel(h)}</th>`).join('')}</tr></thead>
           <tbody>${order.map((w) => `<tr${isOpen(w) ? '' : ' class="closed"'}>
             <th scope="row"><button type="button" class="row-btn" data-staff-day="${w}" aria-pressed="${w === Cafe.staffDay}"${isOpen(w) ? '' : ' disabled'}>${WD_SHORT[w]}</button></th>
             ${hm.hours.map((h) => {
               const v = hm.grid[w][h];
               const s = step(v);
-              return `<td style="background:${s < 0 ? 'transparent' : HEAT[s]};color:${s >= 3 ? '#fff' : 'var(--ink)'}" title="${WEEKDAYS_ES[w]} ${hourLabel(h)}: ${num(v, 1)} clientes en promedio">${v >= 0.5 ? num(v) : ''}</td>`;
+              return `<td style="background:${s < 0 ? 'transparent' : HEAT[s]};color:${s >= 3 ? '#fff' : 'var(--ink)'}" title="${WEEKDAYS_ES[w]} ${hourLabel(h)}: ${num(v, 1)} customers on average">${v >= 0.5 ? num(v) : ''}</td>`;
             }).join('')}</tr>`).join('')}</tbody>
         </table>
       </div>
     </div>
     <div class="panel-card" style="margin-top:18px">
-      <h2 style="font-size:22px">Personal sugerido — ${WEEKDAYS_ES[Cafe.staffDay]}</h2>
+      <h2 style="font-size:22px">Suggested staffing — ${WEEKDAYS_ES[Cafe.staffDay]}</h2>
       <table class="data-table" style="margin-top:12px">
-        <thead><tr><th>Hora</th><th class="r">Clientes promedio</th><th class="r">Personas</th></tr></thead>
+        <thead><tr><th>Hour</th><th class="r">Average customers</th><th class="r">Staff</th></tr></thead>
         <tbody>${hm.hours.filter((h) => hm.grid[Cafe.staffDay][h] >= 0.5).map((h) => `<tr>
           <td>${hourLabel(h)}–${hourLabel((h + 1) % 24)}</td><td class="r">${num(hm.grid[Cafe.staffDay][h], 1)}</td>
           <td class="r"><strong>${hm.staff[Cafe.staffDay][h]}</strong></td></tr>`).join('')}</tbody>
@@ -3589,7 +3589,7 @@ async function viewHours() {
     </div>`;
 }
 
-/* ---------- Ventas ---------- */
+/* ---------- Sales ---------- */
 
 function lineChart(weekly) {
   const pts = weekly.map((w) => ('forecast' in w ? { x: w.week, y: w.forecast, low: w.low, high: w.high, kind: 'fc' } : { x: w.week, y: w.value, kind: 'real' }));
@@ -3608,7 +3608,7 @@ function lineChart(weekly) {
   pts.forEach((p, i) => {
     if (p.x.slice(0, 7) === lastMonth) return;
     lastMonth = p.x.slice(0, 7);
-    xl += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" class="axis">${new Date(p.x + 'T12:00').toLocaleDateString('es-US', { month: 'short' })}</text>`;
+    xl += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" class="axis">${new Date(p.x + 'T12:00').toLocaleDateString('en-US', { month: 'short' })}</text>`;
   });
   const hi = pts.filter((p) => p.kind === 'real').length;
   const fc = pts.slice(hi);
@@ -3620,7 +3620,7 @@ function lineChart(weekly) {
     : '';
   Cafe.chartPts = pts.map((p, i) => ({ ...p, cx: x(i), cy: y(p.y) }));
   return `<div class="chart" data-line-chart>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ventas por semana con pronóstico">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly sales with forecast">
       ${grid}${xl}
       ${band ? `<path d="${band}" fill="rgba(163,27,59,.13)"/>` : ''}
       <path d="${realPath}" fill="none" stroke="#A31B3B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -3647,17 +3647,17 @@ function barChart(monthly) {
   const bars = monthly.map((m, i) => {
     const bx = L + i * bw + bw * 0.18;
     const w = bw * 0.64;
-    const label = new Date(m.month + '-15T12:00').toLocaleDateString('es-US', { month: 'short' });
+    const label = new Date(m.month + '-15T12:00').toLocaleDateString('en-US', { month: 'short' });
     const proj = m.projected > m.value;
     const top = proj ? `H${bx + w}` : `a4,4 0 0 1 4,-4 H${bx + w - 4} a4,4 0 0 1 4,4`;
     return `<g>
       <path d="M${bx},${y(0)} V${y(m.value) + (proj ? 0 : 4)} ${top} V${y(0)} Z" fill="#A31B3B"/>
       ${proj ? `<path d="M${bx},${y(m.value) - 2} V${y(m.projected) + 4} a4,4 0 0 1 4,-4 H${bx + w - 4} a4,4 0 0 1 4,4 V${y(m.value) - 2} Z" fill="url(#proj-hatch)" stroke="#A31B3B" stroke-width="1" stroke-dasharray="3 3"/>` : ''}
       <text x="${bx + w / 2}" y="${H - 10}" text-anchor="middle" class="axis">${label}</text>
-      <rect x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent"><title>${label}: ${usd(m.value)}${proj ? ` hasta hoy · proyección ${usd(m.projected)}` : ''}</title></rect>
+      <rect x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent"><title>${label}: ${usd(m.value)}${proj ? ` so far · projected ${usd(m.projected)}` : ''}</title></rect>
     </g>`;
   }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ventas por mes" style="width:100%;height:auto">
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly sales" style="width:100%;height:auto">
     <defs><pattern id="proj-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6DDE2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#E09AA2" stroke-width="2"/></pattern></defs>
     ${grid}${bars}</svg>`;
 }
@@ -3667,35 +3667,35 @@ async function viewSales() {
   const change = s.prev7 ? (s.last7 - s.prev7) / s.prev7 : null;
   return `
     <div class="stats">
-      <div class="stat"><span class="stat-label">Últimos 7 días</span><span class="stat-num">${usd(s.last7)}</span>
-        ${change === null ? '' : `<span class="delta ${change >= 0 ? 'up' : 'down'}">${change >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(change * 100))}% vs. 7 días anteriores</span>`}</div>
-      <div class="stat"><span class="stat-label">Proyección de ${escapeHtml(s.monthLabel)}</span><span class="stat-num">${usd(s.monthProjected)}</span>
+      <div class="stat"><span class="stat-label">Last 7 days</span><span class="stat-num">${usd(s.last7)}</span>
+        ${change === null ? '' : `<span class="delta ${change >= 0 ? 'up' : 'down'}">${change >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(change * 100))}% vs. previous 7 days</span>`}</div>
+      <div class="stat"><span class="stat-label">${escapeHtml(s.monthLabel)} projection</span><span class="stat-num">${usd(s.monthProjected)}</span>
         <span class="delta">${usd(s.monthToDate)} vendidos hasta ahora</span></div>
-      <div class="stat"><span class="stat-label">Promedio por día abierto</span><span class="stat-num">${usd(s.avgPerDay)}</span><span class="delta">últimos 28 días</span></div>
+      <div class="stat"><span class="stat-label">Average per open day</span><span class="stat-num">${usd(s.avgPerDay)}</span><span class="delta">last 28 days</span></div>
     </div>
     <div class="panel-card" style="margin-top:18px">
       <div class="panel-head">
-        <div><h2>Ventas por semana</h2><p class="muted">Historial y pronóstico de las próximas semanas.</p></div>
+        <div><h2>Sales by week</h2><p class="muted">History and forecast for the coming weeks.</p></div>
         <div class="legend">
           <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#A31B3B" stroke-width="2"/></svg>Real</span>
-          <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#A31B3B" stroke-width="2" stroke-dasharray="6 5"/></svg>Pronóstico</span>
+          <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#A31B3B" stroke-width="2" stroke-dasharray="6 5"/></svg>Forecast</span>
           <span><i class="dot" style="background:rgba(163,27,59,.2)"></i>Rango probable</span>
         </div>
       </div>
       ${lineChart(s.weekly)}
-      <details class="table-toggle"><summary>Ver como tabla</summary>
-        <table class="data-table"><thead><tr><th>Semana del</th><th class="r">Ventas</th><th class="r">Rango</th></tr></thead><tbody>
+      <details class="table-toggle"><summary>Show as table</summary>
+        <table class="data-table"><thead><tr><th>Week of</th><th class="r">Sales</th><th class="r">Range</th></tr></thead><tbody>
         ${s.weekly.map((w) => ('forecast' in w
-          ? `<tr><td>${escapeHtml(w.week)} (pronóstico)</td><td class="r">${usd(w.forecast)}</td><td class="r muted">${usd(w.low)}–${usd(w.high)}</td></tr>`
+          ? `<tr><td>${escapeHtml(w.week)} (forecast)</td><td class="r">${usd(w.forecast)}</td><td class="r muted">${usd(w.low)}–${usd(w.high)}</td></tr>`
           : `<tr><td>${escapeHtml(w.week)}</td><td class="r">${usd(w.value)}</td><td></td></tr>`)).join('')}
         </tbody></table></details>
     </div>
     <div class="panel-card" style="margin-top:18px">
-      <div class="panel-head"><div><h2>Ventas por mes</h2><p class="muted">La parte rayada es lo que se espera vender el resto del mes.</p></div></div>
+      <div class="panel-head"><div><h2>Sales by month</h2><p class="muted">The striped part is what is expected to sell for the rest of the month.</p></div></div>
       ${barChart(s.monthly)}
-      <details class="table-toggle"><summary>Ver como tabla</summary>
-        <table class="data-table"><thead><tr><th>Mes</th><th class="r">Ventas</th></tr></thead><tbody>
-        ${s.monthly.map((m) => `<tr><td>${escapeHtml(m.month)}</td><td class="r">${usd(m.value)}${m.projected ? ` (proyección ${usd(m.projected)})` : ''}</td></tr>`).join('')}
+      <details class="table-toggle"><summary>Show as table</summary>
+        <table class="data-table"><thead><tr><th>Month</th><th class="r">Sales</th></tr></thead><tbody>
+        ${s.monthly.map((m) => `<tr><td>${escapeHtml(m.month)}</td><td class="r">${usd(m.value)}${m.projected ? ` (projected ${usd(m.projected)})` : ''}</td></tr>`).join('')}
         </tbody></table></details>
     </div>`;
 }
@@ -3715,10 +3715,10 @@ function wireLineChart(root) {
     const p = Cafe.chartPts.reduce((a, b) => (Math.abs(b.cx - x) < Math.abs(a.cx - x) ? b : a));
     cross.setAttribute('x1', p.cx); cross.setAttribute('x2', p.cx); cross.setAttribute('opacity', 0.35);
     dot.setAttribute('cx', p.cx); dot.setAttribute('cy', p.cy); dot.setAttribute('opacity', 1);
-    const d = new Date(p.x + 'T12:00').toLocaleDateString('es-US', { day: 'numeric', month: 'short' });
+    const d = new Date(p.x + 'T12:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
     tip.innerHTML = p.kind === 'real'
-      ? `<strong>Semana del ${escapeHtml(d)}</strong>${usd(p.y)}`
-      : `<strong>Semana del ${escapeHtml(d)} · pronóstico</strong>${usd(p.y)}<span>entre ${usd(p.low)} y ${usd(p.high)}</span>`;
+      ? `<strong>Week of ${escapeHtml(d)}</strong>${usd(p.y)}`
+      : `<strong>Week of ${escapeHtml(d)} · forecast</strong>${usd(p.y)}<span>between ${usd(p.low)} and ${usd(p.high)}</span>`;
     tip.hidden = false;
     const box = wrap.getBoundingClientRect();
     tip.style.left = `${Math.min(box.width - 190, Math.max(0, (p.cx / svg.viewBox.baseVal.width) * box.width + 12))}px`;
@@ -3733,17 +3733,17 @@ async function viewInventory() {
   const p = await CafeSource.planner();
   Cafe.plannerHtml = p?.html || '';
   if (!p?.html) {
-    return `<div class="panel-card"><h2>Plan de compras</h2>
-      <p class="muted">Todavía no hay un plan. El planificador de Sourabh lo genera solo cada día y aparecerá aquí después de su próxima corrida.</p></div>`;
+    return `<div class="panel-card"><h2>Purchase plan</h2>
+      <p class="muted">There’s no plan yet. Sourabh’s planner builds one every day and it will show here after its next run.</p></div>`;
   }
   const toBuy = p.toBuy || [];
-  Cafe.copyText = `Compras — plan del ${dayLabel(p.runDate)}\n` + toBuy.map((x) => `• ${x.name}: ${x.packs} paquete${x.packs === 1 ? '' : 's'}`).join('\n');
+  Cafe.copyText = `Purchasing — plan for ${dayLabel(p.runDate)}\n` + toBuy.map((x) => `• ${x.name}: ${x.packs} pack${x.packs === 1 ? '' : 's'}`).join('\n');
   return `
     <div class="panel-head" style="margin-bottom:12px">
-      <p class="muted">Plan de Sourabh del <strong>${escapeHtml(dayLabel(p.runDate))}</strong> · se actualiza solo cada día · ${num(toBuy.length)} ingredientes por comprar.</p>
-      ${toBuy.length ? '<button class="btn btn-outline btn-sm" type="button" data-copy>Copiar lista</button>' : ''}
+      <p class="muted">Sourabh’s plan for <strong>${escapeHtml(dayLabel(p.runDate))}</strong> · updates itself every day · ${num(toBuy.length)} ingredients to buy.</p>
+      ${toBuy.length ? '<button class="btn btn-outline btn-sm" type="button" data-copy>Copy list</button>' : ''}
     </div>
-    <iframe class="planner-frame" data-planner title="Plan de compras" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>`;
+    <iframe class="planner-frame" data-planner title="Purchase plan" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>`;
 }
 
 // The planner page runs in a sandboxed frame (no access to the portal or the owner's session).
@@ -3766,47 +3766,47 @@ addEventListener('message', (e) => {
 
 /* ---------- Inventario (scanner) ---------- */
 
-const shortDate = (iso) => new Date(iso.length === 10 ? `${iso}T12:00` : iso).toLocaleDateString('es-US', { day: 'numeric', month: 'short' });
+const shortDate = (iso) => new Date(iso.length === 10 ? `${iso}T12:00` : iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
 const daysUntil = (day) => Math.round((new Date(`${day}T12:00`) - new Date(`${localDay(0)}T12:00`)) / 864e5);
 
 async function viewStock() {
   const inv = await CafeSource.inventory();
-  const ingOptions = (sel) => `<option value="">— Sin vincular —</option>${inv.ingredients.map((i) =>
+  const ingOptions = (sel) => `<option value="">— Not linked —</option>${inv.ingredients.map((i) =>
     `<option value="${escapeHtml(i.id)}"${i.id === sel ? ' selected' : ''}>${escapeHtml(i.name)}</option>`).join('')}`;
   return `
     <div>
       <div class="side-stack">
         <div class="panel-card">
           <div class="panel-head">
-            <div><h2>Vence pronto</h2><p class="muted">Productos con existencias que vencen en los próximos 14 días.</p></div>
-            ${inv.scannerUrl ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(inv.scannerUrl)}" target="_blank" rel="noopener">Abrir escáner</a>` : ''}
+            <div><h2>Expiring soon</h2><p class="muted">Products in stock that expire in the next 14 days.</p></div>
+            ${inv.scannerUrl ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(inv.scannerUrl)}" target="_blank" rel="noopener">Open scanner</a>` : ''}
           </div>
-          ${inv.expiring.length ? `<table class="data-table"><thead><tr><th>Producto</th><th class="r">Tienes</th><th class="r">Vence</th></tr></thead><tbody>
+          ${inv.expiring.length ? `<table class="data-table"><thead><tr><th>Product</th><th class="r">On hand</th><th class="r">Expires</th></tr></thead><tbody>
             ${inv.expiring.map((x) => { const d = daysUntil(x.expiry); return `<tr><td>${escapeHtml(x.name || x.code)}</td><td class="r">${num(x.onHand)}</td>
-              <td class="r"><span class="rating ${d <= 3 ? 'red' : 'amber'}">${d < 0 ? 'Vencido' : d === 0 ? 'Hoy' : `${escapeHtml(shortDate(x.expiry))} · ${d} día${d === 1 ? '' : 's'}`}</span></td></tr>`; }).join('')}
-          </tbody></table>` : '<p class="muted" style="font-size:14px">Nada vence en los próximos 14 días.</p>'}
+              <td class="r"><span class="rating ${d <= 3 ? 'red' : 'amber'}">${d < 0 ? 'Expired' : d === 0 ? 'Today' : `${escapeHtml(shortDate(x.expiry))} · ${d} day${d === 1 ? '' : 's'}`}</span></td></tr>`; }).join('')}
+          </tbody></table>` : '<p class="muted" style="font-size:14px">Nothing expires in the next 14 days.</p>'}
         </div>
         <div class="panel-card">
-          <h2>Últimos escaneos</h2>
-          ${inv.scans.length ? `<table class="data-table" style="margin-top:10px"><thead><tr><th>Cuándo</th><th>Producto</th><th class="r">Cambio</th><th class="r">Quedan</th></tr></thead><tbody>
-            ${inv.scans.map((x) => `<tr><td class="muted">${escapeHtml(shortDate(x.at))} ${escapeHtml(new Date(x.at).toLocaleTimeString('es-US', { hour: 'numeric', minute: '2-digit' }))}</td>
+          <h2>Latest scans</h2>
+          ${inv.scans.length ? `<table class="data-table" style="margin-top:10px"><thead><tr><th>When</th><th>Product</th><th class="r">Change</th><th class="r">Left</th></tr></thead><tbody>
+            ${inv.scans.map((x) => `<tr><td class="muted">${escapeHtml(shortDate(x.at))} ${escapeHtml(new Date(x.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))}</td>
               <td>${escapeHtml(x.product || x.code)}</td><td class="r"><strong style="color:${x.change > 0 ? '#2F6B2A' : '#A31B3B'}">${x.change > 0 ? '+' : ''}${num(x.change)}</strong></td>
               <td class="r">${num(x.onHand)}</td></tr>`).join('')}
-          </tbody></table>` : '<p class="muted" style="font-size:14px;margin-top:8px">Todavía no hay escaneos. Cuando escanees productos con el celular, aparecerán aquí.</p>'}
+          </tbody></table>` : '<p class="muted" style="font-size:14px;margin-top:8px">No scans yet. When you scan products with your phone, they’ll show here.</p>'}
         </div>
         <div class="panel-card">
-          <h2>Productos escaneados</h2>
-          <p class="muted">Vincula cada producto con su ingrediente para que la lista de compras descuente lo que ya tienes.</p>
-          ${inv.products.length ? `<table class="data-table" style="margin-top:10px"><thead><tr><th>Producto</th><th class="r">Tienes</th><th>Ingrediente</th></tr></thead><tbody>
+          <h2>Scanned products</h2>
+          <p class="muted">Link each product to its ingredient so the shopping list subtracts what you already have.</p>
+          ${inv.products.length ? `<table class="data-table" style="margin-top:10px"><thead><tr><th>Product</th><th class="r">On hand</th><th>Ingredient</th></tr></thead><tbody>
             ${inv.products.map((x) => `<tr><td>${escapeHtml(x.name || x.code)}<br><small class="muted">${escapeHtml(x.code)}</small></td><td class="r">${num(x.onHand)}</td>
               <td><select class="select" data-link-product="${escapeHtml(x.code)}" style="min-height:38px;padding:6px 10px">${ingOptions(x.ingredientId)}</select></td></tr>`).join('')}
-          </tbody></table>` : '<p class="muted" style="font-size:14px;margin-top:8px">Aún no hay productos.</p>'}
+          </tbody></table>` : '<p class="muted" style="font-size:14px;margin-top:8px">No products yet.</p>'}
         </div>
       </div>
     </div>`;
 }
 
-/* ---------- Ingredientes (Sourabh) ---------- */
+/* ---------- Ingredients (Sourabh) ---------- */
 
 async function viewIngredients() {
   const all = await CafeSource.ingredients();
@@ -3815,42 +3815,42 @@ async function viewIngredients() {
   return `
     <div class="panel-card">
       <div class="panel-head">
-        <div><h2>Ingredientes</h2><p class="muted">Cuánto trae cada paquete que compras, en la misma unidad de las recetas. Con eso la lista de compras dice cuántos paquetes comprar y cuánto cuestan.</p></div>
-        <label class="switch"><input type="checkbox" data-all-ingredients${Cafe.allIngredients ? ' checked' : ''}><span></span><em>Ver los ${num(all.length)}</em></label>
+        <div><h2>Ingredients</h2><p class="muted">How much each pack you buy holds, in the same unit as the recipes. With that, the shopping list says how many packs to buy and what they cost.</p></div>
+        <label class="switch"><input type="checkbox" data-all-ingredients${Cafe.allIngredients ? ' checked' : ''}><span></span><em>Show all ${num(all.length)}</em></label>
       </div>
-      ${missing ? `<div class="warn amber" style="margin-bottom:12px">Faltan ${num(missing)} tamaños de paquete de ingredientes que usan las recetas.</div>` : ''}
+      ${missing ? `<div class="warn amber" style="margin-bottom:12px">${num(missing)} pack sizes are missing for ingredients the recipes use.</div>` : ''}
       <table class="data-table">
-        <thead><tr><th>Ingrediente</th><th>Se compra como</th><th class="r">Trae (unidad de receta)</th><th>Proveedor</th><th class="r">Precio</th></tr></thead>
+        <thead><tr><th>Ingredient</th><th>Bought as</th><th class="r">Holds (recipe unit)</th><th>Supplier</th><th class="r">Price</th></tr></thead>
         <tbody>${rows.map((i) => `<tr>
-          <td>${escapeHtml(i.name)}<br><small class="muted">${escapeHtml(i.group || '')}${i.shelfLife ? ` · dura ${num(i.shelfLife)} días` : ''}</small></td>
+          <td>${escapeHtml(i.name)}<br><small class="muted">${escapeHtml(i.group || '')}${i.shelfLife ? ` · keeps ${num(i.shelfLife)} days` : ''}</small></td>
           <td>${escapeHtml(i.purchaseUnit || '')}</td>
           <td class="r"><span style="display:inline-flex;gap:6px;align-items:center"><input class="input" type="number" min="0" step="any" inputmode="decimal" style="width:96px;min-height:38px;padding:6px 8px;text-align:right"
-              data-ing-pack="${escapeHtml(i.id)}" value="${i.packSize ?? ''}" placeholder="—" aria-label="Tamaño de paquete de ${escapeHtml(i.name)}"> <small class="muted">${escapeHtml(i.usageUnit || '')}</small></span></td>
-          <td><input class="input" maxlength="60" style="min-height:38px;padding:6px 8px;width:140px" data-ing-supplier="${escapeHtml(i.id)}" value="${escapeHtml(i.supplier || '')}" placeholder="—" aria-label="Proveedor de ${escapeHtml(i.name)}"></td>
+              data-ing-pack="${escapeHtml(i.id)}" value="${i.packSize ?? ''}" placeholder="—" aria-label="Pack size for ${escapeHtml(i.name)}"> <small class="muted">${escapeHtml(i.usageUnit || '')}</small></span></td>
+          <td><input class="input" maxlength="60" style="min-height:38px;padding:6px 8px;width:140px" data-ing-supplier="${escapeHtml(i.id)}" value="${escapeHtml(i.supplier || '')}" placeholder="—" aria-label="Supplier for ${escapeHtml(i.name)}"></td>
           <td class="r">${i.cost ? `$${num(i.cost, 2)}` : ''}</td></tr>`).join('')}</tbody>
       </table>
-      <p class="hint" style="margin-top:10px">Ejemplo: si la leche se compra por galón y la receta la mide en onzas, escribe 128. Se guarda al salir de la casilla.</p>
+      <p class="hint" style="margin-top:10px">Example: if milk is bought by the gallon and the recipe measures it in ounces, type 128. It saves when you leave the box.</p>
     </div>`;
 }
 
-/* ---------- Mostrador (Cary) ---------- */
+/* ---------- Counter (Cary) ---------- */
 
-const COUNTER_STATUS_ES = { New: 'Nuevo', Preparing: 'Preparando', Ready: 'Listo', Completed: 'Entregado', Cancelled: 'Cancelado' };
+const COUNTER_STATUS_ES = { New: 'New', Preparing: 'Preparing', Ready: 'Ready', Completed: 'Handed over', Cancelled: 'Cancelled' };
 const COUNTER_STATUS_CLASS = { New: 'amber', Preparing: 'amber', Ready: 'green', Completed: 'green', Cancelled: 'red' };
 const money2 = (n) => (n === null || n === undefined ? '' : '$' + Number(n).toFixed(2));
-const timeOfDay = (iso) => new Date(iso).toLocaleTimeString('es-US', { hour: 'numeric', minute: '2-digit' });
+const timeOfDay = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
-const COUNTER_NEXT = { New: ['Preparing', 'Empezar a preparar'], Preparing: ['Ready', 'Marcar listo'], Ready: ['Completed', 'Entregar'] };
+const COUNTER_NEXT = { New: ['Preparing', 'Start preparing'], Preparing: ['Ready', 'Mark ready'], Ready: ['Completed', 'Hand over'] };
 function counterActions(o) {
   const btn = (to, label, cls) => `<button class="btn ${cls} btn-sm" type="button" data-counter-status="${escapeHtml(o.id)}" data-to="${to}">${label}</button>`;
-  if (o.status === 'Cancelled') return btn('New', 'Recuperar', 'btn-outline');
+  if (o.status === 'Cancelled') return btn('New', 'Restore', 'btn-outline');
   if (o.status === 'Completed') return '';
-  return btn(COUNTER_NEXT[o.status][0], COUNTER_NEXT[o.status][1], 'btn-primary') + btn('Cancelled', 'Cancelar', 'btn-outline');
+  return btn(COUNTER_NEXT[o.status][0], COUNTER_NEXT[o.status][1], 'btn-primary') + btn('Cancelled', 'Cancel', 'btn-outline');
 }
 
-/* ---------- Tomar pedido (Cary) ---------- */
+/* ---------- Take order (Cary) ---------- */
 
-const TYPE_ES = { 'Dine-in': 'Para comer aquí', Takeout: 'Para llevar', Pickup: 'Recoger' };
+const TYPE_ES = { 'Dine-in': 'Dine in', Takeout: 'Takeout', Pickup: 'Pickup' };
 const cartTotal = () => (Cafe.cart.some((l) => l.price === null) ? null : Cafe.cart.reduce((t, l) => t + l.price * l.qty, 0));
 const cartCount = () => Cafe.cart.reduce((t, l) => t + l.qty, 0);
 
@@ -3860,22 +3860,22 @@ async function viewTake() {
   if (!orderTypes.includes(Cafe.orderType)) Cafe.orderType = orderTypes[0] || '';
   if (Cafe.lastOrder) return viewOrderDone(Cafe.lastOrder);
 
-  const cats = [...new Set(items.map((i) => i.category || 'Otros'))];
+  const cats = [...new Set(items.map((i) => i.category || 'Other'))];
   if (Cafe.menuCat !== 'all' && !cats.includes(Cafe.menuCat)) Cafe.menuCat = 'all';
   const inCart = (item) => Cafe.cart.filter((l) => l.item === item).reduce((t, l) => t + l.qty, 0);
-  const shown = items.map((m, i) => ({ ...m, i })).filter((m) => Cafe.menuCat === 'all' || (m.category || 'Otros') === Cafe.menuCat);
-  const groups = shown.reduce((g, m) => ((g[m.category || 'Otros'] ||= []).push(m), g), {});
+  const shown = items.map((m, i) => ({ ...m, i })).filter((m) => Cafe.menuCat === 'all' || (m.category || 'Other') === Cafe.menuCat);
+  const groups = shown.reduce((g, m) => ((g[m.category || 'Other'] ||= []).push(m), g), {});
   const n = cartCount(), total = cartTotal();
 
   return `
     <div class="cafe-grid take-grid">
       <div class="panel-card">
         <div class="panel-head">
-          <div><h2>Menú</h2><p class="muted">Toca un producto para agregarlo al pedido.</p></div>
-          <input class="input" type="search" data-menu-search placeholder="Buscar producto" aria-label="Buscar producto" style="max-width:240px;min-height:40px">
+          <div><h2>Menu</h2><p class="muted">Tap a product to add it to the order.</p></div>
+          <input class="input" type="search" data-menu-search placeholder="Search product" aria-label="Search product" style="max-width:240px;min-height:40px">
         </div>
-        <div class="chips-row" role="group" aria-label="Categoría" style="margin-bottom:14px">
-          <button type="button" class="filter" data-menu-cat="all" aria-pressed="${Cafe.menuCat === 'all'}">Todo</button>
+        <div class="chips-row" role="group" aria-label="Category" style="margin-bottom:14px">
+          <button type="button" class="filter" data-menu-cat="all" aria-pressed="${Cafe.menuCat === 'all'}">All</button>
           ${cats.map((c) => `<button type="button" class="filter" data-menu-cat="${escapeHtml(c)}" aria-pressed="${Cafe.menuCat === c}">${escapeHtml(c)}</button>`).join('')}
         </div>
         ${items.length ? Object.entries(groups).map(([cat, ms]) => `
@@ -3884,62 +3884,62 @@ async function viewTake() {
             <div class="menu-tiles">${ms.map((m) => { const q = inCart(m.item); return `
               <button type="button" class="menu-tile${q ? ' in' : ''}" data-add-item="${m.i}" data-name="${escapeHtml(m.item.toLowerCase())}">
                 <b>${escapeHtml(m.item)}</b>
-                <span class="menu-tile-foot"><span>${m.price !== null ? money2(m.price) : ''}${m.hasRecipe ? '' : '<small class="muted"> · sin receta</small>'}</span>
+                <span class="menu-tile-foot"><span>${m.price !== null ? money2(m.price) : ''}${m.hasRecipe ? '' : '<small class="muted"> · no recipe</small>'}</span>
                 <span class="menu-add">${q ? `×${q}` : '+'}</span></span>
               </button>`; }).join('')}</div>
-          </div>`).join('') : '<p class="muted">No hay productos disponibles. Enciéndelos en Menú y precios.</p>'}
-        <p class="muted" data-menu-empty hidden>Ningún producto coincide con la búsqueda.</p>
+          </div>`).join('') : '<p class="muted">No products available. Turn them on in Menu & prices.</p>'}
+        <p class="muted" data-menu-empty hidden>No product matches the search.</p>
       </div>
       <aside class="panel-card cart-card">
         <div class="panel-head" style="margin-bottom:8px">
-          <h2>Pedido${n ? ` · ${n}` : ''}</h2>
-          ${n ? '<button class="link-btn" type="button" data-cart-clear>Vaciar</button>' : ''}
+          <h2>Order${n ? ` · ${n}` : ''}</h2>
+          ${n ? '<button class="link-btn" type="button" data-cart-clear>Clear</button>' : ''}
         </div>
         ${n ? Cafe.cart.map((l, i) => `
           <div class="cart-line">
             <div class="cart-line-top">
               <span>${escapeHtml(l.item)}</span>
               <span class="stepper">
-                <button type="button" data-cart-dec="${i}" aria-label="Uno menos de ${escapeHtml(l.item)}">−</button>
+                <button type="button" data-cart-dec="${i}" aria-label="One less ${escapeHtml(l.item)}">−</button>
                 <span>${l.qty}</span>
-                <button type="button" data-cart-inc="${i}" aria-label="Uno más de ${escapeHtml(l.item)}">+</button>
+                <button type="button" data-cart-inc="${i}" aria-label="One more ${escapeHtml(l.item)}">+</button>
               </span>
               <span class="r">${l.price !== null ? money2(l.price * l.qty) : ''}</span>
             </div>
-            <input class="input cart-note" type="text" maxlength="200" data-cart-note="${i}" value="${escapeHtml(l.note)}" placeholder="Nota (ej. leche de avena, sin cebolla)">
-          </div>`).join('') : '<p class="muted" style="font-size:14px">Todavía no hay productos. Tócalos en el menú.</p>'}
-        <div class="seg" role="group" aria-label="Tipo de pedido">
+            <input class="input cart-note" type="text" maxlength="200" data-cart-note="${i}" value="${escapeHtml(l.note)}" placeholder="Note (e.g. oat milk, no onion)">
+          </div>`).join('') : '<p class="muted" style="font-size:14px">No products yet. Tap them in the menu.</p>'}
+        <div class="seg" role="group" aria-label="Order type">
           ${orderTypes.map((t) => `<button type="button" data-order-type="${escapeHtml(t)}" aria-pressed="${t === Cafe.orderType}">${escapeHtml(TYPE_ES[t] || t)}</button>`).join('')}
         </div>
-        <label class="muted" style="font-size:14px;display:block;margin-top:8px">Nombre del cliente (opcional)
+        <label class="muted" style="font-size:14px;display:block;margin-top:8px">Customer name (optional)
           <input class="input" type="text" maxlength="80" data-order-customer value="${escapeHtml(Cafe.customer)}" style="margin-top:4px"></label>
-        <label class="muted" style="font-size:14px;display:block;margin-top:10px">Nota del pedido (opcional)
+        <label class="muted" style="font-size:14px;display:block;margin-top:10px">Order note (optional)
           <input class="input" type="text" maxlength="300" data-order-notes value="${escapeHtml(Cafe.orderNotes)}" style="margin-top:4px"></label>
         <button class="btn btn-primary" type="button" data-place-order style="width:100%;margin-top:16px;justify-content:space-between" ${n && !Cafe.placing ? '' : 'disabled'}>
-          <span>${Cafe.placing ? 'Guardando…' : 'Hacer pedido'}</span><span>${total !== null && n ? money2(total) : ''}</span>
+          <span>${Cafe.placing ? 'Saving…' : 'Place order'}</span><span>${total !== null && n ? money2(total) : ''}</span>
         </button>
         <p class="hint" data-place-error hidden style="color:#A31B3B"></p>
       </aside>
     </div>
-    ${n ? `<button class="btn btn-primary cart-jump" type="button" data-cart-jump><span>Ver pedido · ${n}</span><span>${total !== null ? money2(total) : ''}</span></button>` : ''}`;
+    ${n ? `<button class="btn btn-primary cart-jump" type="button" data-cart-jump><span>View order · ${n}</span><span>${total !== null ? money2(total) : ''}</span></button>` : ''}`;
 }
 
 function viewOrderDone(r) {
   const o = r.order;
   return `
     <div class="panel-card" style="max-width:720px">
-      <h2>Pedido guardado · ${escapeHtml(o.id)}</h2>
+      <h2>Order saved · ${escapeHtml(o.id)}</h2>
       <p class="muted">${escapeHtml([o.customer, TYPE_ES[o.type] || o.type].filter(Boolean).join(' · '))}</p>
       <p style="margin:12px 0"><strong>${escapeHtml(o.summary || '')}</strong>${o.total !== null && o.total !== undefined ? ` · ${money2(o.total)}` : ''}</p>
-      ${r.duplicate ? '<div class="warn amber">Este pedido ya estaba guardado; no se duplicó.</div>' : ''}
+      ${r.duplicate ? '<div class="warn amber">This order was already saved; it wasn’t duplicated.</div>' : ''}
       ${r.warning ? `<div class="warn amber">${escapeHtml(r.warning)}</div>` : ''}
-      <h3 style="margin-top:16px">Ingredientes que usa</h3>
-      ${(o.constituents || []).length ? `<table class="data-table" style="margin-top:8px"><thead><tr><th>Ingrediente</th><th>Para</th><th class="r">Cantidad</th></tr></thead><tbody>
+      <h3 style="margin-top:16px">Ingredients it uses</h3>
+      ${(o.constituents || []).length ? `<table class="data-table" style="margin-top:8px"><thead><tr><th>Ingredient</th><th>For</th><th class="r">Amount</th></tr></thead><tbody>
         ${o.constituents.map((c) => `<tr><td>${escapeHtml(c.material)}</td><td class="muted">${num(c.itemQty)}× ${escapeHtml(c.item)}</td><td class="r">${fmtQty(c.total, c.unit)}</td></tr>`).join('')}
-      </tbody></table>` : '<p class="muted" style="font-size:14px">Estos productos todavía no tienen receta.</p>'}
+      </tbody></table>` : '<p class="muted" style="font-size:14px">These products don’t have a recipe yet.</p>'}
       <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
-        <button class="btn btn-primary" type="button" data-take-new>Nuevo pedido</button>
-        <button class="btn btn-outline" type="button" data-cafe-goto="counter">Ver pedidos del día</button>
+        <button class="btn btn-primary" type="button" data-take-new>New order</button>
+        <button class="btn btn-outline" type="button" data-cafe-goto="counter">See today’s orders</button>
       </div>
     </div>`;
 }
@@ -3959,13 +3959,13 @@ async function placeCounterOrder(panel) {
   if (r.error) {
     await renderCafe();
     const err = panel.querySelector('[data-place-error]');
-    err.textContent = `No se guardó: ${r.error}. El pedido sigue aquí; toca "Hacer pedido" otra vez.`;
+    err.textContent = `Not saved: ${r.error}. The order is still here; tap "Place order" again.`;
     err.hidden = false;
     return;
   }
   resetCart();
   Cafe.lastOrder = r.data;
-  toast(r.data.duplicate ? 'Ese pedido ya estaba guardado' : `Pedido ${r.data.order.id} guardado`);
+  toast(r.data.duplicate ? 'That order was already saved' : `Order ${r.data.order.id} saved`);
   renderCafe();
   scrollTo({ top: 0 });
 }
@@ -3989,19 +3989,19 @@ async function viewCounter() {
   const total = live.reduce((t, o) => t + (o.total || 0), 0);
   return `
     <div class="stats" style="margin-bottom:18px">
-      <div class="stat"><span class="stat-label">Pedidos</span><span class="stat-num">${num(live.length)}</span><span class="delta">sin contar cancelados</span></div>
-      <div class="stat"><span class="stat-label">Vendido</span><span class="stat-num">${usd(total)}</span><span class="delta">según los precios del menú</span></div>
-      <div class="stat"><span class="stat-label">Abiertos</span><span class="stat-num">${num(orders.filter((o) => ['New', 'Preparing', 'Ready'].includes(o.status)).length)}</span><span class="delta">nuevos, preparando o listos</span></div>
+      <div class="stat"><span class="stat-label">Orders</span><span class="stat-num">${num(live.length)}</span><span class="delta">not counting cancelled</span></div>
+      <div class="stat"><span class="stat-label">Sold</span><span class="stat-num">${usd(total)}</span><span class="delta">at menu prices</span></div>
+      <div class="stat"><span class="stat-label">Open</span><span class="stat-num">${num(orders.filter((o) => ['New', 'Preparing', 'Ready'].includes(o.status)).length)}</span><span class="delta">new, preparing or ready</span></div>
     </div>
     <div class="panel-card">
       <div class="panel-head">
-        <div><h2>Pedidos del día</h2><p class="muted">Se toman en <strong>Tomar pedido</strong>. Toca el botón de cada pedido para avanzarlo.</p></div>
+        <div><h2>Today’s orders</h2><p class="muted">They’re taken in <strong>Take order</strong>. Tap each order’s button to move it along.</p></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <input class="input" type="date" data-counter-day value="${Cafe.counterDay}" style="min-height:40px;width:auto" aria-label="Día">
-          <button class="btn btn-outline btn-sm" type="button" data-cafe-refresh>Actualizar</button>
+          <input class="input" type="date" data-counter-day value="${Cafe.counterDay}" style="min-height:40px;width:auto" aria-label="Day">
+          <button class="btn btn-outline btn-sm" type="button" data-cafe-refresh>Refresh</button>
         </div>
       </div>
-      ${orders.length ? `<table class="data-table"><thead><tr><th>Hora</th><th>Pedido</th><th>Cliente</th><th>Estado</th><th class="r">Total</th><th></th></tr></thead><tbody>
+      ${orders.length ? `<table class="data-table"><thead><tr><th>Time</th><th>Order</th><th>Customer</th><th>Status</th><th class="r">Total</th><th></th></tr></thead><tbody>
         ${orders.map((o) => `<tr class="${o.status === 'Cancelled' ? 'ok' : ''}">
           <td class="muted">${escapeHtml(timeOfDay(o.createdAt))}<br><small>${escapeHtml(o.id)}</small></td>
           <td>${escapeHtml(o.summary || '')}${o.notes ? `<br><small class="muted">${escapeHtml(o.notes)}</small>` : ''}</td>
@@ -4009,7 +4009,7 @@ async function viewCounter() {
           <td><span class="rating ${COUNTER_STATUS_CLASS[o.status] || 'amber'}">${COUNTER_STATUS_ES[o.status] || escapeHtml(o.status)}</span></td>
           <td class="r">${money2(o.total)}</td>
           <td class="r"><div class="row-actions">${counterActions(o)}</div></td></tr>`).join('')}
-      </tbody></table>` : '<p class="muted" style="font-size:14px">No hay pedidos este día.</p>'}
+      </tbody></table>` : '<p class="muted" style="font-size:14px">No orders on this day.</p>'}
     </div>`;
 }
 
@@ -4021,51 +4021,51 @@ async function viewCounterUsage() {
   return `
     <div class="panel-card" style="margin-bottom:18px">
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-        <label class="muted" style="font-size:14px">Desde <input class="input" type="date" data-usage-from value="${Cafe.usageFrom}" style="min-height:40px;width:auto"></label>
-        <label class="muted" style="font-size:14px">Hasta <input class="input" type="date" data-usage-to value="${Cafe.usageTo}" style="min-height:40px;width:auto"></label>
+        <label class="muted" style="font-size:14px">From <input class="input" type="date" data-usage-from value="${Cafe.usageFrom}" style="min-height:40px;width:auto"></label>
+        <label class="muted" style="font-size:14px">To <input class="input" type="date" data-usage-to value="${Cafe.usageTo}" style="min-height:40px;width:auto"></label>
       </div>
     </div>
     <div class="stats" style="margin-bottom:18px">
-      <div class="stat"><span class="stat-label">Pedidos</span><span class="stat-num">${num(u.orders)}</span><span class="delta">sin contar cancelados</span></div>
-      <div class="stat"><span class="stat-label">Productos vendidos</span><span class="stat-num">${num(sold)}</span><span class="delta">${usd(u.revenue || 0)} en total</span></div>
-      <div class="stat"><span class="stat-label">Ingredientes usados</span><span class="stat-num">${num(u.materials.length)}</span><span class="delta">según las recetas</span></div>
+      <div class="stat"><span class="stat-label">Orders</span><span class="stat-num">${num(u.orders)}</span><span class="delta">not counting cancelled</span></div>
+      <div class="stat"><span class="stat-label">Products sold</span><span class="stat-num">${num(sold)}</span><span class="delta">${usd(u.revenue || 0)} in total</span></div>
+      <div class="stat"><span class="stat-label">Ingredients used</span><span class="stat-num">${num(u.materials.length)}</span><span class="delta">from the recipes</span></div>
     </div>
     <div class="cafe-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)">
-      <div class="panel-card"><h2>Lo que se vendió</h2>
-        ${u.items.length ? `<table class="data-table" style="margin-top:10px"><thead><tr><th>Producto</th><th class="r">Cantidad</th></tr></thead><tbody>
-          ${u.items.map((i) => `<tr><td>${escapeHtml(i.item)}</td><td class="r">${num(i.qty)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="font-size:14px">Nada en estas fechas.</p>'}
+      <div class="panel-card"><h2>What sold</h2>
+        ${u.items.length ? `<table class="data-table" style="margin-top:10px"><thead><tr><th>Product</th><th class="r">Quantity</th></tr></thead><tbody>
+          ${u.items.map((i) => `<tr><td>${escapeHtml(i.item)}</td><td class="r">${num(i.qty)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="font-size:14px">Nothing in these dates.</p>'}
       </div>
-      <div class="panel-card"><h2>Ingredientes que se gastaron</h2>
-        ${u.materials.length ? `<table class="data-table" style="margin-top:10px"><thead><tr><th>Ingrediente</th><th class="r">Usado</th><th class="r">Pedidos</th></tr></thead><tbody>
+      <div class="panel-card"><h2>Ingredients used up</h2>
+        ${u.materials.length ? `<table class="data-table" style="margin-top:10px"><thead><tr><th>Ingredient</th><th class="r">Used</th><th class="r">Orders</th></tr></thead><tbody>
           ${u.materials.map((m) => `<tr><td>${escapeHtml(m.material)}<br><small class="muted">${escapeHtml(m.category || '')}</small></td><td class="r">${fmtQty(m.total, m.unit)}</td><td class="r">${num(m.orders)}</td></tr>`).join('')}</tbody></table>`
-          : '<p class="muted" style="font-size:14px">Nada en estas fechas. Solo se cuentan los productos que tienen receta.</p>'}
+          : '<p class="muted" style="font-size:14px">Nothing in these dates. Only products with a recipe are counted.</p>'}
       </div>
     </div>`;
 }
 
 async function viewMenu() {
   const items = await CafeSource.menu();
-  const groups = items.reduce((g, i) => ((g[i.category || 'Otros'] ||= []).push(i), g), {});
+  const groups = items.reduce((g, i) => ((g[i.category || 'Other'] ||= []).push(i), g), {});
   return `
     <div class="panel-card">
       <div class="panel-head">
-        <div><h2>Menú del mostrador</h2><p class="muted">Lo que se puede pedir en el mostrador y a qué precio. Si apagas un producto, deja de salir en Tomar pedido.</p></div>
+        <div><h2>Counter menu</h2><p class="muted">What can be ordered at the counter and at what price. If you turn a product off, it stops showing in Take order.</p></div>
       </div>
       <table class="data-table">
-        <thead><tr><th>Producto</th><th class="r">Precio</th><th>Disponible</th><th>Receta</th></tr></thead>
+        <thead><tr><th>Product</th><th class="r">Price</th><th>Available</th><th>Recipe</th></tr></thead>
         <tbody>${Object.entries(groups).map(([cat, list]) => `<tr><td colspan="4" class="muted" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">${escapeHtml(cat)}</td></tr>` +
           list.map((i) => `<tr>
             <td>${escapeHtml(i.item)}</td>
             <td class="r"><span class="money-input" style="display:inline-block;position:relative"><span style="position:absolute;left:10px;top:50%;transform:translateY(-50%)" class="muted">$</span>
-              <input class="input" type="number" min="0" step="0.05" inputmode="decimal" data-menu-price="${escapeHtml(i.item)}" value="${i.price ?? ''}" style="min-height:38px;padding:6px 8px 6px 22px;width:100px;text-align:right" aria-label="Precio de ${escapeHtml(i.item)}"></span></td>
-            <td><label class="switch"><input type="checkbox" data-menu-available="${escapeHtml(i.item)}"${i.available ? ' checked' : ''}><span></span><em>${i.available ? 'Sí' : 'No'}</em></label></td>
-            <td>${i.hasRecipe ? '<span class="rating green">Sí</span>' : '<span class="muted">Sin receta</span>'}</td></tr>`).join('')).join('')}</tbody>
+              <input class="input" type="number" min="0" step="0.05" inputmode="decimal" data-menu-price="${escapeHtml(i.item)}" value="${i.price ?? ''}" style="min-height:38px;padding:6px 8px 6px 22px;width:100px;text-align:right" aria-label="Price of ${escapeHtml(i.item)}"></span></td>
+            <td><label class="switch"><input type="checkbox" data-menu-available="${escapeHtml(i.item)}"${i.available ? ' checked' : ''}><span></span><em>${i.available ? 'Yes' : 'No'}</em></label></td>
+            <td>${i.hasRecipe ? '<span class="rating green">Yes</span>' : '<span class="muted">No recipe</span>'}</td></tr>`).join('')).join('')}</tbody>
       </table>
-      <p class="hint" style="margin-top:10px">Los productos sin receta se venden igual, pero no descuentan ingredientes.</p>
+      <p class="hint" style="margin-top:10px">Products without a recipe still sell, but they don’t subtract ingredients.</p>
     </div>`;
 }
 
-/* ---------- Punto de venta ---------- */
+/* ---------- Point of sale ---------- */
 
 // Square item-detail export → array of row objects keyed by the header (handles quoted fields).
 function parseCsv(text) {
@@ -4093,32 +4093,32 @@ function parseCsv(text) {
 async function viewPos() {
   return `
     <div class="panel-card" style="margin-bottom:18px">
-      <h2>Subir ventas del punto de venta</h2>
-      <p class="muted" style="margin-top:6px">En Square: Reportes → Ventas por artículo → Exportar → <strong>Detalle de artículos (CSV)</strong>. Las líneas que ya estaban no se suman dos veces.</p>
-      <label class="btn btn-primary btn-sm" style="margin-top:14px;cursor:pointer">Elegir archivo CSV<input type="file" accept=".csv,text/csv" data-pos-file hidden></label>
-      <p class="hint" data-pos-status>${CafeSource.dataThrough ? `Ventas cargadas hasta el ${escapeHtml(shortDate(CafeSource.dataThrough))} de ${new Date(CafeSource.dataThrough + 'T12:00').getFullYear()}.` : ''}</p>
+      <h2>Upload point-of-sale sales</h2>
+      <p class="muted" style="margin-top:6px">In Square: Reports → Item sales → Export → <strong>Item detail (CSV)</strong>. Lines already uploaded aren’t counted twice.</p>
+      <label class="btn btn-primary btn-sm" style="margin-top:14px;cursor:pointer">Choose CSV file<input type="file" accept=".csv,text/csv" data-pos-file hidden></label>
+      <p class="hint" data-pos-status>${CafeSource.dataThrough ? `Sales loaded through ${escapeHtml(shortDate(CafeSource.dataThrough))}, ${new Date(CafeSource.dataThrough + 'T12:00').getFullYear()}.` : ''}</p>
     </div>
     <div class="panel-card">
-      <h2>Conexión con Square</h2>
-      <p class="muted" style="margin-top:6px">Pendiente. Cuando esté conectada, las ventas del café llegarán solas y alimentarán todas estas pantallas.</p>
+      <h2>Square connection</h2>
+      <p class="muted" style="margin-top:6px">Pending. Once connected, café sales will arrive on their own and feed all these screens.</p>
       <ol class="howto" style="margin-top:18px">
-        <li><strong>Ventas por artículo y hora</strong> → producción, horas pico y ventas.</li>
-        <li><strong>Inventario y recetas</strong> → lista de compras.</li>
-        <li><strong>Modelo de pronóstico</strong> → cuánto hornear, cuánta gente esperar y proyección de ventas.</li>
+        <li><strong>Sales by item and hour</strong> → production, peak hours and sales.</li>
+        <li><strong>Inventory and recipes</strong> → shopping list.</li>
+        <li><strong>Forecast model</strong> → how much to bake, how many people to expect and the sales projection.</li>
       </ol>
-      <div class="warn amber" style="margin-top:18px">Conexión automática: pendiente. Mientras tanto, sube las exportaciones aquí arriba.</div>
+      <div class="warn amber" style="margin-top:18px">Automatic connection: pending. Meanwhile, upload the exports above.</div>
     </div>`;
 }
 
-/* ---------- Existencias (Cary) ---------- */
+/* ---------- Stock (Cary) ---------- */
 
 const POLICY_ES = {
-  'Continuous Review (ROP)': 'Punto de pedido', 'Periodic Review (P-Model)': 'Revisión periódica',
-  'Visual Red Line': 'Línea roja', 'Visual Two-Bin': 'Dos cajas', 'Make-to-Order (MTO)': 'Bajo pedido',
+  'Continuous Review (ROP)': 'Reorder point', 'Periodic Review (P-Model)': 'Periodic review',
+  'Visual Red Line': 'Red line', 'Visual Two-Bin': 'Two-bin', 'Make-to-Order (MTO)': 'Made to order',
 };
 const qty3 = (n) => (n === null || n === undefined ? '—' : num(n, Math.abs(n) < 10 ? 2 : 1));
-const INV_NOT_READY = `<div class="panel-card"><h2>Sin datos por ahora</h2>
-  <p class="muted">No se pudieron cargar las existencias. Toca Actualizar arriba o inicia sesión de nuevo.</p></div>`;
+const INV_NOT_READY = `<div class="panel-card"><h2>No data for now</h2>
+  <p class="muted">Couldn’t load the stock levels. Tap Refresh above or sign in again.</p></div>`;
 
 const invMatches = (i) => !Cafe.invSearch || `${i.name} ${i.id} ${i.group || ''}`.toLowerCase().includes(Cafe.invSearch.toLowerCase());
 
@@ -4127,41 +4127,41 @@ async function viewLevels() {
   if (!d) return INV_NOT_READY;
   const low = d.items.filter((i) => i.low), short = d.items.filter((i) => i.short && !i.low);
   const rows = d.items.filter((i) => (!Cafe.invAlertsOnly || i.low || i.short) && invMatches(i));
-  const groups = [...new Set(rows.map((i) => i.group || 'Otros'))];
+  const groups = [...new Set(rows.map((i) => i.group || 'Other'))];
   return `
     ${d.deductInstalled === false ? '' : `<div class="panel-card" style="margin-bottom:14px">
       <div class="panel-head">
-        <div><h2>Descuento automático ${d.deductOn ? '<span class="rating green">Encendido</span>' : '<span class="rating amber">Apagado</span>'}</h2>
+        <div><h2>Automatic deduction ${d.deductOn ? '<span class="rating green">On</span>' : '<span class="rating amber">Off</span>'}</h2>
           <p class="muted">${d.deductOn
-            ? 'Cada pedido que se marca <strong>Entregado</strong> resta sus ingredientes de las existencias, una sola vez. Si se le quita el Entregado, se devuelven.'
-            : 'Primero haz un conteo completo en <strong>Contar</strong>. Después enciéndelo para que cada pedido entregado reste sus ingredientes.'}</p></div>
-        <button class="btn ${d.deductOn ? 'btn-outline' : 'btn-primary'} btn-sm" type="button" data-inv-deduct="${d.deductOn ? 'off' : 'on'}">${d.deductOn ? 'Apagar' : 'Encender'}</button>
+            ? 'Each order marked <strong>Handed over</strong> subtracts its ingredients from stock, once. If Handed over is undone, they are added back.'
+            : 'First do a full count in <strong>Count</strong>. Then turn it on so each order handed over subtracts its ingredients.'}</p></div>
+        <button class="btn ${d.deductOn ? 'btn-outline' : 'btn-primary'} btn-sm" type="button" data-inv-deduct="${d.deductOn ? 'off' : 'on'}">${d.deductOn ? 'Turn off' : 'Turn on'}</button>
       </div>
     </div>`}
     ${low.length || short.length ? `<div class="warn red" style="margin:0 0 14px"><div>${[
-      low.length ? `${num(low.length)} por debajo de su mínimo: ${low.slice(0, 6).map((i) => escapeHtml(i.name)).join(', ')}${low.length > 6 ? '…' : ''}.` : '',
-      short.length ? `${num(short.length)} no alcanzan para la semana del pronóstico: ${short.slice(0, 6).map((i) => escapeHtml(i.name)).join(', ')}${short.length > 6 ? '…' : ''}.` : '',
-    ].filter(Boolean).join(' ')} Para comprar, ve a <button type="button" class="link-btn" data-goto-tab="purchasing">Compras</button>.</div></div>`
-      : '<div class="warn green" style="margin:0 0 14px">Nada está por debajo de su mínimo ni falta para la semana del pronóstico.</div>'}
+      low.length ? `${num(low.length)} below their minimum: ${low.slice(0, 6).map((i) => escapeHtml(i.name)).join(', ')}${low.length > 6 ? '…' : ''}.` : '',
+      short.length ? `${num(short.length)} won’t last through the forecast week: ${short.slice(0, 6).map((i) => escapeHtml(i.name)).join(', ')}${short.length > 6 ? '…' : ''}.` : '',
+    ].filter(Boolean).join(' ')} To buy, go to <button type="button" class="link-btn" data-goto-tab="purchasing">Purchasing</button>.</div></div>`
+      : '<div class="warn green" style="margin:0 0 14px">Nothing is below its minimum or short for the forecast week.</div>'}
     <div class="panel-card">
       <div class="panel-head">
-        <div><h2>Existencias</h2><p class="muted">${num(d.items.length)} materiales.${d.forecastWeek ? ` "Semana" = lo que se usaría la semana del ${escapeHtml(shortDate(d.forecastWeek))} según el pronóstico.` : ''} El mínimo se guarda al salir de la casilla.</p></div>
+        <div><h2>Stock levels</h2><p class="muted">${num(d.items.length)} materials.${d.forecastWeek ? ` "Week" = what the forecast says would be used the week of ${escapeHtml(shortDate(d.forecastWeek))}.` : ''} The minimum saves when you leave the box.</p></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <input class="input" type="search" placeholder="Buscar material" style="min-height:38px;padding:6px 10px;width:180px" data-inv-search value="${escapeHtml(Cafe.invSearch)}" aria-label="Buscar material">
-          <label class="switch"><input type="checkbox" data-inv-alerts${Cafe.invAlertsOnly ? ' checked' : ''}><span></span><em>Solo alertas</em></label>
+          <input class="input" type="search" placeholder="Search material" style="min-height:38px;padding:6px 10px;width:180px" data-inv-search value="${escapeHtml(Cafe.invSearch)}" aria-label="Search material">
+          <label class="switch"><input type="checkbox" data-inv-alerts${Cafe.invAlertsOnly ? ' checked' : ''}><span></span><em>Alerts only</em></label>
         </div>
       </div>
       <div class="table-scroll"><table class="data-table">
-        <thead><tr><th>Material</th><th class="r">Hay</th><th class="r">Semana</th><th class="r">Mínimo</th><th>Cómo se repone</th><th class="r">Contado</th></tr></thead>
-        <tbody>${groups.map((g) => `<tr class="group-row"><td colspan="6"><strong>${escapeHtml(g)}</strong></td></tr>` + rows.filter((i) => (i.group || 'Otros') === g).map((i) => `<tr>
+        <thead><tr><th>Material</th><th class="r">On hand</th><th class="r">Week</th><th class="r">Minimum</th><th>How it’s restocked</th><th class="r">Counted</th></tr></thead>
+        <tbody>${groups.map((g) => `<tr class="group-row"><td colspan="6"><strong>${escapeHtml(g)}</strong></td></tr>` + rows.filter((i) => (i.group || 'Other') === g).map((i) => `<tr>
           <td>${escapeHtml(i.name)}<br><small class="muted">${escapeHtml(i.id)}${i.packSize ? ` · ${escapeHtml(i.packSize)}` : ''}</small></td>
           <td class="r"><strong style="color:${i.low || i.short ? '#A31B3B' : 'inherit'}">${qty3(i.stock)}</strong> <small class="muted">${escapeHtml(i.unit || '')}</small></td>
-          <td class="r">${i.needNextWeek === null ? '<span class="muted">—</span>' : qty3(i.needNextWeek)}${i.unconverted ? '<br><small class="muted">falta conversión</small>' : ''}</td>
+          <td class="r">${i.needNextWeek === null ? '<span class="muted">—</span>' : qty3(i.needNextWeek)}${i.unconverted ? '<br><small class="muted">missing conversion</small>' : ''}</td>
           <td class="r"><input class="input" type="number" min="0" step="any" inputmode="decimal" style="width:80px;min-height:34px;padding:4px 8px;text-align:right"
-              data-inv-threshold="${escapeHtml(i.id)}" value="${i.threshold ?? ''}" placeholder="—" aria-label="Mínimo de ${escapeHtml(i.name)}"></td>
+              data-inv-threshold="${escapeHtml(i.id)}" value="${i.threshold ?? ''}" placeholder="—" aria-label="Minimum for ${escapeHtml(i.name)}"></td>
           <td><small>${escapeHtml(POLICY_ES[i.policy] || i.policy || '')}</small></td>
-          <td class="r"><small class="muted">${i.countedAt ? escapeHtml(shortDate(i.countedAt)) : 'nunca'}</small></td></tr>`).join('')).join('')
-          || '<tr><td colspan="6" class="muted">Nada que mostrar con ese filtro.</td></tr>'}</tbody>
+          <td class="r"><small class="muted">${i.countedAt ? escapeHtml(shortDate(i.countedAt)) : 'never'}</small></td></tr>`).join('')).join('')
+          || '<tr><td colspan="6" class="muted">Nothing to show with that filter.</td></tr>'}</tbody>
       </table></div>
     </div>`;
 }
@@ -4174,55 +4174,55 @@ async function viewCount() {
   return `
     <div class="panel-card">
       <div class="panel-head">
-        <div><h2>Contar</h2><p class="muted">Escribe lo que hay en el estante, en la unidad que indica cada fila. Solo se guardan las casillas que llenes; ese número reemplaza las existencias.</p></div>
-        <input class="input" type="search" placeholder="Buscar material" style="min-height:38px;padding:6px 10px;width:180px" data-inv-search value="${escapeHtml(Cafe.invSearch)}" aria-label="Buscar material">
+        <div><h2>Count</h2><p class="muted">Type what’s on the shelf, in the unit each row shows. Only the boxes you fill in are saved; that number replaces the stock level.</p></div>
+        <input class="input" type="search" placeholder="Search material" style="min-height:38px;padding:6px 10px;width:180px" data-inv-search value="${escapeHtml(Cafe.invSearch)}" aria-label="Search material">
       </div>
       <div class="table-scroll"><table class="data-table">
-        <thead><tr><th>Material</th><th class="r">Ahora</th><th class="r">Conteo</th></tr></thead>
+        <thead><tr><th>Material</th><th class="r">Now</th><th class="r">Count</th></tr></thead>
         <tbody>${rows.map((i) => `<tr>
           <td>${escapeHtml(i.name)}<br><small class="muted">${escapeHtml(i.group || '')} · ${escapeHtml(i.id)}</small></td>
           <td class="r">${qty3(i.stock)} <small class="muted">${escapeHtml(i.unit || '')}</small></td>
           <td class="r"><span style="display:inline-flex;gap:6px;align-items:center"><input class="input" type="number" min="0" step="any" inputmode="decimal" style="width:96px;min-height:38px;padding:6px 8px;text-align:right"
-              data-inv-count="${escapeHtml(i.id)}" value="${escapeHtml(Cafe.invCounts[i.id] ?? '')}" aria-label="Conteo de ${escapeHtml(i.name)}"> <small class="muted">${escapeHtml(i.unit || '')}</small></span></td></tr>`).join('')}</tbody>
+              data-inv-count="${escapeHtml(i.id)}" value="${escapeHtml(Cafe.invCounts[i.id] ?? '')}" aria-label="Count for ${escapeHtml(i.name)}"> <small class="muted">${escapeHtml(i.unit || '')}</small></span></td></tr>`).join('')}</tbody>
       </table></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px">
-        <input class="input" maxlength="200" placeholder="Nota (opcional), ej. conteo completo de apertura" style="flex:1;min-width:220px" data-inv-note value="${escapeHtml(Cafe.invNote)}">
-        <button class="btn btn-primary" type="button" data-inv-save>Guardar conteo<span data-inv-filled>${filled ? ` (${num(filled)})` : ''}</span></button>
+        <input class="input" maxlength="200" placeholder="Note (optional), e.g. full opening count" style="flex:1;min-width:220px" data-inv-note value="${escapeHtml(Cafe.invNote)}">
+        <button class="btn btn-primary" type="button" data-inv-save>Save count<span data-inv-filled>${filled ? ` (${num(filled)})` : ''}</span></button>
       </div>
     </div>`;
 }
 
-const LEDGER_ES = { sale: 'Pedido entregado', sale_undo: 'Pedido devuelto', count: 'Conteo', skipped: 'No se pudo restar' };
+const LEDGER_ES = { sale: 'Order handed over', sale_undo: 'Order undone', count: 'Count', skipped: "Couldn’t subtract" };
 
 async function viewLedger() {
   const rows = await CafeSource.invLedger();
   if (!rows) return INV_NOT_READY;
   return `
     <div class="panel-card">
-      <div class="panel-head"><div><h2>Movimientos</h2><p class="muted">Los últimos 200 cambios de existencias: pedidos entregados y conteos.</p></div>
-        <button class="btn btn-outline btn-sm" type="button" data-cafe-refresh>Actualizar</button></div>
-      ${rows.length ? `<div class="table-scroll"><table class="data-table"><thead><tr><th>Cuándo</th><th>Material</th><th>Motivo</th><th class="r">Cambio</th><th class="r">Quedó</th></tr></thead><tbody>
+      <div class="panel-head"><div><h2>Movements</h2><p class="muted">The last 200 stock changes: orders handed over and counts.</p></div>
+        <button class="btn btn-outline btn-sm" type="button" data-cafe-refresh>Refresh</button></div>
+      ${rows.length ? `<div class="table-scroll"><table class="data-table"><thead><tr><th>When</th><th>Material</th><th>Reason</th><th class="r">Change</th><th class="r">After</th></tr></thead><tbody>
         ${rows.map((r) => `<tr><td class="muted">${escapeHtml(shortDate(r.at))} ${escapeHtml(timeOfDay(r.at))}</td>
           <td>${escapeHtml(r.name)}</td>
           <td>${escapeHtml(LEDGER_ES[r.reason] || r.reason)}${r.order ? ` <small class="muted">${escapeHtml(r.order)}</small>` : ''}${r.note ? `<br><small class="muted">${escapeHtml(r.note)}</small>` : ''}</td>
           <td class="r"><strong style="color:${r.change > 0 ? '#2F6B2A' : r.change < 0 ? '#A31B3B' : 'inherit'}">${r.change > 0 ? '+' : ''}${qty3(r.change)}</strong> <small class="muted">${escapeHtml(r.unit || '')}</small></td>
           <td class="r">${qty3(r.after)}</td></tr>`).join('')}
-      </tbody></table></div>` : '<p class="muted" style="font-size:14px;margin-top:8px">Todavía no hay movimientos. Aparecen al guardar un conteo o al entregar un pedido con el descuento encendido.</p>'}
+      </tbody></table></div>` : '<p class="muted" style="font-size:14px;margin-top:8px">No movements yet. They show when you save a count or hand over an order with deduction on.</p>'}
     </div>`;
 }
 
 async function saveInvCount(btn) {
   const items = Object.entries(Cafe.invCounts).filter(([, v]) => v !== '').map(([id, v]) => ({ id, qty: Number(v) }));
-  if (!items.length) { toast('Escribe al menos un conteo.'); return; }
-  if (items.some((x) => !(x.qty >= 0))) { toast('Los conteos deben ser números de 0 en adelante.'); return; }
-  if (!confirm(`¿Guardar ${items.length} conteo${items.length === 1 ? '' : 's'}? Reemplazan las existencias actuales.`)) return;
+  if (!items.length) { toast('Type at least one count.'); return; }
+  if (items.some((x) => !(x.qty >= 0))) { toast('Counts must be numbers from 0 up.'); return; }
+  if (!confirm(`Save ${items.length} count${items.length === 1 ? '' : 's'}? They replace the current stock levels.`)) return;
   btn.disabled = true;
   const { data, error } = await CafeSource.invCount(items, Cafe.invNote);
   btn.disabled = false;
-  if (error) { toast(`No se pudo guardar: ${error}`); return; }
+  if (error) { toast(`Couldn’t save: ${error}`); return; }
   Cafe.invCounts = {}; Cafe.invNote = '';
   toast(`${num(data.saved)} conteos guardados`);
-  if (data.alerts.length) alert(`Por debajo de su mínimo:\n${data.alerts.map((a) => `• ${a.name}: ${a.stock} ${a.unit} (mínimo ${a.threshold})`).join('\n')}`);
+  if (data.alerts.length) alert(`Below their minimum:\n${data.alerts.map((a) => `• ${a.name}: ${a.stock} ${a.unit} (minimum ${a.threshold})`).join('\n')}`);
   renderCafe();
 }
 
@@ -4236,10 +4236,10 @@ function wireCafe() {
     if (t.dataset.cafeView) Cafe.views[Cafe.section] = t.dataset.cafeView;
     else if (t.dataset.counterStatus) {
       const to = t.dataset.to;
-      if (to === 'Cancelled' && !confirm('¿Cancelar este pedido?')) return;
+      if (to === 'Cancelled' && !confirm('Cancel this order?')) return;
       t.disabled = true;
       const { error } = await CafeSource.setCounterStatus(t.dataset.counterStatus, to);
-      toast(error ? 'No se pudo cambiar.' : `${t.dataset.counterStatus}: ${COUNTER_STATUS_ES[to]}`);
+      toast(error ? "Couldn’t change it." : `${t.dataset.counterStatus}: ${COUNTER_STATUS_ES[to]}`);
     }
     else if (t.dataset.addItem !== undefined) {
       const m = Cafe.counterMenu.items[Number(t.dataset.addItem)];
@@ -4252,7 +4252,7 @@ function wireCafe() {
       const i = Number(t.dataset.cartDec);
       if (--Cafe.cart[i].qty < 1) Cafe.cart.splice(i, 1);
     }
-    else if ('cartClear' in t.dataset) { if (!confirm('¿Vaciar el pedido?')) return; resetCart(); }
+    else if ('cartClear' in t.dataset) { if (!confirm('Clear the order?')) return; resetCart(); }
     else if (t.dataset.orderType) Cafe.orderType = t.dataset.orderType;
     else if (t.dataset.menuCat) Cafe.menuCat = t.dataset.menuCat;
     else if ('placeOrder' in t.dataset) { placeCounterOrder(panel); return; }
@@ -4261,10 +4261,10 @@ function wireCafe() {
     else if ('cafeRefresh' in t.dataset) { /* just re-render */ }
     else if (t.dataset.invDeduct) {
       const on = t.dataset.invDeduct === 'on';
-      if (on && !confirm('¿Encender el descuento automático? Desde ahora cada pedido marcado Entregado resta sus ingredientes. Hazlo después del conteo completo.')) return;
+      if (on && !confirm('Turn on automatic deduction? From now on each order marked Handed over subtracts its ingredients. Do this after the full count.')) return;
       t.disabled = true;
       const { error } = await CafeSource.invSetDeduct(on);
-      toast(error ? 'No se pudo cambiar.' : on ? 'Descuento encendido' : 'Descuento apagado');
+      toast(error ? "Couldn’t change it." : on ? 'Deduction on' : 'Deduction off');
     }
     else if ('invSave' in t.dataset) { saveInvCount(t); return; }
     else if (t.dataset.gotoTab) { showTab(t.dataset.gotoTab); return; }
@@ -4273,7 +4273,7 @@ function wireCafe() {
     else if (t.dataset.sl) Cafe.serviceLevel = Number(t.dataset.sl);
     else if (t.dataset.staffDay) Cafe.staffDay = Number(t.dataset.staffDay);
     else if ('copy' in t.dataset) {
-      try { await navigator.clipboard.writeText(Cafe.copyText); toast('Lista copiada'); } catch { toast('No se pudo copiar'); }
+      try { await navigator.clipboard.writeText(Cafe.copyText); toast('List copied'); } catch { toast("Couldn’t copy"); }
       return;
     } else return;
     renderCafe();
@@ -4304,15 +4304,15 @@ function wireCafe() {
     const t = e.target;
     if (t.dataset.linkProduct !== undefined) {
       const { error } = await CafeSource.linkProduct(t.dataset.linkProduct, t.value || null);
-      toast(error ? 'No se pudo guardar.' : 'Producto vinculado');
+      toast(error ? "Couldn’t save." : 'Product linked');
     }
     if (t.matches('[data-all-ingredients]')) { Cafe.allIngredients = t.checked; renderCafe(); }
     if (t.matches('[data-inv-alerts]')) { Cafe.invAlertsOnly = t.checked; renderCafe(); }
     if (t.dataset.invThreshold !== undefined) {
       const v = t.value === '' ? null : Number(t.value);
-      if (v !== null && !(v >= 0)) { toast('Escribe un número de 0 en adelante.'); return; }
+      if (v !== null && !(v >= 0)) { toast('Type a number from 0 up.'); return; }
       const { error } = await CafeSource.invSetThreshold(t.dataset.invThreshold, v);
-      toast(error ? 'No se pudo guardar.' : 'Mínimo guardado');
+      toast(error ? "Couldn’t save." : 'Minimum saved');
     }
     if (t.matches('[data-counter-day]') && t.value) { Cafe.counterDay = t.value; renderCafe(); }
     if (t.matches('[data-usage-from]') && t.value) { Cafe.usageFrom = t.value; renderCafe(); }
@@ -4322,34 +4322,34 @@ function wireCafe() {
       const patch = t.dataset.ingPack !== undefined
         ? { pack_size_usage: t.value === '' ? null : Number(t.value) }
         : { supplier: t.value.trim() };
-      if (patch.pack_size_usage !== undefined && patch.pack_size_usage !== null && !(patch.pack_size_usage > 0)) { toast('Escribe un número mayor que cero.'); return; }
+      if (patch.pack_size_usage !== undefined && patch.pack_size_usage !== null && !(patch.pack_size_usage > 0)) { toast('Type a number greater than zero.'); return; }
       const { error } = await CafeSource.updateIngredient(id, patch);
-      toast(error ? 'No se pudo guardar.' : 'Guardado');
+      toast(error ? "Couldn’t save." : 'Saved');
     }
     if (t.dataset.menuPrice !== undefined) {
       const price = t.value === '' ? null : Number(t.value);
-      if (price !== null && !(price >= 0)) { toast('Escribe un precio válido.'); return; }
+      if (price !== null && !(price >= 0)) { toast('Type a valid price.'); return; }
       const { error } = await CafeSource.updateMenuItem(t.dataset.menuPrice, { price });
       Cafe.counterMenu = null;
-      toast(error ? 'No se pudo guardar.' : 'Precio guardado');
+      toast(error ? "Couldn’t save." : 'Price saved');
     }
     if (t.dataset.menuAvailable !== undefined) {
       const { error } = await CafeSource.updateMenuItem(t.dataset.menuAvailable, { available: t.checked });
       Cafe.counterMenu = null;
-      if (error) { t.checked = !t.checked; toast('No se pudo guardar.'); return; }
-      t.nextElementSibling.nextElementSibling.textContent = t.checked ? 'Sí' : 'No';
+      if (error) { t.checked = !t.checked; toast("Couldn’t save."); return; }
+      t.nextElementSibling.nextElementSibling.textContent = t.checked ? 'Yes' : 'No';
     }
     if (t.matches('[data-pos-file]') && t.files[0]) {
       const status = panel.querySelector('[data-pos-status]');
-      status.textContent = 'Leyendo el archivo…';
+      status.textContent = 'Reading the file…';
       const rows = parseCsv(await t.files[0].text());
-      if (!rows.length || !('Date' in rows[0]) || !('Item' in rows[0])) { status.textContent = 'Ese archivo no parece una exportación de detalle de artículos de Square.'; return; }
-      status.textContent = `Subiendo ${num(rows.length)} líneas…`;
+      if (!rows.length || !('Date' in rows[0]) || !('Item' in rows[0])) { status.textContent = "That file doesn’t look like a Square item-detail export."; return; }
+      status.textContent = `Uploading ${num(rows.length)} lines…`;
       const { data, error } = await CafeSource.importSales(rows, t.files[0].name);
       t.value = '';
-      if (error) { status.textContent = `No se pudo subir: ${error}`; return; }
-      status.textContent = `Listo: ${num(data.added)} líneas nuevas de ${num(data.received)}. Ventas hasta el ${shortDate(data.data_through)}.`;
-      toast('Ventas actualizadas');
+      if (error) { status.textContent = `Couldn’t upload: ${error}`; return; }
+      status.textContent = `Done: ${num(data.added)} new lines out of ${num(data.received)}. Sales through ${shortDate(data.data_through)}.`;
+      toast('Sales updated');
     }
   });
 }
@@ -4375,28 +4375,28 @@ const ymd = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), 
 const todayStr = () => ymd(new Date());
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const dateEs = (day, opts = { weekday: 'long', day: 'numeric', month: 'long' }) =>
-  cap(new Date(day + 'T12:00').toLocaleDateString('es-US', opts));
+  cap(new Date(day + 'T12:00').toLocaleDateString('en-US', opts));
 
 function ago(iso) {
   const mins = Math.round((Date.now() - new Date(iso)) / 60000);
-  if (mins < 60) return `hace ${Math.max(1, mins)} min`;
+  if (mins < 60) return `${Math.max(1, mins)} min ago`;
   const h = Math.round(mins / 60);
-  if (h < 24) return `hace ${h} h`;
+  if (h < 24) return `${h} h ago`;
   const d = Math.round(h / 24);
-  return d === 1 ? 'ayer' : `hace ${d} días`;
+  return d === 1 ? 'yesterday' : `${d} days ago`;
 }
 
-const STATUS_ES = { pending: 'Pendiente', accepted: 'Aceptada', declined: 'Rechazada', conversation: 'Conversación' };
+const STATUS_ES = { pending: 'Pending', accepted: 'Accepted', declined: 'Declined', conversation: 'Conversation' };
 
 // Suggested explanations prefill the message in English (the customer-facing language); the baker edits them freely.
 const REASONS_ES = [
-  { id: 'calendar_full', label: 'Mi agenda está llena ese día',
+  { id: 'calendar_full', label: 'My calendar is full that day',
     text: "My calendar is already full for that day. I make every cake by hand, so I only take as many orders as I can give my full care to, and that day has reached its limit." },
-  { id: 'not_enough_time', label: 'No alcanzo con el tiempo de preparación',
+  { id: 'not_enough_time', label: 'Not enough time to prepare it',
     text: "There isn't enough time before your date for me to make this with the care and detail it deserves, and I'd rather be honest with you than rush it." },
-  { id: 'unavailable', label: 'No horneo ese día',
+  { id: 'unavailable', label: "I'm not baking that day",
     text: "I'm not baking on that day, so I wouldn't be able to have it ready for you." },
-  { id: 'other', label: 'Otro motivo', text: '' },
+  { id: 'other', label: 'Another reason', text: '' },
 ];
 
 const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -4420,7 +4420,7 @@ async function loadAll() {
     sb.from('blocked_dates').select('*'),
   ]);
   const err = o.error || q.error || b.error;
-  if (err) { toast('No se pudieron cargar los datos. Revisa tu conexión.'); return; }
+  if (err) { toast("Couldn't load the data. Check your connection."); return; }
   A.orders = o.data;
   A.quotes = q.data;
   A.blocked = new Map(b.data.map((r) => [r.day, r.note || '']));
@@ -4445,7 +4445,7 @@ function renderAll() {
   const pQ = A.quotes.filter((r) => r.status === 'pending').length;
   $('[data-count="orders"]').textContent = pO || '';
   $('[data-count="quotes"]').textContent = pQ || '';
-  document.title = `${pO + pQ ? `(${pO + pQ}) ` : ''}Portal de administración`;
+  document.title = `${pO + pQ ? `(${pO + pQ}) ` : ''}Admin portal`;
   renderCalendar();
   renderDay();
   renderList('orders');
@@ -4455,11 +4455,11 @@ function renderAll() {
 
 function renderCalendar() {
   const m = A.month;
-  $('[data-month-label]').textContent = cap(m.toLocaleDateString('es-US', { month: 'long', year: 'numeric' }));
+  $('[data-month-label]').textContent = cap(m.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
   const start = new Date(m);
   start.setDate(1 - start.getDay());
   const today = todayStr();
-  let html = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'].map((d) => `<div class="cal-dow">${d}</div>`).join('');
+  let html = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => `<div class="cal-dow">${d}</div>`).join('');
   for (let i = 0; i < 42; i++) {
     const d = new Date(start);
     d.setDate(start.getDate() + i);
@@ -4473,10 +4473,10 @@ function renderCalendar() {
       day === A.day && 'selected',
       A.blocked.has(day) && 'blocked',
     ].filter(Boolean).join(' ');
-    html += `<button type="button" class="${cls}" data-day="${day}" aria-label="${escapeHtml(dateEs(day))}${ev.length ? `, ${ev.length} pedidos` : ''}">
+    html += `<button type="button" class="${cls}" data-day="${day}" aria-label="${escapeHtml(dateEs(day))}${ev.length ? `, ${ev.length} orders` : ''}">
       <span class="num">${d.getDate()}</span>
       ${ev.slice(0, 3).map((e) => `<span class="ev ${e.cls}">${escapeHtml(e.label)}</span>`).join('')}
-      ${ev.length > 3 ? `<span class="ev more">+${ev.length - 3} más</span>` : ''}
+      ${ev.length > 3 ? `<span class="ev more">+${ev.length - 3} more</span>` : ''}
     </button>`;
     if (i === 34 && d.getMonth() !== m.getMonth()) break;
   }
@@ -4493,34 +4493,34 @@ function renderDay() {
   const run = blocked ? blockedRun(day) : [];
   panel.innerHTML = `
     <h2>${escapeHtml(dateEs(day))}</h2>
-    <p class="load">${confirmed} confirmado${confirmed === 1 ? '' : 's'}${pending ? ` · ${pending} por responder` : ''}${blocked ? ' · <strong>día bloqueado</strong>' : ''}</p>
+    <p class="load">${confirmed} confirmed${pending ? ` · ${pending} awaiting reply` : ''}${blocked ? ' · <strong>blocked day</strong>' : ''}</p>
     ${ev.length ? ev.map((e) => `
       <button type="button" class="day-item" data-open="${e.kind}:${e.row.id}">
         <span class="badge ${e.row.status}">${STATUS_ES[e.row.status]}</span>
         <strong style="display:block;margin-top:6px">${escapeHtml(e.label)}</strong>
-        <small>${e.kind === 'order' ? `${money(e.row.total)} · ${e.row.items.length} producto${e.row.items.length === 1 ? '' : 's'}` : `${e.row.servings} personas${e.row.quoted_price ? ` · ${money(e.row.quoted_price)}` : ''}`}</small>
-      </button>`).join('') : '<p class="muted" style="font-size:14px">Nada agendado para este día.</p>'}
+        <small>${e.kind === 'order' ? `${money(e.row.total)} · ${e.row.items.length} item${e.row.items.length === 1 ? '' : 's'}` : `${e.row.servings} people${e.row.quoted_price ? ` · ${money(e.row.quoted_price)}` : ''}`}</small>
+      </button>`).join('') : '<p class="muted" style="font-size:14px">Nothing scheduled for this day.</p>'}
     <div class="block-box">
       ${blocked
-        ? `<p style="font-size:14px;margin-bottom:10px">Los clientes ven este día como <strong>no disponible</strong> en la página.${A.blocked.get(day) ? `<br><span class="muted">Nota: ${escapeHtml(A.blocked.get(day))}</span>` : ''}</p>
-           <button class="btn btn-outline btn-sm" type="button" data-unblock="${day}:${day}">Desbloquear este día</button>
-           ${run.length > 1 ? `<button class="btn btn-outline btn-sm" type="button" data-unblock="${run[0]}:${run[run.length - 1]}" style="margin-top:8px">Desbloquear los ${run.length} días (${escapeHtml(dateEs(run[0], { day: 'numeric', month: 'short' }))} – ${escapeHtml(dateEs(run[run.length - 1], { day: 'numeric', month: 'short' }))})</button>` : ''}`
-        : `<p style="font-size:14px;font-weight:600;margin-bottom:8px">¿No puedes trabajar?</p>
+        ? `<p style="font-size:14px;margin-bottom:10px">Customers see this day as <strong>unavailable</strong> on the site.${A.blocked.get(day) ? `<br><span class="muted">Note: ${escapeHtml(A.blocked.get(day))}</span>` : ''}</p>
+           <button class="btn btn-outline btn-sm" type="button" data-unblock="${day}:${day}">Unblock this day</button>
+           ${run.length > 1 ? `<button class="btn btn-outline btn-sm" type="button" data-unblock="${run[0]}:${run[run.length - 1]}" style="margin-top:8px">Unblock all ${run.length} days (${escapeHtml(dateEs(run[0], { day: 'numeric', month: 'short' }))} – ${escapeHtml(dateEs(run[run.length - 1], { day: 'numeric', month: 'short' }))})</button>` : ''}`
+        : `<p style="font-size:14px;font-weight:600;margin-bottom:8px">Can't work?</p>
            <div class="block-range">
-             <label>Desde <input class="input" type="date" data-block-from value="${day}"></label>
-             <label>Hasta <input class="input" type="date" data-block-to value="${day}" min="${day}"></label>
+             <label>From <input class="input" type="date" data-block-from value="${day}"></label>
+             <label>To <input class="input" type="date" data-block-to value="${day}" min="${day}"></label>
            </div>
-           <input class="input" id="block-note" maxlength="120" placeholder="Nota privada (opcional, ej. vacaciones)" style="margin:8px 0 10px;min-height:42px">
-           <button class="btn btn-outline btn-sm" type="button" data-block>Bloquear</button>
-           <p class="hint">Para una semana entera, elige el primer y el último día. Los clientes verán esos días como no disponibles.</p>`}
+           <input class="input" id="block-note" maxlength="120" placeholder="Private note (optional, e.g. vacation)" style="margin:8px 0 10px;min-height:42px">
+           <button class="btn btn-outline btn-sm" type="button" data-block>Block</button>
+           <p class="hint">For a whole week, pick the first and the last day. Customers will see those days as unavailable.</p>`}
     </div>`;
 }
 
 function conflictWarning(day, id) {
-  if (A.blocked.has(day)) return `<div class="warn red">⚠ Bloqueaste este día${A.blocked.get(day) ? ` (${escapeHtml(A.blocked.get(day))})` : ''}.</div>`;
+  if (A.blocked.has(day)) return `<div class="warn red">⚠ You blocked this day${A.blocked.get(day) ? ` (${escapeHtml(A.blocked.get(day))})` : ''}.</div>`;
   const conf = confirmedOn(day, id);
-  if (conf.length) return `<div class="warn amber">Ese día ya tienes ${conf.length} confirmado${conf.length === 1 ? '' : 's'}: ${conf.map((e) => escapeHtml(e.label)).join(', ')}.</div>`;
-  return '<div class="warn green">Tienes ese día libre.</div>';
+  if (conf.length) return `<div class="warn amber">You already have ${conf.length} confirmed that day: ${conf.map((e) => escapeHtml(e.label)).join(', ')}.</div>`;
+  return '<div class="warn green">That day is free.</div>';
 }
 
 function responseBlock(r, kind) {
@@ -4528,21 +4528,21 @@ function responseBlock(r, kind) {
   const reason = REASONS_ES.find((x) => x.id === r.decline_reason);
   return `<div class="response">
     <strong>${STATUS_ES[r.status]} ${r.responded_at ? ago(r.responded_at) : ''}</strong>
-    ${kind === 'quote' && r.quoted_price ? `Precio: ${money(r.quoted_price)}<br>` : ''}
-    ${reason ? `Motivo: ${escapeHtml(reason.label)}<br>` : ''}
-    ${r.suggested_date ? `Fecha sugerida: ${escapeHtml(dateEs(r.suggested_date))}<br>` : ''}
-    ${r.response_message ? `Mensaje: “${escapeHtml(r.response_message)}”<br>` : ''}
-    <span class="meta">${r.email_sent ? '✓ Correo enviado' : 'Correo no enviado automáticamente'}</span>
+    ${kind === 'quote' && r.quoted_price ? `Price: ${money(r.quoted_price)}<br>` : ''}
+    ${reason ? `Reason: ${escapeHtml(reason.label)}<br>` : ''}
+    ${r.suggested_date ? `Suggested date: ${escapeHtml(dateEs(r.suggested_date))}<br>` : ''}
+    ${r.response_message ? `Message: “${escapeHtml(r.response_message)}”<br>` : ''}
+    <span class="meta">${r.email_sent ? '✓ Email sent' : 'Email not sent automatically'}</span>
   </div>`;
 }
 
 function depositBlock(kind, r) {
   const amount = kind === 'order' ? Number(r.deposit_amount ?? depositFor(r.total)) : depositFor(r.quoted_price || 0);
   if (r.status === 'declined' || (kind === 'quote' && !r.quoted_price)) return '';
-  if (r.status !== 'accepted') return `<div class="deposit-line"><span>Anticipo al aceptar (${SITE.depositPct}%): <strong>${money(amount)}</strong></span></div>`;
+  if (r.status !== 'accepted') return `<div class="deposit-line"><span>Deposit on acceptance (${SITE.depositPct}%): <strong>${money(amount)}</strong></span></div>`;
   return `<div class="deposit-line${r.deposit_paid ? ' paid' : ''}">
-    <span>Anticipo (${SITE.depositPct}%): <strong>${money(amount)}</strong>${r.deposit_paid && r.deposit_paid_at ? `<br><small>Pagado ${ago(r.deposit_paid_at)}</small>` : ''}</span>
-    <label class="switch"><input type="checkbox" data-deposit="${kind}:${r.id}"${r.deposit_paid ? ' checked' : ''}><span></span><em>${r.deposit_paid ? 'Pagado' : 'Pendiente'}</em></label>
+    <span>Deposit (${SITE.depositPct}%): <strong>${money(amount)}</strong>${r.deposit_paid && r.deposit_paid_at ? `<br><small>Paid ${ago(r.deposit_paid_at)}</small>` : ''}</span>
+    <label class="switch"><input type="checkbox" data-deposit="${kind}:${r.id}"${r.deposit_paid ? ' checked' : ''}><span></span><em>${r.deposit_paid ? 'Paid' : 'Pending'}</em></label>
   </div>`;
 }
 
@@ -4551,10 +4551,10 @@ function orderCard(r) {
     <div>
       <div class="card-top"><h3>${escapeHtml(r.number)}</h3><span class="badge ${r.status}">${STATUS_ES[r.status]}</span><span class="meta">${ago(r.created_at)}</span></div>
       <dl class="kv">
-        <dt>Cliente</dt><dd>${escapeHtml(r.customer_name)}</dd>
-        <dt>Correo</dt><dd><a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></dd>
-        <dt>Teléfono</dt><dd><a href="tel:${escapeHtml(r.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(r.phone)}</a></dd>
-        <dt>Recoge</dt><dd><strong>${escapeHtml(dateEs(r.pickup_date))}</strong></dd>
+        <dt>Customer</dt><dd>${escapeHtml(r.customer_name)}</dd>
+        <dt>Email</dt><dd><a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></dd>
+        <dt>Phone</dt><dd><a href="tel:${escapeHtml(r.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(r.phone)}</a></dd>
+        <dt>Pickup</dt><dd><strong>${escapeHtml(dateEs(r.pickup_date))}</strong></dd>
       </dl>
       ${r.status === 'pending' ? conflictWarning(r.pickup_date, r.id) : ''}
       <ul class="items">${r.items.map((it) => `
@@ -4570,8 +4570,8 @@ function orderCard(r) {
       <div class="total">${money(r.total)}</div>
       ${depositBlock('order', r)}
       ${r.status === 'pending' ? `
-        <button class="btn btn-primary" type="button" data-act="accept" data-kind="order" data-id="${r.id}">Aceptar orden</button>
-        <button class="btn btn-outline" type="button" data-act="decline" data-kind="order" data-id="${r.id}">No puedo esta vez</button>` : responseBlock(r, 'order')}
+        <button class="btn btn-primary" type="button" data-act="accept" data-kind="order" data-id="${r.id}">Accept order</button>
+        <button class="btn btn-outline" type="button" data-act="decline" data-kind="order" data-id="${r.id}">Can't this time</button>` : responseBlock(r, 'order')}
     </div>
   </article>`;
 }
@@ -4582,34 +4582,34 @@ function quoteCard(r, photoUrls) {
     <div>
       <div class="card-top"><h3>${escapeHtml(r.number)} · ${escapeHtml(r.kind === 'catering' ? `Catering${r.package ? ` · ${r.package}` : ''}` : r.occasion)}</h3>${r.kind === 'catering' ? '<span class="badge catering">Catering</span>' : ''}<span class="badge ${r.status}">${STATUS_ES[r.status]}</span><span class="meta">${ago(r.created_at)}</span></div>
       <dl class="kv">
-        <dt>Cliente</dt><dd>${escapeHtml(r.customer_name)}</dd>
-        <dt>Correo</dt><dd><a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></dd>
-        ${r.phone ? `<dt>Teléfono</dt><dd><a href="tel:${escapeHtml(r.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(r.phone)}</a></dd>` : ''}
-        <dt>Fecha</dt><dd><strong>${escapeHtml(dateEs(r.event_date))}</strong></dd>
-        <dt>${r.kind === 'catering' ? 'Invitados' : 'Personas'}</dt><dd>${Number(r.servings)}</dd>
-        <dt>Presupuesto</dt><dd>${escapeHtml(r.budget || 'No indicó')}</dd>
+        <dt>Customer</dt><dd>${escapeHtml(r.customer_name)}</dd>
+        <dt>Email</dt><dd><a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></dd>
+        ${r.phone ? `<dt>Phone</dt><dd><a href="tel:${escapeHtml(r.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(r.phone)}</a></dd>` : ''}
+        <dt>Date</dt><dd><strong>${escapeHtml(dateEs(r.event_date))}</strong></dd>
+        <dt>${r.kind === 'catering' ? 'Guests' : 'Servings'}</dt><dd>${Number(r.servings)}</dd>
+        <dt>Budget</dt><dd>${escapeHtml(r.budget || 'Not given')}</dd>
       </dl>
       ${open ? conflictWarning(r.event_date, r.id) : ''}
       <div class="desc">${escapeHtml(r.description)}</div>
       <div class="photos">
-        ${r.ref_image && /^assets\/img\/[a-z0-9-]+\.jpg$/.test(r.ref_image) ? `<a href="${r.ref_image}" target="_blank" rel="noopener" title="Inspiración de la galería"><img src="${r.ref_image}" alt="Foto de la galería que eligió"></a>` : ''}
-        ${(photoUrls || []).map((u) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener"><img src="${escapeHtml(u)}" alt="Foto de referencia del cliente"></a>`).join('')}
+        ${r.ref_image && /^assets\/img\/[a-z0-9-]+\.jpg$/.test(r.ref_image) ? `<a href="${r.ref_image}" target="_blank" rel="noopener" title="Gallery inspiration"><img src="${r.ref_image}" alt="Gallery photo the customer picked"></a>` : ''}
+        ${(photoUrls || []).map((u) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener"><img src="${escapeHtml(u)}" alt="Customer reference photo"></a>`).join('')}
       </div>
     </div>
     <div class="side">
       ${depositBlock('quote', r)}
       ${open ? `
         ${r.status === 'conversation' ? responseBlock(r, 'quote') : ''}
-        <button class="btn btn-primary" type="button" data-act="accept" data-kind="quote" data-id="${r.id}">Enviar precio y aceptar</button>
-        ${r.status === 'pending' ? `<button class="btn btn-outline" type="button" data-act="conversation" data-kind="quote" data-id="${r.id}">Pedir una conversación</button>` : ''}
-        <button class="btn btn-outline" type="button" data-act="decline" data-kind="quote" data-id="${r.id}">No puedo esta vez</button>` : responseBlock(r, 'quote')}
+        <button class="btn btn-primary" type="button" data-act="accept" data-kind="quote" data-id="${r.id}">Send price and accept</button>
+        ${r.status === 'pending' ? `<button class="btn btn-outline" type="button" data-act="conversation" data-kind="quote" data-id="${r.id}">Ask for a conversation</button>` : ''}
+        <button class="btn btn-outline" type="button" data-act="decline" data-kind="quote" data-id="${r.id}">Can't this time</button>` : responseBlock(r, 'quote')}
     </div>
   </article>`;
 }
 
 const FILTERS = {
-  orders: [['pending', 'Por responder'], ['accepted', 'Aceptadas'], ['declined', 'Rechazadas'], ['all', 'Todas']],
-  quotes: [['pending', 'Por responder'], ['conversation', 'En conversación'], ['accepted', 'Aceptadas'], ['declined', 'Rechazadas'], ['catering', 'Catering'], ['all', 'Todas']],
+  orders: [['pending', 'Awaiting reply'], ['accepted', 'Accepted'], ['declined', 'Declined'], ['all', 'All']],
+  quotes: [['pending', 'Awaiting reply'], ['conversation', 'In conversation'], ['accepted', 'Accepted'], ['declined', 'Declined'], ['catering', 'Catering'], ['all', 'All']],
 };
 
 const photoCache = new Map();
@@ -4627,7 +4627,7 @@ async function renderList(kind) {
       : b.created_at.localeCompare(a.created_at)));
   const list = $(`[data-list="${kind}"]`);
   if (!rows.length) {
-    list.innerHTML = `<div class="empty-list">${q ? `No encontré nada con "${escapeHtml(A.search[kind])}".` : f === 'pending' ? '¡Todo al día! No hay nada por responder.' : 'No hay nada aquí todavía.'}</div>`;
+    list.innerHTML = `<div class="empty-list">${q ? `Nothing matches "${escapeHtml(A.search[kind])}".` : f === 'pending' ? 'All caught up! Nothing awaiting a reply.' : 'Nothing here yet.'}</div>`;
     return;
   }
   if (kind === 'orders') { list.innerHTML = rows.map(orderCard).join(''); return; }
@@ -4640,7 +4640,7 @@ async function renderList(kind) {
   list.innerHTML = rows.map((r) => quoteCard(r, r.photo_paths.map((p) => photoCache.get(p)).filter(Boolean))).join('');
 }
 
-/* ---------- Resumen (printable) ---------- */
+/* ---------- Summary (printable) ---------- */
 
 function weekRange(offset = 0) {
   const d = new Date();
@@ -4667,36 +4667,36 @@ function renderSummary() {
   const days = [...new Set(entries.map((e) => e.day))];
   const what = (e) => (e.kind === 'order'
     ? e.r.items.map((it) => `<div><strong>${escapeHtml(it.name)}${Number(it.qty) > 1 ? ` × ${Number(it.qty)}` : ''}</strong><small>${(Array.isArray(it.details) ? it.details : []).map(escapeHtml).join(' · ')}</small></div>`).join('')
-    : `<div><strong>${escapeHtml(e.r.kind === 'catering' ? `Catering${e.r.package ? ` · ${e.r.package}` : ''}` : `Pastel personalizado · ${e.r.occasion}`)}</strong><small>${Number(e.r.servings)} personas · ${escapeHtml(e.r.description)}</small></div>`);
+    : `<div><strong>${escapeHtml(e.r.kind === 'catering' ? `Catering${e.r.package ? ` · ${e.r.package}` : ''}` : `Custom cake · ${e.r.occasion}`)}</strong><small>${Number(e.r.servings)} servings · ${escapeHtml(e.r.description)}</small></div>`);
 
   $('[data-summary-body]').innerHTML = `
     <div class="summary-controls no-print">
-      <label>Desde <input class="input" type="date" data-sum="from" value="${from}"></label>
-      <label>Hasta <input class="input" type="date" data-sum="to" value="${to}" min="${from}"></label>
-      <button class="filter" type="button" data-sum-week="0">Esta semana</button>
-      <button class="filter" type="button" data-sum-week="1">Próxima semana</button>
-      <label class="check-line"><input type="checkbox" data-sum="pending"${pending ? ' checked' : ''}> Incluir pendientes</label>
-      <button class="btn btn-primary btn-sm" type="button" data-print>Descargar PDF / imprimir</button>
+      <label>From <input class="input" type="date" data-sum="from" value="${from}"></label>
+      <label>To <input class="input" type="date" data-sum="to" value="${to}" min="${from}"></label>
+      <button class="filter" type="button" data-sum-week="0">This week</button>
+      <button class="filter" type="button" data-sum-week="1">Next week</button>
+      <label class="check-line"><input type="checkbox" data-sum="pending"${pending ? ' checked' : ''}> Include pending</label>
+      <button class="btn btn-primary btn-sm" type="button" data-print>Download PDF / print</button>
     </div>
     <div class="print-head">
       <div class="script">Sample Bakery</div>
-      <h2>Resumen del ${escapeHtml(dateEs(from, { day: 'numeric', month: 'long' }))} al ${escapeHtml(dateEs(to, { day: 'numeric', month: 'long', year: 'numeric' }))}</h2>
-      <p class="muted">${entries.length} pedido${entries.length === 1 ? '' : 's'} · Total ${money(total)} · Anticipos por cobrar ${money(owed)}</p>
+      <h2>Summary from ${escapeHtml(dateEs(from, { day: 'numeric', month: 'long' }))} to ${escapeHtml(dateEs(to, { day: 'numeric', month: 'long', year: 'numeric' }))}</h2>
+      <p class="muted">${entries.length} order${entries.length === 1 ? '' : 's'} · Total ${money(total)} · Deposits to collect ${money(owed)}</p>
     </div>
     ${days.length ? days.map((day) => `
       <section class="sum-day">
         <h3>${escapeHtml(dateEs(day))}</h3>
         <table class="data-table sum-table">
-          <thead><tr><th>Pedido</th><th>Cliente</th><th>Qué hay que preparar</th><th class="r">Total</th><th class="r">Anticipo</th></tr></thead>
+          <thead><tr><th>Order</th><th>Customer</th><th>What to prepare</th><th class="r">Total</th><th class="r">Deposit</th></tr></thead>
           <tbody>${entries.filter((e) => e.day === day).map((e) => `<tr>
-            <td><strong>${escapeHtml(e.r.number)}</strong>${e.r.status !== 'accepted' ? '<br><span class="badge pending">Pendiente</span>' : ''}</td>
+            <td><strong>${escapeHtml(e.r.number)}</strong>${e.r.status !== 'accepted' ? '<br><span class="badge pending">Pending</span>' : ''}</td>
             <td>${escapeHtml(e.r.customer_name)}<br><small>${escapeHtml(e.r.phone || e.r.email)}</small></td>
             <td class="sum-what">${what(e)}</td>
             <td class="r">${amountOf(e) ? money(amountOf(e)) : '—'}</td>
-            <td class="r">${e.r.status !== 'accepted' ? '—' : e.r.deposit_paid ? 'Pagado' : `<strong>${money(depositOf(e))}</strong><br><small>por cobrar</small>`}</td>
+            <td class="r">${e.r.status !== 'accepted' ? '—' : e.r.deposit_paid ? 'Paid' : `<strong>${money(depositOf(e))}</strong><br><small>to collect</small>`}</td>
           </tr>`).join('')}</tbody>
         </table>
-      </section>`).join('') : '<div class="empty-list">No hay pedidos confirmados en estas fechas.</div>'}`;
+      </section>`).join('') : '<div class="empty-list">No confirmed orders in these dates.</div>'}`;
 }
 
 /* ---------- Actions ---------- */
@@ -4718,39 +4718,39 @@ function openModal(html, onSubmit) {
   form.querySelector('input, textarea, select')?.focus();
 }
 
-const cancelBtn = '<button class="btn btn-outline" value="cancel" formnovalidate>Cancelar</button>';
+const cancelBtn = '<button class="btn btn-outline" value="cancel" formnovalidate>Cancel</button>';
 
 function findRow(kind, id) { return A[kind === 'order' ? 'orders' : 'quotes'].find((r) => r.id === id); }
 
 function openAccept(kind, row) {
   const day = kind === 'order' ? row.pickup_date : row.event_date;
   openModal(`
-    <h2>${kind === 'order' ? 'Aceptar orden' : 'Enviar precio'} ${escapeHtml(row.number)}</h2>
-    <p class="muted">Para ${escapeHtml(dateEs(day).toLowerCase())} · ${escapeHtml(row.customer_name)}</p>
+    <h2>${kind === 'order' ? 'Accept order' : 'Send price'} ${escapeHtml(row.number)}</h2>
+    <p class="muted">For ${escapeHtml(dateEs(day))} · ${escapeHtml(row.customer_name)}</p>
     ${conflictWarning(day, row.id)}
-    ${kind === 'quote' ? `<div class="field" style="margin-top:18px"><label for="m-price">Precio total (USD)</label>
-      <input class="input" id="m-price" name="price" type="number" min="1" step="0.01" required placeholder="Ej. 180"></div>` : ''}
-    <div class="field" style="margin-top:${kind === 'quote' ? '0' : '18px'}"><label for="m-msg">Mensaje para el cliente <span class="muted" style="font-weight:400">(opcional)</span></label>
-      <textarea class="textarea" id="m-msg" name="message" maxlength="1000" style="min-height:100px" placeholder="${kind === 'order' ? 'Ej. Te espero a las 3pm, la dirección es…' : 'Ej. Incluye 3 pisos, flores naturales y topper dorado.'}"></textarea></div>
-    <div class="modal-actions">${cancelBtn}<button class="btn btn-primary" type="submit">${kind === 'order' ? 'Aceptar y avisar' : 'Enviar precio'}</button></div>`,
+    ${kind === 'quote' ? `<div class="field" style="margin-top:18px"><label for="m-price">Total price (USD)</label>
+      <input class="input" id="m-price" name="price" type="number" min="1" step="0.01" required placeholder="e.g. 180"></div>` : ''}
+    <div class="field" style="margin-top:${kind === 'quote' ? '0' : '18px'}"><label for="m-msg">Message for the customer <span class="muted" style="font-weight:400">(optional)</span></label>
+      <textarea class="textarea" id="m-msg" name="message" maxlength="1000" style="min-height:100px" placeholder="${kind === 'order' ? 'e.g. See you at 3pm, the address is…' : 'e.g. Includes 3 tiers, fresh flowers and a gold topper.'}"></textarea></div>
+    <div class="modal-actions">${cancelBtn}<button class="btn btn-primary" type="submit">${kind === 'order' ? 'Accept and notify' : 'Send price'}</button></div>`,
   (form, btn) => respond(btn, { kind, id: row.id, action: 'accept', price: form.price?.value, message: form.message.value }));
 }
 
 function openDecline(kind, row) {
   const day = kind === 'order' ? row.pickup_date : row.event_date;
   openModal(`
-    <h2>No puedo esta vez — ${escapeHtml(row.number)}</h2>
-    <p class="muted">Para ${escapeHtml(dateEs(day).toLowerCase())} · ${escapeHtml(row.customer_name)}</p>
-    <div class="reasons" role="radiogroup" aria-label="Motivo">
+    <h2>Can't this time — ${escapeHtml(row.number)}</h2>
+    <p class="muted">For ${escapeHtml(dateEs(day))} · ${escapeHtml(row.customer_name)}</p>
+    <div class="reasons" role="radiogroup" aria-label="Reason">
       ${REASONS_ES.map((r, i) => `<label><input type="radio" name="reason" value="${r.id}"${i === 0 ? ' checked' : ''}><span><strong>${r.label}</strong></span></label>`).join('')}
     </div>
-    <div class="field"><label for="m-msg">Explícale al cliente por qué <span class="muted" style="font-weight:400">(lo lee en su correo, firmado por ti)</span></label>
+    <div class="field"><label for="m-msg">Tell the customer why <span class="muted" style="font-weight:400">(they read it in their email, signed by you)</span></label>
       <textarea class="textarea" id="m-msg" name="message" maxlength="1000" minlength="10" required style="min-height:120px">${escapeHtml(REASONS_ES[0].text)}</textarea>
-      <div class="hint">Te dejamos una sugerencia en inglés; cámbiala como quieras.</div></div>
-    <div class="field"><label for="m-date">¿Le sugieres otra fecha? <span class="muted" style="font-weight:400">(opcional)</span></label>
+      <div class="hint">Here's a suggested message; change it however you like.</div></div>
+    <div class="field"><label for="m-date">Suggest another date? <span class="muted" style="font-weight:400">(optional)</span></label>
       <input class="input" id="m-date" name="suggested" type="date" min="${todayStr()}"></div>
-    <div class="customer-sees">El correo le agradece, incluye tu explicación, le dice que te encantaría hornear para él/ella en otra ocasión y le deja tu WhatsApp y correo.${kind === 'order' ? ' También le confirma que no se le cobró nada.' : ''}</div>
-    <div class="modal-actions">${cancelBtn}<button class="btn btn-primary" type="submit">Enviar respuesta</button></div>`,
+    <div class="customer-sees">The email thanks them, includes your explanation, says you'd love to bake for them another time and gives your WhatsApp and email.${kind === 'order' ? ' It also confirms they were not charged.' : ''}</div>
+    <div class="modal-actions">${cancelBtn}<button class="btn btn-primary" type="submit">Send reply</button></div>`,
   (form, btn) => respond(btn, { kind, id: row.id, action: 'decline', reason: form.reason.value, message: form.message.value, suggestedDate: form.suggested.value || null }));
   const form = modalForm();
   let suggestion = REASONS_ES[0].text;
@@ -4765,11 +4765,11 @@ function openDecline(kind, row) {
 
 function openConversation(row) {
   openModal(`
-    <h2>Pedir una conversación — ${escapeHtml(row.number)}</h2>
-    <p class="muted">${escapeHtml(row.customer_name)} recibirá un correo con un botón para escribirte por WhatsApp y otro para responderte por correo.</p>
-    <div class="field" style="margin-top:18px"><label for="m-msg">¿Qué quieres preguntarle? <span class="muted" style="font-weight:400">(opcional)</span></label>
-      <textarea class="textarea" id="m-msg" name="message" maxlength="1000" style="min-height:110px" placeholder="Ej. ¿Me compartes los colores exactos de la decoración y si quieres flores naturales o de azúcar?"></textarea></div>
-    <div class="modal-actions">${cancelBtn}<button class="btn btn-primary" type="submit">Enviar</button></div>`,
+    <h2>Ask for a conversation — ${escapeHtml(row.number)}</h2>
+    <p class="muted">${escapeHtml(row.customer_name)} will get an email with a button to message you on WhatsApp and another to reply by email.</p>
+    <div class="field" style="margin-top:18px"><label for="m-msg">What do you want to ask? <span class="muted" style="font-weight:400">(optional)</span></label>
+      <textarea class="textarea" id="m-msg" name="message" maxlength="1000" style="min-height:110px" placeholder="e.g. Could you share the exact decoration colors and whether you'd like fresh or sugar flowers?"></textarea></div>
+    <div class="modal-actions">${cancelBtn}<button class="btn btn-primary" type="submit">Send</button></div>`,
   (form, btn) => respond(btn, { kind: 'quote', id: row.id, action: 'conversation', message: form.message.value }));
 }
 
@@ -4782,34 +4782,34 @@ function htmlToText(html) {
 async function respond(btn, payload) {
   btn.disabled = true;
   const label = btn.textContent;
-  btn.textContent = 'Enviando…';
+  btn.textContent = 'Sending…';
   const { data, error } = await sb.functions.invoke('respond', { body: payload });
   btn.disabled = false;
   btn.textContent = label;
   if (error || !data?.ok) {
-    let msg = 'No se pudo guardar. Intenta de nuevo.';
+    let msg = "Couldn't save. Please try again.";
     try { msg = (await error?.context?.json())?.error || msg; } catch { /* keep default */ }
     toast(msg);
     return;
   }
   modal().close();
   await loadAll();
-  if (data.emailSent) { toast('Listo. El cliente ya recibió el correo.'); return; }
+  if (data.emailSent) { toast('Done. The customer got the email.'); return; }
 
   const row = findRow(payload.kind, payload.id);
   const text = htmlToText(data.preview.html);
   openModal(`
-    <h2>Respuesta guardada</h2>
-    <p class="muted" style="margin-bottom:14px">El envío automático de correos aún no está activado. Envíale este mensaje a <strong>${escapeHtml(row.email)}</strong>:</p>
-    <iframe class="email-preview" sandbox title="Vista previa del correo"></iframe>
+    <h2>Reply saved</h2>
+    <p class="muted" style="margin-bottom:14px">Automatic emails aren't turned on yet. Send this message to <strong>${escapeHtml(row.email)}</strong>:</p>
+    <iframe class="email-preview" sandbox title="Email preview"></iframe>
     <div class="modal-actions">
-      <button class="btn btn-outline" type="button" data-copy>Copiar texto</button>
-      <a class="btn btn-primary" href="mailto:${escapeHtml(row.email)}?subject=${encodeURIComponent(data.preview.subject)}&body=${encodeURIComponent(text.slice(0, 1800))}">Abrir en mi correo</a>
-      <button class="btn btn-outline" value="cancel">Cerrar</button>
+      <button class="btn btn-outline" type="button" data-copy>Copy text</button>
+      <a class="btn btn-primary" href="mailto:${escapeHtml(row.email)}?subject=${encodeURIComponent(data.preview.subject)}&body=${encodeURIComponent(text.slice(0, 1800))}">Open in my email</a>
+      <button class="btn btn-outline" value="cancel">Close</button>
     </div>`, () => {});
   $('.email-preview').srcdoc = data.preview.html;
   $('[data-copy]').onclick = async () => {
-    try { await navigator.clipboard.writeText(`${data.preview.subject}\n\n${text}`); toast('Texto copiado'); } catch { toast('No se pudo copiar'); }
+    try { await navigator.clipboard.writeText(`${data.preview.subject}\n\n${text}`); toast('Text copied'); } catch { toast("Couldn't copy"); }
   };
 }
 
@@ -4834,18 +4834,18 @@ function daysBetween(from, to) {
 }
 
 async function blockRange(from, to, note) {
-  if (!from || !to || to < from) { toast('Revisa las fechas: "Hasta" debe ser igual o después de "Desde".'); return; }
+  if (!from || !to || to < from) { toast('Check the dates: "To" must be the same as or after "From".'); return; }
   const days = daysBetween(from, to).filter((d) => !A.blocked.has(d));
-  if (!days.length) { toast('Esos días ya están bloqueados.'); return; }
+  if (!days.length) { toast('Those days are already blocked.'); return; }
   const busy = days.flatMap((d) => eventsOn(d).map((e) => `${dateEs(d, { day: 'numeric', month: 'short' })}: ${e.label}`));
-  if (busy.length && !confirm(`Ya tienes pedidos en esos días:\n\n${busy.join('\n')}\n\nBloquear no los cancela (respóndelos tú en Órdenes / Cotizaciones). Solo evita pedidos nuevos.\n\n¿Bloquear de todas formas?`)) return;
+  if (busy.length && !confirm(`You already have orders on those days:\n\n${busy.join('\n')}\n\nBlocking doesn't cancel them (answer them in Orders / Quotes). It only stops new orders.\n\nBlock anyway?`)) return;
   if (A.saving) return;
   A.saving = true;
   const { error } = await sb.from('blocked_dates').insert(days.map((day) => ({ day, note: note || null })));
   A.saving = false;
-  if (error) { toast('No se pudo guardar el cambio.'); return; }
+  if (error) { toast("Couldn't save the change."); return; }
   await loadAll();
-  toast(days.length === 1 ? 'Día bloqueado' : `${days.length} días bloqueados`);
+  toast(days.length === 1 ? 'Day blocked' : `${days.length} days blocked`);
 }
 
 async function unblockRange(from, to) {
@@ -4854,9 +4854,9 @@ async function unblockRange(from, to) {
   const days = daysBetween(from, to);
   const { error } = await sb.from('blocked_dates').delete().in('day', days);
   A.saving = false;
-  if (error) { toast('No se pudo guardar el cambio.'); return; }
+  if (error) { toast("Couldn't save the change."); return; }
   await loadAll();
-  toast(days.length === 1 ? 'Día desbloqueado' : `${days.length} días desbloqueados`);
+  toast(days.length === 1 ? 'Day unblocked' : `${days.length} days unblocked`);
 }
 
 function showTab(tab) {
@@ -4902,13 +4902,13 @@ let refreshTimer;
 // Data is only readable with a 2FA session (aal2): enforced by is_admin() in the database.
 async function secureEnter() {
   const { data: aal, error } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (error) { showView('login'); loginMessage('No se pudo verificar la sesión. Vuelve a entrar.'); return; }
+  if (error) { showView('login'); loginMessage("Couldn't verify the session. Please sign in again."); return; }
   if (aal.currentLevel === 'aal2') { enterApp(); return; }
   const { data: isAccount } = await sb.rpc('is_admin_account');
   if (!isAccount) {
     await sb.auth.signOut();
     showView('login');
-    loginMessage('Esta cuenta no tiene acceso al portal.');
+    loginMessage("This account doesn't have access to the portal.");
     return;
   }
   const { data: factors } = await sb.auth.mfa.listFactors();
@@ -4917,11 +4917,11 @@ async function secureEnter() {
   else mfaEnroll(factors?.all || []);
 }
 
-const signOutBtn = '<button class="link-btn" type="button" data-mfa-out>Salir</button>';
+const signOutBtn = '<button class="link-btn" type="button" data-mfa-out>Sign out</button>';
 
 function mfaCodeForm(button) {
   return `<form data-mfa-form novalidate style="margin-top:18px;text-align:left">
-    <div class="field"><label for="mfa-code">Código de 6 números</label>
+    <div class="field"><label for="mfa-code">6-digit code</label>
       <input class="input" id="mfa-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\\d{6}" maxlength="6" required
         style="font-size:24px;letter-spacing:.3em;text-align:center"></div>
     <button class="btn btn-primary btn-block" type="submit">${button}</button>
@@ -4936,12 +4936,12 @@ function wireMfaForm(factorId) {
     e.preventDefault();
     const msg = $('[data-mfa-msg]');
     const code = form.code.value.replace(/\s/g, '');
-    if (!/^\d{6}$/.test(code)) { msg.hidden = false; msg.textContent = 'Escribe los 6 números que aparecen en la app.'; return; }
+    if (!/^\d{6}$/.test(code)) { msg.hidden = false; msg.textContent = 'Type the 6 digits shown in the app.'; return; }
     const btn = form.querySelector('[type="submit"]');
     btn.disabled = true;
     const { error } = await sb.auth.mfa.challengeAndVerify({ factorId, code });
     btn.disabled = false;
-    if (error) { msg.hidden = false; msg.textContent = 'Código incorrecto o vencido. Espera el siguiente código e inténtalo otra vez.'; form.code.select(); return; }
+    if (error) { msg.hidden = false; msg.textContent = 'Wrong or expired code. Wait for the next code and try again.'; form.code.select(); return; }
     enterApp();
   });
 }
@@ -4952,20 +4952,20 @@ async function mfaEnroll(existing) {
   }
   const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Admin portal' });
   showView('mfa');
-  if (error) { $('[data-mfa]').innerHTML = `<p>No se pudo iniciar la configuración. Recarga la página.</p>${signOutBtn}`; return; }
+  if (error) { $('[data-mfa]').innerHTML = `<p>Couldn't start the setup. Reload the page.</p>${signOutBtn}`; return; }
   $('[data-mfa]').innerHTML = `
     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiNBMzFCM0IiLz48cmVjdCB4PSIxNiIgeT0iMzAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNGRkZCRjMiLz48cmVjdCB4PSIyMiIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiNGN0Q5REYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjQzlBMjRCIi8+PC9zdmc+Cg==" alt="" class="login-logo">
-    <h2 style="font-size:24px;margin:8px 0">Protege tu portal</h2>
-    <p class="muted" style="font-size:15px">Además de tu contraseña, pediremos un código de tu celular. Así nadie más puede entrar.</p>
+    <h2 style="font-size:24px;margin:8px 0">Protect your portal</h2>
+    <p class="muted" style="font-size:15px">Besides your password, we'll ask for a code from your phone. That way nobody else can get in.</p>
     <ol class="howto" style="text-align:left;margin-top:16px">
-      <li>Instala <strong>Google Authenticator</strong> o <strong>Microsoft Authenticator</strong> en tu celular.</li>
-      <li>En la app toca <strong>+</strong> y escanea este código:</li>
+      <li>Install <strong>Google Authenticator</strong> or <strong>Microsoft Authenticator</strong> on your phone.</li>
+      <li>In the app, tap <strong>+</strong> and scan this code:</li>
     </ol>
-    <img src="${escapeHtml(data.totp.qr_code)}" alt="Código QR para la app de verificación" style="width:200px;height:200px;margin:8px auto;background:#fff;border-radius:12px;padding:8px">
-    <details style="font-size:13px;margin-bottom:6px"><summary class="muted">¿No puedes escanear? Escribe esta clave</summary>
+    <img src="${escapeHtml(data.totp.qr_code)}" alt="QR code for the authenticator app" style="width:200px;height:200px;margin:8px auto;background:#fff;border-radius:12px;padding:8px">
+    <details style="font-size:13px;margin-bottom:6px"><summary class="muted">Can't scan? Type this key</summary>
       <code style="display:block;word-break:break-all;margin-top:8px;font-size:14px">${escapeHtml(data.totp.secret)}</code></details>
-    <ol class="howto" start="3" style="text-align:left"><li>Escribe el código que muestra la app.</li></ol>
-    ${mfaCodeForm('Activar y entrar')}
+    <ol class="howto" start="3" style="text-align:left"><li>Type the code the app shows.</li></ol>
+    ${mfaCodeForm('Turn on and sign in')}
     ${signOutBtn}`;
   wireMfaForm(data.id);
 }
@@ -4974,10 +4974,10 @@ function mfaVerify(factorId) {
   showView('mfa');
   $('[data-mfa]').innerHTML = `
     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiNBMzFCM0IiLz48cmVjdCB4PSIxNiIgeT0iMzAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNGRkZCRjMiLz48cmVjdCB4PSIyMiIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiNGN0Q5REYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjQzlBMjRCIi8+PC9zdmc+Cg==" alt="" class="login-logo">
-    <h2 style="font-size:24px;margin:8px 0">Código de verificación</h2>
-    <p class="muted" style="font-size:15px">Abre tu app de verificación y escribe el código de <strong>Sample Bakery</strong>.</p>
-    ${mfaCodeForm('Entrar')}
-    <p class="hint" style="margin-top:14px">¿Perdiste tu celular? Pide a quien te ayudó a configurar el portal que restablezca tu verificación.</p>
+    <h2 style="font-size:24px;margin:8px 0">Verification code</h2>
+    <p class="muted" style="font-size:15px">Open your authenticator app and type the <strong>Sample Bakery</strong> code.</p>
+    ${mfaCodeForm('Sign in')}
+    <p class="hint" style="margin-top:14px">Lost your phone? Ask whoever set up the portal for you to reset your verification.</p>
     ${signOutBtn}`;
   wireMfaForm(factorId);
 }
@@ -4987,7 +4987,7 @@ async function enterApp() {
   if (!ok) {
     await sb.auth.signOut();
     showView('login');
-    loginMessage('Esta cuenta no tiene acceso al portal.');
+    loginMessage("This account doesn't have access to the portal.");
     return;
   }
   showView('app');
@@ -5015,12 +5015,12 @@ function wireApp() {
       if (t.dataset.act === 'decline') openDecline(t.dataset.kind, row);
       if (t.dataset.act === 'conversation') openConversation(row);
     }
-    if ('refresh' in t.dataset) loadAll().then(() => toast('Actualizado'));
+    if ('refresh' in t.dataset) loadAll().then(() => toast('Refreshed'));
     if (t.dataset.sumWeek) { const [from, to] = weekRange(Number(t.dataset.sumWeek)); A.summary = { ...A.summary, from, to }; renderSummary(); }
     if ('print' in t.dataset) {
       // The saved PDF takes its file name from the page title.
       const title = document.title;
-      document.title = `Resumen Sample Bakery ${A.summary.from} a ${A.summary.to}`;
+      document.title = `Sample Bakery summary ${A.summary.from} to ${A.summary.to}`;
       window.print();
       document.title = title;
     }
@@ -5050,10 +5050,10 @@ function wireApp() {
       const row = findRow(kind, id);
       const patch = { deposit_paid: t.checked, deposit_paid_at: t.checked ? new Date().toISOString() : null };
       const { error } = await sb.from(kind === 'order' ? 'orders' : 'quotes').update(patch).eq('id', id);
-      if (error) { t.checked = !t.checked; toast('No se pudo guardar.'); return; }
+      if (error) { t.checked = !t.checked; toast("Couldn't save."); return; }
       Object.assign(row, patch);
       renderAll();
-      toast(t.checked ? 'Anticipo marcado como pagado' : 'Anticipo marcado como pendiente');
+      toast(t.checked ? 'Deposit marked as paid' : 'Deposit marked as pending');
     }
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('[data-view="app"]').hidden) loadAll(); });
@@ -5069,22 +5069,22 @@ function wireLogin() {
     loginMessage('');
     const { error } = await sb.auth.signInWithPassword({ email: form.email.value.trim(), password: form.password.value });
     btn.disabled = false;
-    if (error) { loginMessage('Correo o contraseña incorrectos.'); return; }
+    if (error) { loginMessage('Wrong email or password.'); return; }
     form.password.value = '';
     secureEnter();
   });
   $('[data-forgot]').addEventListener('click', async () => {
     const email = form.email.value.trim().toLowerCase();
-    if (!email) { loginMessage('Escribe tu correo arriba y vuelve a tocar "Olvidé mi contraseña".'); return; }
-    if (!form.email.checkValidity() || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { loginMessage('Revisa el correo: parece que tiene un error.'); return; }
+    if (!email) { loginMessage('Type your email above and tap "Forgot my password" again.'); return; }
+    if (!form.email.checkValidity() || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { loginMessage('Check the email: it looks like it has a typo.'); return; }
     const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
     if (error) {
       loginMessage(/rate|security purposes/i.test(error.message)
-        ? 'Se pidieron demasiados correos seguidos. Espera unos minutos y vuelve a intentar.'
-        : `No se pudo enviar el correo: ${error.message}`);
+        ? 'Too many emails were requested in a row. Wait a few minutes and try again.'
+        : `Couldn't send the email: ${error.message}`);
       return;
     }
-    loginMessage(`Listo. Revisa ${email} (también la carpeta de Spam) y abre el enlace para crear tu contraseña.`);
+    loginMessage(`Done. Check ${email} (and the Spam folder) and open the link to create your password.`);
   });
 }
 
@@ -5093,20 +5093,20 @@ function askNewPassword() {
   if (askedPassword) return;
   askedPassword = true;
   openModal(`
-    <h2>Crea tu contraseña</h2>
-    <p class="muted">Mínimo 8 caracteres.</p>
-    <div class="field" style="margin-top:16px"><label for="m-pass">Nueva contraseña</label>
+    <h2>Create your password</h2>
+    <p class="muted">At least 8 characters.</p>
+    <div class="field" style="margin-top:16px"><label for="m-pass">New password</label>
       <input class="input" id="m-pass" name="password" type="password" minlength="8" required autocomplete="new-password"></div>
-    <div class="modal-actions"><button class="btn btn-primary" type="submit">Guardar</button></div>`,
+    <div class="modal-actions"><button class="btn btn-primary" type="submit">Save</button></div>`,
   async (form, btn) => {
     if (!form.reportValidity()) return;
     btn.disabled = true;
     const { error } = await sb.auth.updateUser({ password: form.password.value });
     btn.disabled = false;
-    if (error) { toast('No se pudo guardar la contraseña.'); return; }
+    if (error) { toast("Couldn't save the password."); return; }
     modal().close();
     history.replaceState(null, '', location.pathname);
-    toast('Contraseña guardada');
+    toast('Password saved');
     secureEnter();
   });
 }
@@ -5132,7 +5132,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 </script>
   <script>
     document.querySelector('[data-demo-reset]').addEventListener('click', async () => {
-      if (!confirm('¿Volver a los datos de ejemplo del principio? Se borran los cambios que hiciste en esta demo.')) return;
+      if (!confirm('Go back to the original sample data? This erases the changes you made in this demo.')) return;
       DemoPortal.reset();
       CafeDemo.reset();
       location.reload();
