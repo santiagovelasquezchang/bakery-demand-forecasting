@@ -203,7 +203,7 @@
           <li><strong>Recipes</strong>: how much of each ingredient every menu item uses — 97 lines across 27 menu items.</li>
         </ul>
         <p><strong>Why the recipes table matters.</strong> The forecast predicts items, but the bakery buys ingredients. The recipes table is the bridge: if the forecast says 100 lattes next week and a latte uses 8 oz of milk, the planner knows to expect about 800 oz of milk. Comparing that expected usage with current stock gives the weekly order plan.</p>
-        <p>Each ingredient follows one of three buying rules, chosen by how fast it spoils and how long it takes to arrive: periodic review for fresh dairy, reorder point for coffee beans and tea, and a visual two-bin rule for packaging (see the inventory framework below).</p>
+        <p>Each ingredient follows one of four buying rules, chosen by how fast it spoils and how long it takes to arrive: a reorder point for coffee beans and tea, a periodic count for fresh dairy, and a red line or two bins on the shelf for packaging (see the inventory framework below). The rule is stored per material and can be changed item by item.</p>
         <p class="formula">The cleaning queries, the recipes table, the weekly planner and the dashboard are built and running; the planner rebuilds the order plan each morning. Still open: ingredient costs are rough estimates until the partner supplies real figures, stock levels are placeholders until scanner counts begin, and the forecast is re-run by hand each week.</p>
       </div>
     </section>
@@ -303,13 +303,15 @@
             <tbody>
               <tr><td>A · Perishables</td><td>Milk, dairy</td><td><strong>Periodic review</strong> at fixed times (e.g. twice a week): order Q = max(0, T − I), with T = (P + L)·d + S</td><td>Buys only what covers the next cycle, so less spoils</td></tr>
               <tr><td>B · Core dry goods</td><td>Coffee beans, tea</td><td><strong>Reorder point</strong>: order when stock falls to ROP = d·L + SS</td><td>A safety buffer covers shipping delays, so they never run out</td></tr>
-              <tr><td>C · Packaging, drinks</td><td>Cups, lids, straws, cans</td><td><strong>Two-bin / red line</strong>: opening the second bin triggers a reorder</td><td>No counting or data entry for cheap, bulky items</td></tr>
+              <tr><td>C · Packaging, drinks</td><td>Cups, lids, straws</td><td><strong>Two bins</strong>: opening the reserve bin triggers a reorder</td><td>No counting or data entry for cheap, bulky items</td></tr>
+              <tr><td>C · Packaging, drinks</td><td>Cans, bottled drinks</td><td><strong>Red line</strong>: stock drops below a marker on the shelf</td><td>A glance is enough; staff act on site</td></tr>
             </tbody>
           </table>
         </div>
         <p class="formula">d = average daily demand · P = time between reviews · L = supplier lead time · I = stock on hand · S, SS = safety stock · T = order-up-to level</p>
+        <p style="margin-top:12px"><strong>Guard rails.</strong> An order is never larger than what sells before the material expires, quantities are rounded up to whole supplier packs, a pack too big to use in time is flagged, and missing data returns “needs input” rather than a guess.</p>
         <p style="margin-top:12px"><strong>Keeping it honest.</strong> Real consumption is recipe usage plus waste, so staff log closing counts and waste (expired milk, coffee used to calibrate the grinder). New stock goes behind old stock (first in, first out) and open dairy gets a use-by label.</p>
-        <p><strong>Why it matters.</strong> Staff no longer track every item by hand, perishables are topped up precisely instead of by habit, and core items have a buffer against stockouts. It runs today in free tools (Google Sheets and Forms) and moves directly onto the shared database (Fig. 2b), with counts from the scanner.</p>
+        <p><strong>Why it matters.</strong> Staff no longer track every item by hand, perishables are topped up precisely instead of by habit, and core items have a buffer against stockouts. The logic reads the shared inventory and recipe tables and the live sales menu, and every recipe ingredient resolves. Sale deduction with its safety rules, low-stock alerts and the reorder planner all work; automatic stock deduction is switched on once the opening count is done.</p>
       </div>
 
       <div class="card" style="margin-top:16px">
@@ -380,9 +382,12 @@
               <tr><td>Order checks</td><td>Database functions (RPC)</td><td>Re-check prices, notice and dates before an order is saved.</td></tr>
               <tr><td>Security</td><td>Row-level security, two-factor login</td><td>Customers can only send orders, never read them. Only the owner, after password and app code, can see them.</td></tr>
               <tr><td>Emails</td><td>Edge function</td><td>Sends the confirmation or decline message when the owner answers.</td></tr>
+              <tr><td>Payments</td><td>Stripe</td><td>50% deposit or full price at checkout, balance paid later, every payment re-checked with Stripe.</td></tr>
             </tbody>
           </table>
         </div>
+        <p style="margin-top:18px"><strong>Payments.</strong> Checkout takes a 50% deposit or the full price, the balance is paid from a payment page later, and every payment is re-checked with Stripe before the order is confirmed on the calendar. It works end to end in Stripe test mode; online payment stays off until the owners activate their own account, and deposits are meanwhile recorded in the portal as paid by cash or transfer.</p>
+        <p style="margin-top:12px"><strong>One portal for the whole team.</strong> Each teammate’s work became a tab on the same login: Forecast (the weekly forecast of the top 18 items with ranges and ratings), Purchasing (the daily order plan), Inventory (the phone scanner), Counter (counter orders from New to Done) and Stock (levels, low-stock alerts and a change log), alongside the owner’s own calendar, orders, quotes, summary and menu tabs.</p>
         <p style="margin-top:18px"><strong>Why it matters for the project.</strong> The forecast in piece 1 only covers the café, because custom cakes had no history. From now on, every website order is a dated, priced, itemized record, so custom-cake demand can be forecast too, and recipes can turn confirmed orders into ingredient lists for the inventory rules.</p>
         <a class="btn" href="src/web/index.html">Try the ordering demo →</a>
         <p class="formula">Runs on synthetic sample data in your browser. No real products, prices or customers.</p>
