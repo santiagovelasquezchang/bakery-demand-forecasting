@@ -69,7 +69,7 @@ In collaboration with a small bakery cafe, we used point-of-sale records coverin
 
 Custom cake orders and stock counts were the main data gaps: one lived only in chat conversations, the other on paper. Sections 3 and 4.4 close those gaps going forward. The database schema behind the website links customers, orders, products and ingredients:
 
-![Entity-relationship diagram in two halves. Left: the ordering website schema with categories, products, customers, orders, order items, custom cake requests, ingredients and product ingredients. Right: the point-of-sale tables (pos_sales, item_aliases, cafe_settings, inventory_ledger, stock_scans), the SQL cleaning views (pos_sales_clean, cafe_weeks, cafe_weekday_weights), recipes and materials (menu_items, recipes, ingredients, stock_products, ingredient_stock, stock_on_hand), the forecast tables and the weekly plan tables](docs/figures/er-diagram-live.webp)
+![Entity-relationship diagram of the live database in five groups. Ordering website and portal: catalog_products, builder_options, blocked_dates, site_settings, admins, orders, quotes, payments, square_checkouts and the counter order tables. Point of sale in: the sales upload path from the owner portal into pos_sales, with item_aliases, cafe_settings, inventory_ledger and stock_scans. SQL cleaning: pos_sales_clean, cafe_weeks and cafe_weekday_weights. Recipes and materials: menu_items, recipes, ingredients, stock_products, ingredient_stock and stock_on_hand. Forecast and weekly plan: forecast_runs, forecast_weekly, forecast_store_weekly and the planner tables](docs/figures/er-diagram-live.webp)
 
 ### 2.1 Data Foundation: Database and Inventory Layer
 
@@ -81,7 +81,7 @@ The partner supplied exports as CSV files. These were loaded into a Supabase (Po
 
 On top of the sales tables we added an inventory layer: an **ingredients** table (group, shelf life, estimated cost, lead time, replenishment model, current stock) covering 137 materials, and a **recipes** table of 97 lines across 27 menu items linking each item to the ingredients it uses. Together they convert sales into expected ingredient usage, which is what the weekly planner needs.
 
-Each ingredient follows one of three replenishment policies, chosen by how fast it spoils and how long it takes to arrive: periodic review for fresh dairy, reorder point for coffee beans and tea, and a visual two-bin rule for packaging.
+Each ingredient follows one of four replenishment rules, chosen by how fast it spoils and how long it takes to arrive: a reorder point for coffee beans and tea, a periodic count for fresh dairy, and a red line or two bins on the shelf for packaging and drinks. The rule is stored per material and can be changed item by item.
 
 **What runs today**
 - SQL cleaning views run inside the database on every upload: item names folded through an alias table, refunds netted, duplicate rows dropped, short weeks scaled to a five-day basis and unusual weeks set aside. Of 97 weeks of history, 89 are clean enough to model from.
@@ -156,7 +156,7 @@ Each forecast comes with a **likely range**: the 5th to 95th percentile of the m
 
 A lightweight, data-driven inventory framework for small food and beverage businesses such as independent cafes and bakeries. It bridges the gap between **predictive sales forecasting** and **prescriptive procurement**, translating anticipated customer demand into exact raw material order quantities while respecting real-world constraints like shelf life, minimum order quantities (MOQ) and supplier lead times.
 
-![Four phases: demand ingestion reads the weekly forecast; BOM explosion multiplies it by recipe usage; each ingredient goes through its class rule (periodic review, reorder point or two-bin); purchase orders are rounded up to whole packs and split into a supermarket list and an online order sheet. Real consumption equals recipe usage plus waste.](docs/figures/inventory-pipeline.svg)
+![Four phases: demand ingestion reads the weekly forecast; BOM explosion multiplies it by recipe usage; each ingredient goes through its class rule (periodic count, reorder point, two bins or a red line); purchase orders are rounded up to whole packs and split into a supermarket list and an online order sheet. Real consumption equals recipe usage plus waste.](docs/figures/inventory-pipeline.svg)
 
 **Core components**
 
@@ -174,7 +174,8 @@ A lightweight, data-driven inventory framework for small food and beverage busin
 |---|---|---|---|
 | A · Perishables | Milk, fresh produce | **Periodic review (P-model)** | Audit at fixed intervals; order Q = max(0, T − I), where T = (P + L) × d + S |
 | B · Core dry goods | Espresso beans, syrups, tea | **Continuous review (ROP)** | Order when stock falls to ROP = (d × L) + SS |
-| C · Packaging and drinks | Cups, lids, straws, bottled drinks | **Two-bin / red line** | Opening the second bin or exposing the red line triggers a bulk reorder |
+| C · Packaging | Cups, lids, straws | **Two bins** | The first bin is empty and the reserve is opened; staff act on site |
+| C · Drinks | Cans, bottled drinks | **Red line** | Stock drops below a marker on the shelf; a glance is enough |
 
 *d = average daily demand, P = review period, L = lead time, I = on-hand inventory, S and SS = safety stock, T = order-up-to level.*
 
@@ -192,7 +193,7 @@ A lightweight, data-driven inventory framework for small food and beverage busin
 
 - **Less cognitive load and human error.** ABC classification removes the need to track every item daily: packaging relies on visual triggers, perishables on precise top-ups.
 - **Less spoilage and fewer stockouts.** The P-model for dairy and fresh ingredients limits over-ordering; reorder points for core items like coffee beans protect against stockouts and lost sales.
-- **Scalable at zero cost.** The framework is platform-agnostic: it runs today in free tools (Google Sheets and Forms) and migrates directly to the shared Supabase database (section 2.1) or a point-of-sale integration. Stock counts can come from the Inventory Capture scanner (section 3).
+- **Scalable at zero cost.** The framework is platform-agnostic: the logic reads the shared inventory and recipe tables and the live sales menu, every recipe ingredient resolves, and sale deduction, low-stock alerts and the reorder planner all work; automatic stock deduction switches on once the opening count is done. Stock counts can come from the Inventory Capture scanner (section 3).
 
 <!-- The partner-specific implementation plan and the ingredient spreadsheet stay out of this repository (they contain partner data). -->
 
@@ -200,7 +201,9 @@ A lightweight, data-driven inventory framework for small food and beverage busin
 
 **Built.** One page, rebuilt each morning from the latest plan. The top half gives next week's units for the 18 forecast items with their low-high range; the bottom half is a buying table with each ingredient's need, stock on hand, packs to buy, order and arrival dates, and status, filterable by replenishment class. A demo copy with generated data is at `src/web/portal-demo.html`; the live version reads the plan from the database.
 
-*Limitation: stock figures are placeholders until scanner counts begin.*
+![The inventory plan dashboard: a low, base and high scenario switch, a by-product chart of forecast units with their low-high range and a card per product listing the ingredients it needs, and a by-ingredient table with need, stock on hand, packs to buy, order and arrival dates, supplier and status](docs/figures/dashboard-demo.jpg)
+
+*Shown with generated data from `src/web/portal-demo.html`. Limitation: stock figures are placeholders until scanner counts begin.*
 
 ### 4.4 Online ordering website
 
