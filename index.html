@@ -316,7 +316,11 @@
         <h3>3 · Dashboard</h3>
         <p class="owner">Sourabh Salunke · data cleaning, dashboard and reporting</p>
         <p>A dashboard that shows next week’s forecast by product and the weekly order plan, reading directly from the shared database (Fig. 2b), so the owner sees what to bake and what to buy in one place. It is rebuilt each morning from the latest plan: forecast units for each product with their low–high range, then a buying table giving each ingredient’s need, stock on hand, packs to buy, order and arrival dates and status.</p>
-        <p>A demo copy with generated data is at <code>src/web/portal-demo.html</code>; the live version reads the plan from the database. Stock figures are placeholders until scanner counts begin.</p>
+        <figure>
+          <a class="frame" href="docs/figures/dashboard-demo.jpg"><img src="docs/figures/dashboard-demo.jpg" alt="Inventory plan dashboard: a header with the plan dates and a Christmas week badge, a low/base/high scenario switch, a By product section with a bar chart of forecast units and a low-high range for each item and a card per product listing the ingredients it needs, and a By ingredient table with need, stock on hand, packs to buy, pack size, order and arrival dates, supplier and status" width="1240" height="1871" loading="lazy"></a>
+          <figcaption><b>Fig. 7c · The dashboard.</b> Rebuilt each morning from the latest plan. Top: forecast units per product for the chosen week with their low–high range, and the ingredients each product needs. Bottom: what to order, rounded to whole supplier packs, with order and arrival dates. Shown here with generated data (<code>src/web/portal-demo.html</code>); the live version reads the plan from the database.</figcaption>
+        </figure>
+        <p>Stock figures are placeholders until scanner counts begin.</p>
       </div>
 
       <div class="card" style="margin-top:16px">
