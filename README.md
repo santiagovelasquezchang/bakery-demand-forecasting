@@ -108,7 +108,7 @@ The scanner (built as *Potato Scan*) is a web app that turns any phone into a st
 ### How a scan travels
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Phone camera] --> B["Barcode readers<br/>built-in, ZXing WASM,<br/>ZXing JS, Quagga2"]
   B --> C[One standard number]
   C --> D["Name and size lookup<br/>Open Food Facts, USDA,<br/>UPCitemdb"]
