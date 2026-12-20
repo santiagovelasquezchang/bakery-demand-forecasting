@@ -86,7 +86,7 @@ Each ingredient follows one of four replenishment rules, chosen by how fast it s
 **What runs today**
 - SQL cleaning views run inside the database on every upload: item names folded through an alias table, refunds netted, duplicate rows dropped, short weeks scaled to a five-day basis and unusual weeks set aside. Of 97 weeks of history, 89 are clean enough to model from.
 - An admin-only import function loads new point-of-sale exports straight from the portal. Repeated date ranges are ignored, so re-uploading is safe.
-- The weekly planner converts the forecast into ingredient demand through the recipes table, subtracts stock, applies the three replenishment policies, and rounds to whole supplier packs with order and arrival dates. It runs on a schedule each morning and writes the plan and the dashboard back to the database.
+- The weekly planner converts the forecast into ingredient demand through the recipes table, subtracts stock, applies the replenishment rules, and rounds to whole supplier packs with order and arrival dates. It runs on a schedule each morning and writes the plan and the dashboard back to the database.
 
 **Still open**
 - Ingredient costs are not entered, so the plan reports quantities rather than spend.
