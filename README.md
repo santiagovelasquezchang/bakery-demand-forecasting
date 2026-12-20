@@ -5,7 +5,7 @@
 > - **`setup_project.py`**, a one-command setup for Windows, Mac and Linux. It creates a Python virtual environment, installs the requirements and runs the forecast and tests; asks for the Supabase project URL and publishable key and writes `src/web/js/config.js` (it refuses a secret or service-role key); creates the database tables with the Supabase CLI; and starts a local server and opens the site. Each step can be skipped with a flag (`python setup_project.py --help`).
 > - **`supabase/setup_all.sql`**, database migrations 0001 to 0006 in one file, to paste into the Supabase SQL Editor of a new, empty project when Node.js is not installed.
 >
-> The text below is from 11 December and is not kept up to date. For the current project see the `main` branch; the scanner, its tech flow and its setup are in `stock-scanner/` and section 3 of the README on the `abhishek/stock-scanner` branch.
+> The text below is from 11 December and is not kept up to date. For the current project, including the scanner (`stock-scanner/`, README section 3), see the `main` branch.
 
 **A simple weekly forecast, a phone-based stock scanner, a few replenishment rules and an online ordering site give a small bakery-café data-driven answers to "what do we bake, what do we buy, and when?"**
 
