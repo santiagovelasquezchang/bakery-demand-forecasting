@@ -1,5 +1,7 @@
 # Potato Scan
 
+> **In this repository** Potato Scan is the *Inventory Capture* piece of the bakery project: see section 3 of the [main README](../README.md) for how it fits with the forecast, the inventory rules and the café portal. `config.js` is committed with blank database settings. Fill them in only in the copy you deploy, never in this public repository: anyone who has the access code can add scans.
+
 Phone barcode scanner for shop inventory. Start scanning, hold a packet's barcode in the box, confirm the quantity (and optional expiry date), and it's saved to your Supabase database.
 
 - **Products are remembered.** The first scan of a barcode looks up its name (Open Food Facts → USDA → UPCitemdb) or lets you type it. Later scans of the same product just ask for the quantity.

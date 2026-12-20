@@ -103,7 +103,30 @@ Each ingredient follows one of four replenishment rules, chosen by how fast it s
 
 *Figure: staff scan a product, confirm quantity and an optional expiry date, and each scan is saved as one row for the dashboard, API and production plan.*
 
-The scanner is a web app that turns any phone into a stock scanner. Staff scan, enter quantity and expiry, and the scan is saved, even offline.
+The scanner (built as *Potato Scan*) is a web app that turns any phone into a stock scanner. Staff open a link, hold a packet's barcode in the box, confirm the quantity and an optional expiry date, and the scan is saved, even offline. There is nothing to install: it is plain HTML and JavaScript with no build step, hosted free (for example on GitHub Pages), with a Supabase database behind it. The code is in [`stock-scanner/`](stock-scanner/).
+
+### How a scan travels
+
+```mermaid
+flowchart LR
+  A[Phone camera] --> B["Barcode readers<br/>built-in, ZXing WASM,<br/>ZXing JS, Quagga2"]
+  B --> C[One standard number]
+  C --> D["Name and size lookup<br/>Open Food Facts, USDA,<br/>UPCitemdb"]
+  D --> E["Confirm card<br/>size, quantity, expiry"]
+  E --> F[Queue on the phone]
+  F -->|when online| G["potato_scan function<br/>checks the access code"]
+  G --> H[("Supabase<br/>potato schema")]
+  H --> I["potato_api function<br/>read or read + change keys"]
+  I --> J[Portal, website, reports]
+```
+
+1. **Read.** Camera frames go to the phone's built-in barcode reader (Android Chrome) or to ZXing compiled to WebAssembly (iPhone and others); ZXing in JavaScript and Quagga2 are last resorts for still photos. A number only counts once it is read in two frames in a row.
+2. **Standardise.** Every 12-, 13- or 14-digit form of a barcode, and UPC-E, becomes one standard number, so one product is always one row.
+3. **Identify.** The first time a barcode is seen, the app looks up its name and size (Open Food Facts, then USDA FoodData Central, then UPCitemdb) or lets staff type it. The product is remembered, so later scans only ask for the quantity.
+4. **Confirm.** A card shows the name and the size with an **Edit** button, because online lookups are sometimes wrong (15 oz for a 1.5 oz packet); a corrected size is saved and reaches every phone. Staff enter the quantity added or removed and, optionally, an expiry date.
+5. **Queue.** Each scan is kept on the phone first, with its own unique ID. If the connection drops, scans wait and are sent when it returns.
+6. **Save.** The phone calls one database function, `public.potato_scan`, which checks the shop's access code, updates the product's on-hand count and next expiry date, and writes one row to the scan log. A retried scan with the same ID is recognised as a duplicate and never counted twice.
+7. **Use.** Other apps read stock through a second function, `public.potato_api`, with an API key: products, scan history, a summary of low-stock and soon-to-expire items, and (with a write key) stock changes, for example lowering stock when an order is paid. The café portal's **Inventory** tab is laid out for this data: items expiring soon, the latest scans, and scanned products linked to recipe ingredients so the shopping list can subtract what is already on hand. In the portal demo it runs on sample data.
 
 - **One product, one number.** A retail barcode is a GS1 number (UPC-A in the US, EAN-13 elsewhere) whose last digit is a check digit, so a misread almost always fails the math. The same product can be reported as a 12-, 13- or 14-digit number, so the app turns every read into one standard form: one product is always one row, never three.
 
@@ -111,8 +134,10 @@ The scanner is a web app that turns any phone into a stock scanner. Staff scan, 
 - **Failsafes.** Reading tries four engines in order: the phone's built-in reader, ZXing compiled to WebAssembly, ZXing in JavaScript, and Quagga2 for small or tilted codes. A number only counts once two camera frames agree, 8-digit codes are off by default to stop partial reads, and every scan carries a unique ID so a retry after a dropped connection is never counted twice. When a label won't scan, staff type the number or add the item with a photo.
 
   ![Four readers tried in order, then a manual fallback, and the four rules every number must pass before it is saved](docs/figures/inventory-capture/failsafe.png)
-- **Free product data.** Product names come from USDA FoodData Central (matched by UPC) and Open Food Facts, with the UPCitemdb free tier as a backup. Each product is looked up once and remembered, so with a free database plan and free hosting this replaces lookup services that start at about $99 a month.
-- **Built for staff, set by the owner.** Big buttons, a beep on every read and one-tap expiry dates. An admin page lets the owner set the app name, logo, colour, theme, which features staff can use, and API keys for other apps.
+- **Free product data.** Product names and sizes come from Open Food Facts, then USDA FoodData Central (matched by UPC), with the UPCitemdb free tier as a backup. Each product is looked up once and remembered, so with a free database plan and free hosting this replaces lookup services that start at about $99 a month.
+- **The awkward items.** Items without a barcode are added once with a photo and a name, then picked from a *No barcode* list. A packet's QR code is saved as a link on its product instead of being mistaken for a product. Walmart and Sam's Club receipt barcodes are converted to the receipt's TC number and stored with the scan.
+- **Its own corner of the database.** Everything lives in a separate `potato` schema (`products`, `scans`, `product_photos`, `app_settings`, `app_secrets`, `api_keys`), so it never touches the ordering site's or the inventory layer's tables. Phones cannot read these tables; the public key can only call the two scanner functions.
+- **Built for staff, set by the owner.** Big buttons, a beep on every read and one-tap expiry dates, with settings in one config file and no setup pop-ups. An admin page (`/admin`) lets the owner set the app name, logo, colour, theme and which features staff can use, and create read-only or read + change API keys for other apps. The admin code and the API keys are stored only as hashes, and after 8 wrong admin codes the login locks for 15 minutes.
 
 ![Four phone screenshots of the scanner on made-up demo data: scanning, quantity and expiry, customized look, and admin settings](docs/figures/inventory-capture/screens.png)
 
@@ -120,7 +145,7 @@ The scanner is a web app that turns any phone into a stock scanner. Staff scan, 
 
 **Disclosure.** We show the tool, never what it scanned. Code, setup and a demo with generated barcodes can be public; product lists, scan history, item photos, database keys and anything from the partner's shelves stay private.
 
-<!-- TODO: the scanner code lives in src/barcode_reader/ and docs/inventory-capture.md on the branch docs/inventory-capture. Push that branch to this repository and open the pull request so it can be reviewed and merged. -->
+In line with that, the database settings in `stock-scanner/config.js` are left blank in this repository. Setup, the full API reference and the database tables are in [`stock-scanner/README.md`](stock-scanner/README.md).
 
 ## 4 · Approach and methodology
 
@@ -340,7 +365,20 @@ To connect a real backend:
 
 ### Inventory Capture scanner
 
-Open `src/barcode_reader/index.html` and press **Sample**. No install, account or data needed. Live camera, database and admin page are placeholders until the partner approves. *(Code arrives with the scanner pull request.)*
+No install, account or data needed to try it:
+
+```bash
+cd stock-scanner
+python -m http.server 8000     # the camera only works over https or on localhost
+```
+
+Open http://localhost:8000 and press **Start scanning**. With `config.js` left blank the app still scans and keeps every scan on the device ("Not connected · saved on this phone"). To connect a database:
+
+1. In a Supabase project, open the SQL Editor, paste `stock-scanner/supabase/setup.sql`, change the access code and first admin code on the two lines marked `CHANGE ME`, and run it.
+2. In `stock-scanner/config.js`, fill in `SUPABASE_URL`, `SUPABASE_KEY` (the publishable key, never the secret or service-role key) and the same `ACCESS_CODE`.
+3. Open the scanner link with `/admin` at the end, log in with the first admin code and change it.
+
+For phones, host the `stock-scanner/` folder on any static host with https, such as GitHub Pages.
 
 ## Repository structure
 
@@ -363,6 +401,13 @@ bakery-demand-forecasting/
 │   └── output/                  git-ignored: forecast.csv, holiday_plan.csv, inventory_forecast.csv, ...
 ├── tests/                       checks for the holiday rules (pytest)
 ├── supabase/                    website database schema, row-level security, order checks, email function
+├── stock-scanner/               Inventory Capture scanner (Potato Scan): phone web app, no build step
+│   ├── index.html               the scanner: camera, barcode readers, product lookup, offline queue
+│   ├── admin/index.html         owner settings and API keys (open the scanner link + /admin)
+│   ├── config.js, backend.js    database settings (blank here) and the connection to Supabase
+│   ├── lib/                     bundled ZXing (WebAssembly and JavaScript) and Quagga2 readers
+│   ├── supabase/setup.sql       the potato schema and the potato_scan and potato_api functions
+│   └── README.md                setup, database tables and full API reference
 └── src/
     ├── forecasting/             the forecasting package
     │   ├── config.py            settings and defaults
@@ -374,23 +419,22 @@ bakery-demand-forecasting/
     ├── make_synthetic_data.py   generates the sample dataset
     ├── run_forecast.py          runs the test and the forecast
     ├── plot_figures.py          draws the README figures
-    ├── web/                     ordering website and admin portal (HTML, CSS, JavaScript; no build step)
-    │   ├── portal-demo.html     admin portal demo: no login, invented data kept in the browser
-    │   ├── js/demo-backend.js   local stand-in for the database, used in demo mode
-    │   ├── js/demo-portal.js    local stand-in for the database, used by the portal demo
-    │   ├── js/cafe.js           café tabs of the portal (forecast, purchasing, inventory, counter, stock)
-    │   └── js/cafe-sample.js, cafe-demo.js   sample café data for the portal demo
-    └── barcode_reader/          [pending pull request] Inventory Capture scanner
+    └── web/                     ordering website and admin portal (HTML, CSS, JavaScript; no build step)
+        ├── portal-demo.html     admin portal demo: no login, invented data kept in the browser
+        ├── js/demo-backend.js   local stand-in for the database, used in demo mode
+        ├── js/demo-portal.js    local stand-in for the database, used by the portal demo
+        ├── js/cafe.js           café tabs of the portal (forecast, purchasing, inventory, counter, stock)
+        └── js/cafe-sample.js, cafe-demo.js   sample café data for the portal demo
 ```
 
 ## Tools
 
-Python (pandas, NumPy, SciPy, statsmodels, matplotlib), Git and GitHub. Website: HTML, CSS, JavaScript and Supabase (PostgreSQL, row-level security, edge functions). Scanner: browser barcode reader, ZXing, Quagga2, Open Food Facts and USDA FoodData Central.
+Python (pandas, NumPy, SciPy, statsmodels, matplotlib), Git and GitHub. Website: HTML, CSS, JavaScript and Supabase (PostgreSQL, row-level security, edge functions). Scanner: HTML and JavaScript with no build step, the browser's built-in barcode reader (BarcodeDetector), ZXing (WebAssembly and JavaScript), Quagga2, Open Food Facts, USDA FoodData Central and UPCitemdb, browser storage for the offline queue, and Supabase (PostgreSQL functions in a separate `potato` schema).
 
 ## Team
 
 - Demand forecasting: method, evaluation, reproducibility
-- Inventory Capture: barcode scanner app
+- Product, stock scanner (Inventory Capture) and user onboarding
 - Inventory framework: replenishment models, recipe BOM, procurement pipeline
 - Database, data cleaning, inventory layer, dashboard
 - Ordering website: front end, back end and admin portal
