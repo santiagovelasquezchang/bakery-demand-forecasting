@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t3 d3"><title id="t3">Forecast error on 11 unseen weeks</title><desc id="d3">Forecast frozen 17 August and scored on real sales from 24 August to 2 November. Total weekly items 6.9 percent against 13.2 percent for repeating last week; walk-in revenue 10.0 against 24.7; single items 30.5 against 39.1.</desc><rect width="1000" height="480" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="700" fill="#1f2a44">Tested on 11 weeks the model never saw (lower is better)</text>
+<text x="20" y="52" font-size="13" fill="#5a6478">Forecast frozen 17 Aug, scored on real sales 24 Aug – 2 Nov. Error per 100 units or dollars.</text>
+<line x1="60" y1="360.0" x2="930" y2="360.0" stroke="#e6e9ef"/>
+<text x="50" y="364.0" text-anchor="end" font-size="12" fill="#5a6478">0</text>
+<line x1="60" y1="270.0" x2="930" y2="270.0" stroke="#e6e9ef"/>
+<text x="50" y="274.0" text-anchor="end" font-size="12" fill="#5a6478">15</text>
+<line x1="60" y1="180.0" x2="930" y2="180.0" stroke="#e6e9ef"/>
+<text x="50" y="184.0" text-anchor="end" font-size="12" fill="#5a6478">30</text>
+<line x1="60" y1="90.0" x2="930" y2="90.0" stroke="#e6e9ef"/>
+<text x="50" y="94.0" text-anchor="end" font-size="12" fill="#5a6478">45</text>
+<rect x="70" y="318.6" width="76" height="41.4" rx="4" fill="#2f6db5"/>
+<text x="108" y="309.6" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2a44">6.9%</text>
+<rect x="162" y="280.8" width="76" height="79.2" rx="4" fill="#b7bfcc"/>
+<text x="200" y="271.8" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2a44">13.2%</text>
+<text x="154" y="382" text-anchor="middle" font-size="13.5" fill="#1f2a44">Total weekly items</text>
+<rect x="330" y="300.0" width="76" height="60.0" rx="4" fill="#2f6db5"/>
+<text x="368" y="291.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2a44">10.0%</text>
+<rect x="422" y="211.8" width="76" height="148.2" rx="4" fill="#b7bfcc"/>
+<text x="460" y="202.8" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2a44">24.7%</text>
+<text x="414" y="382" text-anchor="middle" font-size="13.5" fill="#1f2a44">Walk-in revenue</text>
+<rect x="590" y="177.0" width="76" height="183.0" rx="4" fill="#2f6db5"/>
+<text x="628" y="168.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2a44">30.5%</text>
+<rect x="682" y="125.4" width="76" height="234.6" rx="4" fill="#b7bfcc"/>
+<text x="720" y="116.4" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2a44">39.1%</text>
+<text x="674" y="382" text-anchor="middle" font-size="13.5" fill="#1f2a44">Single items</text>
+<rect x="70" y="398" width="14" height="14" rx="3" fill="#2f6db5"/><text x="92" y="410" font-size="12.5" fill="#5a6478">Our forecast</text>
+<rect x="210" y="398" width="14" height="14" rx="3" fill="#b7bfcc"/><text x="232" y="410" font-size="12.5" fill="#5a6478">Repeat last week</text>
+<text x="20" y="450" font-size="12.5" fill="#5a6478">1,762 items forecast vs 1,754 sold · 11 of 11 weekly totals landed inside the likely range · 94% of item forecasts inside their range</text>
+</svg>
