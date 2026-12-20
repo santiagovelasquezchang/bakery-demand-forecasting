@@ -79,16 +79,19 @@ Custom cake orders and stock counts were the main data gaps: one lived only in c
 
 The partner supplied exports as CSV files. These were loaded into a Supabase (PostgreSQL) database and cleaned with SQL inside Supabase, so the whole team works from one consistent source instead of separate files.
 
-On top of the sales tables we added an inventory layer: an **ingredients** table (group, shelf life, estimated cost, lead time, replenishment model, current stock) and a **recipes** table (in progress) linking each menu item to the ingredients it uses. Together they convert sales into expected ingredient usage, which is what the weekly planner needs.
+On top of the sales tables we added an inventory layer: an **ingredients** table (group, shelf life, estimated cost, lead time, replenishment model, current stock) covering 137 materials, and a **recipes** table of 97 lines across 27 menu items linking each item to the ingredients it uses. Together they convert sales into expected ingredient usage, which is what the weekly planner needs.
 
 Each ingredient follows one of three replenishment policies, chosen by how fast it spoils and how long it takes to arrive: periodic review for fresh dairy, reorder point for coffee beans and tea, and a visual two-bin rule for packaging.
 
-**Next steps (data foundation)**
-- Write the SQL cleaning query for the loaded sales data.
-- Complete the recipes table (ingredient amount per menu item).
-- Build the weekly planner model: forecast item sales, convert them to ingredient usage through the recipes table, and compare with current stock to produce a weekly order plan.
-- Implement the replenishment policies as Python models and backtest them.
-- Add a dashboard to the project site showing stock levels and the weekly plan.
+**What runs today**
+- SQL cleaning views run inside the database on every upload: item names folded through an alias table, refunds netted, duplicate rows dropped, short weeks scaled to a five-day basis and unusual weeks set aside. Of 97 weeks of history, 89 are clean enough to model from.
+- An admin-only import function loads new point-of-sale exports straight from the portal. Repeated date ranges are ignored, so re-uploading is safe.
+- The weekly planner converts the forecast into ingredient demand through the recipes table, subtracts stock, applies the three replenishment policies, and rounds to whole supplier packs with order and arrival dates. It runs on a schedule each morning and writes the plan and the dashboard back to the database.
+
+**Still open**
+- Ingredient costs are not entered, so the plan reports quantities rather than spend.
+- Stock levels are placeholders until scanner counts begin (section 3).
+- The forecast is re-run by hand each week; everything downstream of it is automatic.
 
 *Limitation: ingredient costs are rough estimates until the partner supplies real figures. No partner data is stored in this repository.*
 
@@ -195,7 +198,9 @@ A lightweight, data-driven inventory framework for small food and beverage busin
 
 ### 4.3 Dashboard
 
-**Planned.** A dashboard on the project site will show current stock levels and the weekly order plan, built on the database and inventory layer described in section 2.1. <!-- TODO (owner): add a screenshot with synthetic or approved data once it is built. -->
+**Built.** One page, rebuilt each morning from the latest plan. The top half gives next week's units for the 18 forecast items with their low-high range; the bottom half is a buying table with each ingredient's need, stock on hand, packs to buy, order and arrival dates, and status, filterable by replenishment class. A demo copy with generated data is at `src/web/portal-demo.html`; the live version reads the plan from the database.
+
+*Limitation: stock figures are placeholders until scanner counts begin.*
 
 ### 4.4 Online ordering website
 
