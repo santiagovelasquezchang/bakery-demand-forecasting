@@ -200,11 +200,11 @@
         <p style="margin-top:14px">On top of the sales tables he added an <strong>inventory layer</strong>:</p>
         <ul class="clean">
           <li><strong>Ingredients</strong>: each ingredient’s group, shelf life, estimated cost, lead time, replenishment rule and current stock.</li>
-          <li><strong>Recipes</strong> (in progress): how much of each ingredient every menu item uses.</li>
+          <li><strong>Recipes</strong>: how much of each ingredient every menu item uses — 97 lines across 27 menu items.</li>
         </ul>
         <p><strong>Why the recipes table matters.</strong> The forecast predicts items, but the bakery buys ingredients. The recipes table is the bridge: if the forecast says 100 lattes next week and a latte uses 8 oz of milk, the planner knows to expect about 800 oz of milk. Comparing that expected usage with current stock gives the weekly order plan.</p>
         <p>Each ingredient follows one of three buying rules, chosen by how fast it spoils and how long it takes to arrive: periodic review for fresh dairy, reorder point for coffee beans and tea, and a visual two-bin rule for packaging (see the inventory framework below).</p>
-        <p class="formula">Next: the SQL cleaning query, the completed recipes table, the weekly planner model, the replenishment rules as backtested Python models, and a dashboard on this site. Ingredient costs are rough estimates until the partner supplies real figures.</p>
+        <p class="formula">The cleaning queries, the recipes table, the weekly planner and the dashboard are built and running; the planner rebuilds the order plan each morning. Still open: ingredient costs are rough estimates until the partner supplies real figures, stock levels are placeholders until scanner counts begin, and the forecast is re-run by hand each week.</p>
       </div>
     </section>
 
@@ -315,8 +315,8 @@
       <div class="card" style="margin-top:16px">
         <h3>3 · Dashboard</h3>
         <p class="owner">Sourabh Salunke · data cleaning, dashboard and reporting</p>
-        <p>Planned: a dashboard on this site that shows current stock levels and the weekly order plan, reading directly from the shared database (Fig. 2b), so the owner sees what is on the shelf and what to buy in one place.</p>
-        <div class="todo">Screenshot to come once the dashboard is built, using synthetic or approved data.</div>
+        <p>A dashboard that shows next week’s forecast by product and the weekly order plan, reading directly from the shared database (Fig. 2b), so the owner sees what to bake and what to buy in one place. It is rebuilt each morning from the latest plan: forecast units for each product with their low–high range, then a buying table giving each ingredient’s need, stock on hand, packs to buy, order and arrival dates and status.</p>
+        <p>A demo copy with generated data is at <code>src/web/portal-demo.html</code>; the live version reads the plan from the database. Stock figures are placeholders until scanner counts begin.</p>
       </div>
 
       <div class="card" style="margin-top:16px">
