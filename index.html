@@ -110,8 +110,8 @@
 
   <div class="wrap">
     <div class="stats" aria-label="Key numbers">
-      <div class="stat"><b>36.9%</b><span>forecast error (WAPE) with our top-down model</span></div>
-      <div class="stat"><b>−10 pts</b><span>error compared with repeating last week’s sales (47.2%)</span></div>
+      <div class="stat"><b>6.9%</b><span>error on total weekly units over 11 unseen weeks, vs 13.2% for repeating last week</span></div>
+      <div class="stat"><b>11 of 11</b><span>weekly totals landed inside the forecast’s likely range</span></div>
       <div class="stat"><b>5 pieces</b><span>forecast, stock scanner, inventory rules, dashboard and ordering site</span></div>
     </div>
   </div>
@@ -275,12 +275,12 @@
           <figcaption>Fig. 9b · Synthetic example: holiday weeks follow last year’s pattern.</figcaption>
         </figure>
         <p><strong>Hand-off to inventory.</strong> The forecast is exported with recipe names (week, item, forecast, low, high, rating). Hot and iced drinks are split using their sales share. The inventory model (card 2) uses <strong>daily demand = weekly forecast ÷ 7</strong> and <strong>safety stock = high − forecast</strong>.</p>
-        <p><strong>Tested on weeks it never saw.</strong> Besides the walk-forward test, the model can be frozen at a date and scored, without re-running, on every later week. That is harder than real use, where it re-runs every week.</p>
+        <p><strong>Tested on weeks it never saw.</strong> Besides the walk-forward test, the model was frozen on 17 August and scored, without re-running, on every week from 24 August to 2 November. That is harder than real use, where it re-runs every week. It was off by 6.9% on total weekly units against 13.2% for repeating last week, 10.0% against 24.7% on walk-in revenue, and 30.5% against 39.1% on single items; all 11 weekly totals landed inside the likely range, as did 94% of item forecasts.</p>
         <figure style="max-width:760px">
-          <div class="frame"><img src="reports/figures/out_of_sample_synthetic.png" alt="Synthetic example: sales the model saw, a line where it was frozen, then eleven weeks of frozen forecast with a shaded likely range and the unseen actual sales staying inside it" loading="lazy"></div>
-          <figcaption>Fig. 9c · Synthetic example: a frozen forecast scored on 11 later weeks. Results on the real sales follow partner approval.</figcaption>
+          <div class="frame"><img src="docs/figures/out-of-sample.svg" alt="Grouped bar chart comparing our forecast with repeating last week on 11 unseen weeks: total weekly items 6.9 against 13.2 percent, walk-in revenue 10.0 against 24.7, single items 30.5 against 39.1" width="1000" height="480" loading="lazy"></div>
+          <figcaption>Fig. 9c · The forecast frozen on 17 August and scored on real sales for the next 11 weeks, with no updates during the test. 1,762 items forecast against 1,754 sold.</figcaption>
         </figure>
-        <p class="terms"><b>WAPE</b> (weighted absolute percentage error): all the units the forecast missed by, divided by all the units actually sold. 36.9% means that for every 100 items sold, the forecast was off by about 37 in total. <b>Walk-forward test:</b> we pretend to stand at many past weeks, forecast using only what was known then, and compare with what really sold. This tests the model the way it will be used.</p>
+        <p class="terms"><b>WAPE</b> (weighted absolute percentage error): all the units the forecast missed by, divided by all the units actually sold. 37.1% means that for every 100 items sold, the forecast was off by about 37 in total. <b>Walk-forward test:</b> we pretend to stand at many past weeks, forecast using only what was known then, and compare with what really sold. This tests the model the way it will be used.</p>
       </div>
 
       <div class="card" style="margin-top:16px">
@@ -393,14 +393,14 @@
       <div class="label">CAP domains V–VI · Results</div>
       <h2>Simple beat complex</h2>
       <figure>
-        <div class="frame"><img src="docs/figures/model-comparison.svg" alt="Bar chart of forecast error by model: top-down 36.9%, with yearly seasonality 36.9%, 12-week moving average 37.1%, month factors 37.5%, Holt damped trend 39.6%, seasonal blend 44.2%, XGBoost 45.7%, last week carried forward 47.2%, same week last year 56.7%" width="1000" height="480" loading="lazy"></div>
-        <figcaption>Fig. 12 · Forecast error (WAPE) by model. Draft numbers from our project paper (14 past starting weeks, 4 weeks ahead); final results follow partner approval. Adding yearly seasonality did not help (it ties the plain model), so the simpler model is kept. Lower is better. The top-down model is the one we deliver.</figcaption>
+        <div class="frame"><img src="docs/figures/model-comparison.svg?v=2" alt="Bar chart of items mis-forecast per 100 sold: our method 37.1, 12-week average per item 37.1, machine learning (XGBoost) 43.7, repeat last week 47.2, same week last year 56.7" width="1000" height="480" loading="lazy"></div>
+        <figcaption>Fig. 12 · Items mis-forecast per 100 sold, backtest on 14 past starting weeks, 1–4 weeks ahead. We also tested 208 more complex versions; the best was only slightly better, so the simple model was kept. Lower is better. The top-down model is the one we deliver.</figcaption>
       </figure>
       <div class="grid2" style="margin-top:12px">
         <div>
           <h3>What we found</h3>
           <ul class="clean">
-            <li>Every model that tried to predict movement lost to the one that estimated the level carefully. XGBoost reached 45.7% with only about 1,260 training rows for 18 series.</li>
+            <li>Every model that tried to predict movement lost to the one that estimated the level carefully. XGBoost reached 43.7% with only about 1,260 training rows for 18 series.</li>
             <li>About 10 points better than repeating last week, and 20 better than the same week last year. High-volume items forecast at roughly 20–30% error.</li>
             <li>Day of week is the biggest unused signal: Wednesday sells about five times as much as Saturday.</li>
           </ul>
