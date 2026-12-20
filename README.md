@@ -69,7 +69,7 @@ In collaboration with a small bakery cafe, we used point-of-sale records coverin
 
 Custom cake orders and stock counts were the main data gaps: one lived only in chat conversations, the other on paper. Sections 3 and 4.4 close those gaps going forward. The database schema behind the website links customers, orders, products and ingredients:
 
-![Entity-relationship diagram with tables for customers, orders, order items, products, categories, ingredients, product ingredients and custom cake requests](docs/figures/er-diagram.webp)
+![Entity-relationship diagram in two halves. Left: the ordering website schema with categories, products, customers, orders, order items, custom cake requests, ingredients and product ingredients. Right: the point-of-sale tables (pos_sales, item_aliases, cafe_settings, inventory_ledger, stock_scans), the SQL cleaning views (pos_sales_clean, cafe_weeks, cafe_weekday_weights), recipes and materials (menu_items, recipes, ingredients, stock_products, ingredient_stock, stock_on_hand), the forecast tables and the weekly plan tables](docs/figures/er-diagram.webp)
 
 ### 2.1 Data Foundation: Database and Inventory Layer
 
