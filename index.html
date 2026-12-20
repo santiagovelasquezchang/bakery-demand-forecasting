@@ -211,8 +211,8 @@
     <section id="capture">
       <div class="label">CAP domain III · Where our data begins</div>
       <h2>Inventory Capture: a phone scan replaces a paper count</h2>
-      <p class="owner">Abhishek Roushan · barcode scanner app</p>
-      <p>Stock used to be counted on paper and typed into a sheet later, if at all. The scanner is a web app that turns any phone into a stock scanner: staff scan a product, confirm the quantity and an optional expiry date, and the scan is saved as one row, even offline. Stock data now arrives clean, timestamped and ready to plan production from.</p>
+      <p class="owner">Abhishek Roushan · product, stock scanner and user onboarding</p>
+      <p>Stock used to be counted on paper and typed into a sheet later, if at all. The scanner, built as <em>Potato Scan</em>, is a web app that turns any phone into a stock scanner: staff open a link, scan a product, confirm the quantity and an optional expiry date, and the scan is saved as one row, even offline. Nothing to install: it is plain HTML and JavaScript, hosted free, with a Supabase database behind it. Stock data now arrives clean, timestamped and ready to plan production from.</p>
       <figure>
         <div class="frame"><img src="docs/figures/inventory-capture/flow.png" alt="Before: paper counts typed into a sheet later, if at all. Replaced by five steps: scan, read with four readers where two frames must agree, confirm quantity and expiry, save one row per scan even offline, and use it in the dashboard, API and production plan" width="1600" height="572" loading="lazy"></div>
         <figcaption>Fig. 3 · Each scan becomes one row: product, barcode, change, on hand, expiry, time and phone.</figcaption>
@@ -237,12 +237,32 @@
           <figcaption>Fig. 5 · Four readers, then a manual fallback. Green checks are the rules every number must pass.</figcaption>
         </figure>
       </div>
-      <p style="margin-top:14px"><strong>Free product data.</strong> Product names come from USDA FoodData Central and Open Food Facts, looked up once and remembered. With a free database plan and free hosting, this replaces lookup services that start at about $99 a month. <strong>Built for staff, set by the owner:</strong> big buttons, a beep on every read, one-tap expiry dates, and an admin page for the app’s name, logo, colors and which features staff can use.</p>
+      <h3 style="margin-top:22px">How a scan travels</h3>
+      <ol class="steps">
+        <li><strong>Read.</strong> Camera frames go to the phone’s built-in barcode reader (Android Chrome) or ZXing in WebAssembly (iPhone and others); ZXing in JavaScript and Quagga2 handle still photos. A number counts only after two frames in a row agree.</li>
+        <li><strong>Standardise.</strong> Every 12-, 13- or 14-digit form of a barcode, and UPC-E, becomes one standard number.</li>
+        <li><strong>Identify.</strong> A new barcode’s name and size are looked up in Open Food Facts, then USDA FoodData Central, then UPCitemdb, or typed by staff, and remembered for next time.</li>
+        <li><strong>Confirm.</strong> A card shows the size with an Edit button, because online lookups are sometimes wrong (15 oz for a 1.5 oz packet), then the quantity added or removed and an optional expiry date.</li>
+        <li><strong>Queue.</strong> Each scan is kept on the phone first with its own ID, and waits there if the connection drops.</li>
+        <li><strong>Save.</strong> The phone calls one database function that checks the shop’s access code, updates the on-hand count and next expiry date, and logs one row. A retried scan is recognised and never counted twice.</li>
+        <li><strong>Use.</strong> Other apps read stock through a second function with an API key (products, scan history, low-stock and soon-to-expire summary, and stock changes with a write key). The portal’s Inventory tab is laid out for this data: items expiring soon, the latest scans, and products linked to recipe ingredients so the shopping list subtracts what is on hand.</li>
+      </ol>
+      <div class="grid2" style="margin-top:4px">
+        <div class="card">
+          <h3>Its own corner of the database</h3>
+          <p>Everything lives in a separate <code>potato</code> schema (products, scans, photos, settings, codes and API keys), so it never touches the ordering site’s or the inventory layer’s tables. Phones cannot read the tables; the public key can only call the scanner’s two functions. The admin code and API keys are stored only as hashes, and 8 wrong admin codes lock the login for 15 minutes.</p>
+        </div>
+        <div class="card">
+          <h3>The awkward items</h3>
+          <p>Items without a barcode are added once with a photo and a name, then picked from a list. A packet’s QR code is saved as a link on its product, not mistaken for one. Walmart and Sam’s Club receipt barcodes become the receipt’s TC number, stored with the scan.</p>
+        </div>
+      </div>
+      <p style="margin-top:14px"><strong>Free product data.</strong> Product names and sizes come from Open Food Facts, USDA FoodData Central and UPCitemdb, looked up once and remembered. With a free database plan and free hosting, this replaces lookup services that start at about $99 a month. <strong>Built for staff, set by the owner:</strong> big buttons, a beep on every read, one-tap expiry dates, settings in one file with no setup pop-ups, and an admin page for the app’s name, logo, colors, which features staff can use, and read-only or read + change API keys for other apps.</p>
       <figure>
         <div class="frame"><img src="docs/figures/inventory-capture/screens.png" alt="Four phone screenshots of the scanner on made-up demo data: scanning, quantity and expiry, customized look, and admin settings" width="1600" height="817" loading="lazy"></div>
         <figcaption>Fig. 6 · The scanner on made-up demo data: scanning, quantity and expiry, a customized look, and the owner’s settings.</figcaption>
       </figure>
-      <p class="formula">We show the tool, never what it scanned: product lists, scan history, item photos and database keys stay private.</p>
+      <p class="formula">We show the tool, never what it scanned: product lists, scan history, item photos and database keys stay private. Code, setup and the full API reference are in <a href="stock-scanner/README.md">stock-scanner/</a>; you can also open <a href="stock-scanner/index.html">the scanner itself</a>, which keeps scans on your device while no database is connected.</p>
     </section>
 
     <section id="method">
@@ -450,10 +470,10 @@
         <div class="person"><b>Sourabh Salunke</b><span>Database, data cleaning, inventory layer, dashboard</span></div>
         <div class="person"><b>Sun Xuan</b><span>Inventory framework, replenishment models</span></div>
         <div class="person"><b>Santiago Velasquez</b><span>Ordering website: front end, back end, admin portal</span></div>
-        <div class="person"><b>Abhishek Roushan</b><span>Inventory Capture, barcode scanner app</span></div>
+        <div class="person"><b>Abhishek Roushan</b><span>Product, stock scanner (Inventory Capture) and user onboarding</span></div>
         <div class="person"><b>Prateek Jaiswal</b><span>Faculty mentor</span></div>
       </div>
-      <p style="margin-top:22px;font-size:14px;color:var(--muted)">Built with Python (pandas, NumPy, SciPy, statsmodels, matplotlib), HTML/CSS/JavaScript, Supabase, and ZXing and Quagga2 for barcode reading. Code and full documentation are in the <a href="README.md">README</a>.</p>
+      <p style="margin-top:22px;font-size:14px;color:var(--muted)">Built with Python (pandas, NumPy, SciPy, statsmodels, matplotlib), HTML/CSS/JavaScript, Supabase, and the phone’s built-in barcode reader, ZXing and Quagga2 for barcode reading. Code and full documentation are in the <a href="README.md">README</a>.</p>
     </section>
   </main>
 

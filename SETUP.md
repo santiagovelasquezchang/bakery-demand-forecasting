@@ -28,6 +28,18 @@ npx supabase secrets set --env-file .env
 
 With the placeholders left in, the site runs in demo mode and needs no backend.
 
+### Scanner settings
+
+| Setting | File | What goes there |
+|---|---|---|
+| `SUPABASE_URL` | `stock-scanner/config.js` | `https://<ref>.supabase.co` |
+| `SUPABASE_KEY` | `stock-scanner/config.js` | The **publishable** key only. It can call nothing but the scanner's two functions (`potato_scan`, `potato_api`); phones cannot read the tables. **Never** the service-role key. |
+| `ACCESS_CODE` | `stock-scanner/config.js` | Must match the code set in `stock-scanner/supabase/setup.sql`. Anyone who has it can add scans, so it stays blank in this repository and is filled in only in the deployed copy. |
+| `USDA_API_KEY` | `stock-scanner/config.js` | Optional free USDA FoodData Central key for better US product names; blank uses the shared demo key. Keep it out of this repository. |
+| `READ_EAN8`, `BEEP`, `ACCENT_COLOR`, `LOGO_URL` | `stock-scanner/config.js` | Defaults until the owner saves the admin page (`/admin`). |
+
+With the settings blank, the scanner still works and keeps scans on the phone until a database is connected.
+
 ### Forecast settings (Python)
 
 | File | Committed? | What it holds |
@@ -54,7 +66,7 @@ Run with real data: `python src/run_forecast.py --settings data/settings.json`
 | Email function | `supabase/functions/respond/index.ts` | `npm run fn:deploy` |
 | Data foundation | README section 2.1, `reports/figures/data_flow.png` | — |
 | Inventory framework | README section 4.2, `docs/figures/inventory-pipeline.svg` | code pending |
-| Scanner | `src/barcode_reader/` | code pending |
+| Scanner | `stock-scanner/` (`index.html`, `admin/`, `config.js`, `backend.js`, `supabase/setup.sql`) | `python -m http.server 8000` in `stock-scanner/`, then http://localhost:8000 |
 
 ## 3 · Setup, step by step
 
@@ -90,7 +102,8 @@ python -m pytest tests
 - [ ] Out-of-sample and ordering-level results on real sales: add them only after partner approval.
 
 **Pieces still to come**
-- [ ] Scanner code (`src/barcode_reader/`): pull request from the Inventory Capture owner.
+- [x] Scanner code: in `stock-scanner/` (README section 3).
+- [ ] Connect the portal's Inventory tab to the scanner's `potato_api` (it runs on sample data today).
 - [ ] Inventory framework code (section 4.2).
 - [ ] Cleaned forecasting notebook in `notebooks/`: outputs cleared, synthetic data only.
 - [ ] Owners and final text for sections 1 (Problem), 5 (Results) and 6 (Limitations and next steps).
