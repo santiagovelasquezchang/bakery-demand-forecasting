@@ -301,10 +301,10 @@
           <table>
             <thead><tr><th>Class</th><th>Examples</th><th>Rule</th><th>Why</th></tr></thead>
             <tbody>
-              <tr><td>A · Perishables</td><td>Milk, dairy</td><td><strong>Periodic review</strong> at fixed times (e.g. twice a week): order Q = max(0, T − I), with T = (P + L)·d + S</td><td>Buys only what covers the next cycle, so less spoils</td></tr>
-              <tr><td>B · Core dry goods</td><td>Coffee beans, tea</td><td><strong>Reorder point</strong>: order when stock falls to ROP = d·L + SS</td><td>A safety buffer covers shipping delays, so they never run out</td></tr>
-              <tr><td>C · Packaging, drinks</td><td>Cups, lids, straws</td><td><strong>Two bins</strong>: opening the reserve bin triggers a reorder</td><td>No counting or data entry for cheap, bulky items</td></tr>
-              <tr><td>C · Packaging, drinks</td><td>Cans, bottled drinks</td><td><strong>Red line</strong>: stock drops below a marker on the shelf</td><td>A glance is enough; staff act on site</td></tr>
+              <tr><td>A · Perishables</td><td>Milk, dairy</td><td><strong>Periodic count</strong>: staff count at fixed times (e.g. twice a week) and the system alerts when the count falls below a set level; order Q = max(0, T − I), with T = (P + L)·d + S</td><td>Buys only what covers the next cycle, so less spoils</td></tr>
+              <tr><td>B · Core dry goods</td><td>Coffee beans, tea</td><td><strong>Reorder point</strong>: order when stock falls below what is used before the next delivery, plus a buffer — ROP = d·L + SS</td><td>The system suggests whole packs, so they never run out</td></tr>
+              <tr><td>C · Packaging</td><td>Cups, lids, straws</td><td><strong>Two bins</strong>: the first bin is empty and the reserve is opened</td><td>Staff act on site; no counting or data entry for cheap, bulky items</td></tr>
+              <tr><td>C · Drinks</td><td>Cans, bottled drinks</td><td><strong>Red line</strong>: stock drops below a marker on the shelf</td><td>A glance is enough; staff act on site</td></tr>
             </tbody>
           </table>
         </div>
