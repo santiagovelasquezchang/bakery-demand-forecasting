@@ -56,11 +56,11 @@ We structured the work with a consulting-case approach (clarifying questions, st
 
 <!-- TODO (owner): review wording with the partner. Keep it general: no raw rows, column names copied from their systems, or exact dollar figures. -->
 
-In collaboration with a small bakery cafe, we used point-of-sale records covering about a year and a half of daily item sales. Each record is one item sold, with a date, a product category, a quantity and an amount. We do not publish the data or describe it in more detail. A synthetic file with the same general structure is included in `data/synthetic/` so the code can be run end to end.
+In collaboration with a small bakery cafe, we used point-of-sale records covering just under two years of daily item sales (about 21,000 lines, January 2025 to November 2026). Each record is one item sold, with a date, a product category, a quantity and an amount. We do not publish the data or describe it in more detail. A synthetic file with the same general structure is included in `data/synthetic/` so the code can be run end to end.
 
 | Source | What it covers | Used for |
 |---|---|---|
-| Cafe point-of-sale export | About a year and a half of item-level sales | Weekly demand forecast, sales patterns |
+| Cafe point-of-sale export | About 21,000 item-level sales lines, Jan 2025 - Nov 2026 | Weekly demand forecast, sales patterns |
 | Recipe and ingredient file | Ingredient list and measured recipes for the custom cake flavors | Ingredient planning |
 | Stock scans (new) | One row per scan from the Inventory Capture app (section 3) | Inventory framework, production plan |
 | Website orders (new) | Structured custom cake orders from the site we built (section 4.4) | Future forecasting of custom orders |
