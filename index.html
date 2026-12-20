@@ -263,6 +263,16 @@
         <figcaption>Fig. 6 · The scanner on made-up demo data: scanning, quantity and expiry, a customized look, and the owner’s settings.</figcaption>
       </figure>
       <p class="formula">We show the tool, never what it scanned: product lists, scan history, item photos and database keys stay private. Code, setup and the full API reference are in <a href="stock-scanner/README.md">stock-scanner/</a>; you can also open <a href="stock-scanner/index.html">the scanner itself</a>, which keeps scans on your device while no database is connected.</p>
+      <div class="card" style="margin-top:18px">
+        <h3>What we did</h3>
+        <ul class="clean">
+          <li><strong>Closed the stock-count gap.</strong> Stock counts were one of the project’s two main data gaps; the scanner turns every count into a clean, timestamped row for the inventory rules and the portal.</li>
+          <li><strong>Designed and built the stock scanner end to end:</strong> the phone app with four barcode readers, product lookup and size check, expiry dates, items without a barcode and an offline queue; the owner’s admin page; and the Supabase side, with its own schema, a write function for phones and an API with hashed keys for other apps.</li>
+          <li><strong>Built two portal tabs:</strong> Inventory (stock on hand, expiring items, latest scans, products linked to ingredients) and Counter (counter orders until handed over, with the ingredients they use).</li>
+          <li><strong>Onboarding:</strong> a scanner staff can use with no install or setup pop-ups, plus a one-command project setup script and a one-file database setup for new teammates.</li>
+          <li><strong>Early order capture:</strong> a custom cake request form (Google Form and Sheet through Apps Script) mapped to the team’s ER diagram, before the ordering website.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="method">
@@ -470,7 +480,7 @@
         <div class="person"><b>Sourabh Salunke</b><span>Database, data cleaning, inventory layer, dashboard</span></div>
         <div class="person"><b>Sun Xuan</b><span>Inventory framework, replenishment models</span></div>
         <div class="person"><b>Santiago Velasquez</b><span>Ordering website: front end, back end, admin portal</span></div>
-        <div class="person"><b>Abhishek Roushan</b><span>Product, stock scanner (Inventory Capture) and user onboarding</span></div>
+        <div class="person"><b>Abhishek Roushan</b><span>Product, stock scanner (Inventory Capture), user onboarding, and the portal’s Inventory and Counter tabs</span></div>
         <div class="person"><b>Prateek Jaiswal</b><span>Faculty mentor</span></div>
       </div>
       <p style="margin-top:22px;font-size:14px;color:var(--muted)">Built with Python (pandas, NumPy, SciPy, statsmodels, matplotlib), HTML/CSS/JavaScript, Supabase, and the phone’s built-in barcode reader, ZXing and Quagga2 for barcode reading. Code and full documentation are in the <a href="README.md">README</a>.</p>

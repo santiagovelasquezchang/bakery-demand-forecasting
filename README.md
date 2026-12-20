@@ -147,6 +147,14 @@ flowchart TD
 
 In line with that, the database settings in `stock-scanner/config.js` are left blank in this repository. Setup, the full API reference and the database tables are in [`stock-scanner/README.md`](stock-scanner/README.md).
 
+**What we did**
+
+1. **Closed the stock-count gap.** Stock counts were one of the project's two main data gaps (section 2): they lived on paper. Inventory Capture turns every count into a clean, timestamped row that the inventory framework and the café portal can use.
+2. **Designed and built the stock scanner end to end.** The phone web app (camera, four barcode readers with two-frame agreement, one standard number per product, name and size lookup with a size check, expiry dates, items without a barcode, QR links and receipt TC numbers), the offline queue that never counts a scan twice, the owner's admin page, and the database side in Supabase: a separate `potato` schema, the `potato_scan` function that phones write through and the `potato_api` function that other apps read through, with hashed read-only and read + change keys.
+3. **Built two tabs of the café portal.** **Inventory**: stock on hand, items expiring soon, the latest scans and scanned products linked to recipe ingredients. **Counter**: café counter orders followed until they are handed over, with the ingredients they use.
+4. **Onboarding.** Made the tools usable by staff and new teammates without help: the scanner needs no install, keeps its settings in one file and has no setup pop-ups. For the whole project, a one-command setup (`setup_project.py`: Python environment, forecast and tests, site configuration, database tables and a local server) and a one-file database setup for the Supabase SQL Editor (`supabase/setup_all.sql`), both kept on a separate branch with the 11 December snapshot of the project.
+5. **Early order capture.** Before the ordering website, a custom cake request form (Google Form and Sheet through Apps Script) mapped to the team's ER diagram.
+
 ## 4 · Approach and methodology
 
 *CAP domains IV and V*
@@ -434,7 +442,7 @@ Python (pandas, NumPy, SciPy, statsmodels, matplotlib), Git and GitHub. Website:
 ## Team
 
 - Demand forecasting: method, evaluation, reproducibility
-- Product, stock scanner (Inventory Capture) and user onboarding
+- Product, stock scanner (Inventory Capture), user onboarding, and the portal's Inventory and Counter tabs
 - Inventory framework: replenishment models, recipe BOM, procurement pipeline
 - Database, data cleaning, inventory layer, dashboard
 - Ordering website: front end, back end and admin portal
