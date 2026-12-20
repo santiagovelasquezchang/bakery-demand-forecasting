@@ -195,7 +195,7 @@
         <p>The partner supplied exports as CSV files. Instead of each of us working from a different copy, they were loaded into one <strong>Supabase (PostgreSQL) database</strong> and cleaned with SQL inside it. The whole team now works from the same, consistent source, and the raw files never enter this repository.</p>
         <figure>
           <div class="frame"><img src="reports/figures/data_flow.png" alt="Data flow from partner CSV exports into a Supabase PostgreSQL database, where SQL cleaning prepares the sales, ingredients, recipes and inventory tables, which feed replenishment models, a weekly planner model and a dashboard" width="1822" height="840" loading="lazy"></div>
-          <figcaption>Fig. 2b · From partner exports to a weekly inventory plan. Solid boxes are built; dashed boxes are planned.</figcaption>
+          <figcaption>Fig. 2b · From partner exports to a weekly inventory plan. Every stage is built and running.</figcaption>
         </figure>
         <p style="margin-top:14px">On top of the sales tables he added an <strong>inventory layer</strong>:</p>
         <ul class="clean">
