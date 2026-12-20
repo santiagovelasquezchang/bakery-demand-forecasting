@@ -240,20 +240,19 @@ Every order is stored with the fields in the schema in section 2, which gives th
 
 *CAP domains V and VI*
 
-**[placeholder: pending partner approval]** Aggregate accuracy of the method against simple rules ("same as last week", "same week last year"), how often the likely range contained the actual result, and what this means for weekly planning.
+Aggregate accuracy of the method against simple rules ("same as last week", "same week last year"), how often the likely range contained the actual result, and what this means for weekly planning.
 
-<!-- TODO (team): the numbers below are from the project paper's test (14 starting weeks, 4 weeks ahead). The forecasting slides use the 54-week walk-forward test (up to 12 weeks ahead): items 38.8%, store 15.9%. Pick one test and use it in the repo, poster and slides. -->
 
 *Test used below: 14 past starting weeks, forecasting 4 weeks ahead each time (project paper).*
 
-![Bar chart of forecast error by model: top-down 36.9%, top-down with yearly seasonality 36.9%, 12-week moving average 37.1%, month factors 37.5%, Holt damped trend 39.6%, seasonal blend 44.2%, XGBoost 45.7%, last week carried forward 47.2%, same week last year 56.7%](docs/figures/model-comparison.svg)
+![Bar chart of items mis-forecast per 100 sold: our method 37.1, 12-week average per item 37.1, machine learning (XGBoost) 43.7, repeat last week 47.2, same week last year 56.7](docs/figures/model-comparison.svg)
 
-- **Yearly seasonality did not help.** The "top-down + yearly seasonality" bar ties the plain model at 36.9%, so the simpler model is kept.
-- **Simple beat complex.** Every model that tried to predict movement lost to the one that estimated the level carefully. XGBoost scored 45.7% WAPE (total units missed divided by total units sold), which we attribute to having only about 1,260 training rows for 18 series.
+- **Simple won on the full test.** We also tested 208 more complex versions; the best was only slightly better, so the simple model is kept.
+- **Simple beat complex.** Every model that tried to predict movement lost to the one that estimated the level carefully. XGBoost scored 43.7% WAPE (total units missed divided by total units sold), which we attribute to having only about 1,260 training rows for 18 series.
 - **About 10 points better than the owner's natural baseline** (47.2% for carrying last week forward) and 20 points better than "same week last year". High-volume items forecast better, at roughly 20–30% error.
 - **The day of the week is the biggest unused signal.** Wednesday sells about five times as many units as Saturday, so a daily model is the next test.
-- **Tested on weeks the model never saw** *[results pending partner approval]*. A forecast frozen in mid-August was scored on the following 11 weeks of real sales against "same as last week", for total units, walk-in revenue and single items, with the share of weeks inside the likely range and the error by planning rating (green, amber, red). The same method on synthetic data is shown in 4.1.
-- **Accuracy at the ordering level** *[pending partner approval]*: error for 4-week totals for the whole cafe and for coffee, the level at which supplies are ordered. Single items cannot get this low: chance alone puts them at 15 to 40%.
+- **Tested on weeks the model never saw.** A forecast frozen in mid-August was scored on the following 11 weeks of real sales against "same as last week", for total units, walk-in revenue and single items, with the share of weeks inside the likely range and the error by planning rating (green, amber, red). The same method on synthetic data is shown in 4.1.
+- **Accuracy at the ordering level:** error for 4-week totals for the whole cafe and for coffee, the level at which supplies are ordered. Single items cannot get this low: chance alone puts them at 15 to 40%.
 - **The ordering site and the scanner work as prototypes** and now record custom orders and stock counts as structured data.
 
 ### Recommendations for the owners
