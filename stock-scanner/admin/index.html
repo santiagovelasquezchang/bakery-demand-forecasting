@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Admin · Potato Scan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Admin layout: login card, then grouped settings (look, scanning, features, admin code) with a fixed save bar */
+:root{
+  --bg:#1a1312; --surface:#251b19; --ink:#f6ebe8; --muted:#b9a29c; --line:#3d2c29;
+  --brand:#ff8f8a; --brand-ink:#2b0d0b; --ok:#5fd394; --bad:#ff5468;
+  --f-ui:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{ --bg:#faf6f5; --surface:#ffffff; --ink:#1f1715; --muted:#6e5d59; --line:#e6dbd8; --ok:#15803d; --bad:#c2281d; color-scheme:light; }
+@media (prefers-color-scheme: light){:root[data-theme="auto"]{ --bg:#faf6f5; --surface:#ffffff; --ink:#1f1715; --muted:#6e5d59; --line:#e6dbd8; --ok:#15803d; --bad:#c2281d; color-scheme:light; }}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.45;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:620px;margin:0 auto;padding-block:16px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+a{color:var(--brand)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:40px;height:40px;border-radius:10px;object-fit:contain;background:var(--surface);flex:none}
+h1{font-size:1.25rem;font-weight:800;margin:0}
+.sub{font-size:.82rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field .lbl{font-size:.88rem;font-weight:600}
+.field small{color:var(--muted);font-size:.82rem}
+input[type=text],input[type=password]{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px 12px;font:500 1rem var(--f-ui)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:11px 14px;font-weight:500;font-size:.92rem}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg{margin:0;font-size:.9rem;color:var(--muted)}
+.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+.warn{border:1px solid var(--brand);border-radius:12px;padding:10px 12px;font-size:.9rem}
+
+.swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sw{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);padding:0;background:var(--c)}
+.sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.sw-custom{position:relative;width:38px;height:38px;border-radius:50%;border:2px dashed var(--muted);display:grid;place-items:center;font-size:1.1rem;color:var(--muted);overflow:hidden}
+.sw-custom input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.logo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo-prev{width:64px;height:64px;border-radius:12px;object-fit:contain;background:var(--bg);border:1px solid var(--line)}
+.emoji-panel{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.emoji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.emoji-grid button{border:1px solid transparent;background:transparent;border-radius:10px;height:44px;font-size:1.6rem;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.emoji-grid button[aria-pressed="true"]{border-color:var(--brand);background:var(--surface)}
+.emoji-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.emoji-row input[type=text]{width:90px;flex:none;text-align:center;font-size:1.4rem;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.chk{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.chk input{width:18px;height:18px;accent-color:var(--brand)}
+.logo-empty{width:64px;height:64px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:.78rem}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:10px 4px;background:transparent;color:var(--ink);font-weight:600;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+
+.toggles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.toggles li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.toggles li:first-child{border-top:0;padding-top:0}
+.keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.keys li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.keys li:first-child{border-top:0;padding-top:0}
+.keys li.off{opacity:.5}
+.keys .kn{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.keys .km{grid-column:1;color:var(--muted);font-size:.8rem;font-family:var(--f-mono)}
+.keys .kb{grid-row:1/3;grid-column:2}
+.pill{font:500 .7rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.pill.w{color:var(--brand);border-color:var(--brand)}
+.newkey{display:flex;flex-direction:column;gap:8px;border:1px solid var(--brand);border-radius:12px;padding:12px}
+.newkey code{font-family:var(--f-mono);font-size:.85rem;word-break:break-all;background:var(--bg);border-radius:8px;padding:10px}
+.endpoint{font-family:var(--f-mono);font-size:.8rem;word-break:break-all;color:var(--muted)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg2 button{border:0;border-radius:9px;padding:10px 4px;background:transparent;color:var(--ink);font-weight:600;font-size:.9rem}
+.seg2 button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.toggles .t{font-weight:600;font-size:.95rem}
+.toggles .d{grid-column:1;color:var(--muted);font-size:.82rem}
+.switch{grid-row:1/3;grid-column:2;position:relative;width:50px;height:30px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%;z-index:1}
+.switch span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:background .15s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked + span{background:var(--brand)}
+.switch input:checked + span::after{transform:translateX(20px)}
+.switch input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.savebar .in{max-width:620px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.savebar .msg{flex:1;min-width:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <img class="logo" id="logo" alt="" hidden>
+      <div>
+        <h1 id="appName">Potato Scan</h1>
+        <div class="sub">Admin</div>
+      </div>
+    </div>
+    <a class="btn" href="../">Open scanner</a>
+  </div>
+
+  <!-- not set up -->
+  <section class="card" id="noSheet" hidden>
+    <h2>Database not connected</h2>
+    <p class="msg">Add <b>SUPABASE_URL</b>, <b>SUPABASE_KEY</b> and <b>ACCESS_CODE</b> to <b>config.js</b> in the GitHub repo, then reload this page.</p>
+  </section>
+
+  <!-- login -->
+  <form class="card" id="loginForm" hidden>
+    <h2>Admin login</h2>
+    <div class="field">
+      <label for="code">Admin code</label>
+      <input id="code" type="password" autocomplete="current-password" enterkeyhint="go">
+    </div>
+    <p class="msg" id="loginMsg"></p>
+    <div class="row"><button class="btn primary" type="submit" id="loginBtn">Log in</button></div>
+  </form>
+
+  <!-- settings -->
+  <div id="panel" hidden>
+    <div class="wrap" style="padding:0">
+      <p class="warn" id="firstCode" hidden>You're using the first admin code. Change it under <b>Admin code</b> below.</p>
+
+      <section class="card">
+        <h2>Look</h2>
+        <div class="field">
+          <label for="fName">App name</label>
+          <input id="fName" type="text" maxlength="40" autocomplete="off">
+          <small>Shown at the top of the scanner and in the browser tab.</small>
+        </div>
+        <div class="field">
+          <span class="lbl">Logo</span>
+          <div class="logo-row">
+            <img class="logo-prev" id="fLogoPrev" alt="" hidden>
+            <div class="logo-empty" id="fLogoEmpty">None</div>
+            <button type="button" class="btn" id="fLogoBtn">Upload logo</button>
+            <button type="button" class="btn" id="fEmojiBtn">Use an emoji</button>
+            <button type="button" class="btn" id="fLogoRemove" hidden>Remove</button>
+          </div>
+          <input type="file" id="fLogoFile" accept="image/*" hidden>
+          <div class="emoji-panel" id="emojiPanel" hidden>
+            <div class="emoji-grid" id="emojiGrid"></div>
+            <div class="emoji-row">
+              <label for="fEmoji" class="lbl" style="font-size:.85rem">Or type any emoji</label>
+              <input id="fEmoji" type="text" maxlength="16" autocomplete="off" placeholder="🙂">
+            </div>
+            <div class="emoji-row">
+              <label class="chk"><input type="checkbox" id="fEmojiBg" checked> Colored circle behind it</label>
+            </div>
+            <div class="emoji-row">
+              <button type="button" class="btn primary" id="fEmojiUse">Use this emoji</button>
+              <button type="button" class="btn" id="fEmojiClose">Cancel</button>
+            </div>
+            <small>The emoji is saved as a picture in the style of this device: Apple emoji on an iPhone or Mac, Google's on Android. Every phone then shows that same picture.</small>
+          </div>
+          <small>Square images work best. PNG with a transparent background looks cleanest. For a Bitmoji, save it as an image from the Bitmoji or Snapchat app, then tap Upload logo.</small>
+        </div>
+        <div class="field">
+          <span class="lbl">Color</span>
+          <div class="swatches" id="swatches">
+            <button type="button" class="sw" style="--c:#ff8f8a" data-c="#ff8f8a" aria-label="Light red"></button>
+            <button type="button" class="sw" style="--c:#ffa26b" data-c="#ffa26b" aria-label="Orange"></button>
+            <button type="button" class="sw" style="--c:#f2c94c" data-c="#f2c94c" aria-label="Yellow"></button>
+            <button type="button" class="sw" style="--c:#5fd394" data-c="#5fd394" aria-label="Green"></button>
+            <button type="button" class="sw" style="--c:#7cb7ff" data-c="#7cb7ff" aria-label="Blue"></button>
+            <button type="button" class="sw" style="--c:#c9a0ff" data-c="#c9a0ff" aria-label="Purple"></button>
+            <label class="sw-custom" title="Pick any color">+<input type="color" id="fColor" aria-label="Pick any color"></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">Theme</span>
+          <div class="seg" id="fTheme" role="group" aria-label="Theme">
+            <button type="button" data-t="dark">Dark</button>
+            <button type="button" data-t="light">Light</button>
+            <button type="button" data-t="auto">Match phone</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Scanning</h2>
+        <ul class="toggles" id="scanToggles"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Features for staff</h2>
+        <ul class="toggles" id="featToggles"></ul>
+      </section>
+
+      <section class="card">
+        <h2>API keys</h2>
+        <p class="msg">Give a key to another app or website so it can read your stock, or update it. See the <a href="https://github.com/abhishekroushan1441/stock-scanner#api" target="_blank" rel="noopener">API guide</a>.</p>
+        <p class="endpoint" id="apiEndpoint"></p>
+        <div class="newkey" id="newKeyBox" hidden>
+          <b>Copy this key now. It won't be shown again.</b>
+          <code id="newKeyText"></code>
+          <div class="row"><button type="button" class="btn primary" id="copyKeyBtn">Copy key</button><button type="button" class="btn" id="hideKeyBtn">Done</button></div>
+        </div>
+        <ul class="keys" id="keyList"></ul>
+        <p class="msg" id="keysEmpty">No API keys yet.</p>
+        <div class="field">
+          <label for="keyName">New key name</label>
+          <input id="keyName" type="text" maxlength="60" placeholder="e.g. Shop website" autocomplete="off">
+        </div>
+        <div class="field">
+          <span class="lbl">Access</span>
+          <div class="seg2" id="keyScope" role="group" aria-label="Key access">
+            <button type="button" data-s="read" aria-pressed="true">Read only</button>
+            <button type="button" data-s="write" aria-pressed="false">Read + change stock</button>
+          </div>
+          <small>Use read-only keys in websites. Keys that can change stock belong only on a server, never in a web page.</small>
+        </div>
+        <p class="msg" id="keyMsg"></p>
+        <div class="row"><button type="button" class="btn" id="createKeyBtn">Create key</button></div>
+      </section>
+
+      <section class="card">
+        <h2>Admin code</h2>
+        <div class="field">
+          <label for="newCode">New admin code</label>
+          <input id="newCode" type="password" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="newCode2">Type it again</label>
+          <input id="newCode2" type="password" autocomplete="new-password">
+          <small>At least 6 characters. Keep it somewhere safe; it can't be recovered from this page.</small>
+        </div>
+        <p class="msg" id="codeMsg"></p>
+        <div class="row"><button type="button" class="btn" id="codeBtn">Change admin code</button></div>
+      </section>
+
+      <div class="row"><button type="button" class="btn" id="logoutBtn">Log out</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="savebar" id="saveBar" hidden>
+  <div class="in">
+    <p class="msg" id="saveMsg">Changes apply to every phone the next time the scanner opens.</p>
+    <button type="button" class="btn primary" id="saveBtn">Save</button>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script src="../backend.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const FILE = window.POTATO_CONFIG || {};
+
+
+const DEFAULTS = {
+  appName:'Potato Scan', color:String(FILE.ACCENT_COLOR||'#ff8f8a'), theme:'dark', beep:FILE.BEEP!==false,
+  features:{live:true, photo:true, upload:true, typeCode:true, noBarcode:true, expiry:true, stockOut:true,
+            lookup:true, qrLinks:true, ean8:FILE.READ_EAN8===true, deleteScans:true}
+};
+const SCAN_TOGGLES = [
+  ['beep',  'Beep when a barcode is read', 'Short beep and vibration on each read.', true],
+  ['ean8',  'Read short 8-digit barcodes (EAN-8)', 'Only needed for some imported items. Leave off if curved packets get wrong numbers.'],
+  ['lookup','Find product names online', 'For new barcodes, search free product databases for the name.'],
+  ['qrLinks','Save QR code links', 'If a packet’s QR code is shown while adding it, save its link with the product.']
+];
+const FEATURE_TOGGLES = [
+  ['live',     'Live scanning', 'The main Start scanning button.'],
+  ['photo',    'Photo scan', 'Take one photo of a barcode.'],
+  ['upload',   'Upload image', 'Pick a barcode photo from the phone’s gallery.'],
+  ['typeCode', 'Type a barcode', 'Enter the number by hand when a barcode won’t scan.'],
+  ['noBarcode','Items without a barcode', 'Add items with a photo and a name.'],
+  ['expiry',   'Ask for expiry date', 'Show the optional expiry date when adding stock.'],
+  ['stockOut', 'Stock out', 'Let staff remove stock as well as add it.'],
+  ['deleteScans','Delete unsent scans', 'Let staff delete a scan before it is saved online.']
+];
+
+let adminCode = '', state = null, logo = '', logoChanged = false, dirty = false;
+
+/* ---------- talking to the database ---------- */
+const post = body => PotatoBackend.post(body);
+
+/* ---------- API keys ---------- */
+let keyScope='read', revokeArm='';
+const when = t => t ? new Date(t).toLocaleDateString([], {month:'short', day:'numeric', year:'numeric'}) : 'never';
+function renderKeys(keys){
+  const ul=$('keyList'); ul.innerHTML=''; $('keysEmpty').hidden=keys.length>0;
+  keys.forEach(k=>{
+    const li=document.createElement('li'); if(k.revoked) li.className='off';
+    const n=document.createElement('span'); n.className='kn'; n.textContent=k.name;
+    const pill=document.createElement('span'); pill.className='pill'+(k.scope==='write'?' w':''); pill.textContent=k.revoked?'revoked':(k.scope==='write'?'read + write':'read only');
+    n.appendChild(pill);
+    const m=document.createElement('span'); m.className='km'; m.textContent=k.prefix+'… · made '+when(k.createdAt)+' · last used '+when(k.lastUsedAt);
+    li.append(n,m);
+    if(!k.revoked){
+      const b=document.createElement('button'); b.type='button'; b.className='btn kb'; b.textContent='Revoke';
+      b.onclick=async()=>{
+        if(revokeArm!==k.id){ revokeArm=k.id; b.textContent='Tap again to revoke'; setTimeout(()=>{ if(revokeArm===k.id){ revokeArm=''; b.textContent='Revoke'; } },4000); return; }
+        revokeArm=''; b.disabled=true;
+        try{ const j=await post({action:'revokeApiKey', adminCode, id:k.id}); if(j.ok) loadKeys(); else { $('keyMsg').className='msg bad'; $('keyMsg').textContent=j.error||'Not revoked'; } }
+        catch(e){ $('keyMsg').className='msg bad'; $('keyMsg').textContent='Not revoked. Can\u2019t connect.'; }
+      };
+      li.appendChild(b);
+    }
+    ul.appendChild(li);
+  });
+}
+async function loadKeys(){
+  try{ const j=await post({action:'apiKeys', adminCode}); if(j.ok) renderKeys(j.keys||[]); }catch(e){}
+}
+$('keyScope').onclick=e=>{ const v=e.target.dataset && e.target.dataset.s; if(!v) return; keyScope=v; document.querySelectorAll('#keyScope button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.s===v))); };
+$('createKeyBtn').onclick=async()=>{
+  const m=$('keyMsg'), name=$('keyName').value.trim();
+  if(!name){ m.className='msg bad'; m.textContent='Give the key a name, like the app or website that will use it.'; return; }
+  $('createKeyBtn').disabled=true; m.className='msg'; m.textContent='Creating…';
+  try{
+    const j=await post({action:'createApiKey', adminCode, name, scope:keyScope});
+    if(!j.ok){ m.className='msg bad'; m.textContent=j.error||'Not created'; return; }
+    m.textContent=''; $('keyName').value=''; $('newKeyText').textContent=j.key; $('newKeyBox').hidden=false; loadKeys();
+  }catch(e){ m.className='msg bad'; m.textContent='Not created. Can\u2019t connect.'; }
+  finally{ $('createKeyBtn').disabled=false; }
+};
+$('copyKeyBtn').onclick=async()=>{
+  const t=$('newKeyText').textContent;
+  try{ await navigator.clipboard.writeText(t); $('copyKeyBtn').textContent='Copied'; }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($('newKeyText')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $('copyKeyBtn').textContent='Selected, copy it'; }
+  setTimeout(()=>$('copyKeyBtn').textContent='Copy key',2000);
+};
+$('hideKeyBtn').onclick=()=>{ $('newKeyBox').hidden=true; $('newKeyText').textContent=''; };
+{ const u=String((window.POTATO_CONFIG||{}).SUPABASE_URL||'').trim().replace(/\/+$/,'').replace(/\/rest\/v1$/i,''); if(u) $('apiEndpoint').textContent='Endpoint: '+u+'/rest/v1/rpc/potato_api'; }
+
+/* ---------- look preview ---------- */
+function hexToRgb(h){ const m=/^#?([0-9a-f]{6})$/i.exec(h||''); if(!m) return null; const n=parseInt(m[1],16); return [n>>16&255,n>>8&255,n&255]; }
+function inkFor(hex){ const c=hexToRgb(hex); if(!c) return '#2b0d0b'; const L=c.map(v=>{ v/=255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }); return (0.2126*L[0]+0.7152*L[1]+0.0722*L[2]) > 0.25 ? '#1a1312' : '#ffffff'; }
+function preview(){
+  const root=document.documentElement;
+  root.dataset.theme=state.theme;
+  root.style.setProperty('--brand', state.color); root.style.setProperty('--brand-ink', inkFor(state.color));
+  $('appName').textContent=state.appName.trim()||DEFAULTS.appName;
+  $('logo').hidden=!logo; if(logo) $('logo').src=logo;
+  $('fLogoPrev').hidden=!logo; if(logo) $('fLogoPrev').src=logo;
+  $('fLogoEmpty').hidden=!!logo; $('fLogoRemove').hidden=!logo;
+  document.querySelectorAll('#swatches .sw').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.c.toLowerCase()===state.color.toLowerCase())));
+  $('fColor').value=state.color;
+  document.querySelectorAll('#fTheme button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.t===state.theme)));
+}
+function changed(){ dirty=true; $('saveMsg').textContent='Unsaved changes'; $('saveMsg').className='msg'; preview(); }
+
+/* ---------- form ---------- */
+function toggleRow(list, key, title, desc, top){
+  const li=document.createElement('li');
+  const t=document.createElement('span'); t.className='t'; t.textContent=title; t.id='t_'+key;
+  const d=document.createElement('span'); d.className='d'; d.textContent=desc;
+  const sw=document.createElement('label'); sw.className='switch';
+  const inp=document.createElement('input'); inp.type='checkbox'; inp.id='f_'+key; inp.setAttribute('aria-labelledby','t_'+key);
+  inp.checked = top ? state[key]!==false : state.features[key]!==false;
+  inp.onchange=()=>{ if(top) state[key]=inp.checked; else state.features[key]=inp.checked; changed(); };
+  sw.append(inp, document.createElement('span'));
+  li.append(t, sw, d); list.appendChild(li);
+}
+function fillForm(){
+  $('fName').value=state.appName;
+  const st=$('scanToggles'), ft=$('featToggles'); st.innerHTML=''; ft.innerHTML='';
+  SCAN_TOGGLES.forEach(([k,t,d,top])=>toggleRow(st,k,t,d,!!top));
+  FEATURE_TOGGLES.forEach(([k,t,d])=>toggleRow(ft,k,t,d,false));
+  preview();
+}
+$('fName').oninput=()=>{ state.appName=$('fName').value; changed(); };
+$('swatches').onclick=e=>{ const c=e.target.dataset && e.target.dataset.c; if(c){ state.color=c; changed(); } };
+$('fColor').oninput=e=>{ state.color=e.target.value; changed(); };
+$('fTheme').onclick=e=>{ const t=e.target.dataset && e.target.dataset.t; if(t){ state.theme=t; changed(); } };
+$('fLogoBtn').onclick=()=>$('fLogoFile').click();
+
+/* emoji logo: drawn with this device's emoji font, then stored as a PNG */
+const EMOJIS=['🥔','🛒','🏪','🛍️','📦','🥫','🍎','🍌','🥭','🌶️','🧅','🍞','🥛','🧃','🍫','🍬','🍪','🍚','🍛','🍜','☕','🧂','🌿','⭐','💚','🔥','😀','😎','🤩','🐯','🦁','🐼'];
+let emojiPick='🥔';
+function emojiSelect(e){ emojiPick=e; $('fEmoji').value=e; document.querySelectorAll('#emojiGrid button').forEach(b=>b.setAttribute('aria-pressed', String(b.textContent===e))); }
+EMOJIS.forEach(e=>{ const b=document.createElement('button'); b.type='button'; b.textContent=e; b.setAttribute('aria-label','Emoji '+e); b.onclick=()=>emojiSelect(e); $('emojiGrid').appendChild(b); });
+$('fEmoji').oninput=()=>{ const v=$('fEmoji').value.trim(); if(v){ emojiPick=v; document.querySelectorAll('#emojiGrid button').forEach(b=>b.setAttribute('aria-pressed', String(b.textContent===v))); } };
+$('fEmojiBtn').onclick=()=>{ $('emojiPanel').hidden=false; emojiSelect(emojiPick); };
+$('fEmojiClose').onclick=()=>{ $('emojiPanel').hidden=true; };
+function emojiLogo(emoji, withBg){
+  const S=192, c=document.createElement('canvas'); c.width=S; c.height=S;
+  const x=c.getContext('2d');
+  if(withBg){ x.fillStyle=state.color; x.beginPath(); x.arc(S/2,S/2,S/2,0,Math.PI*2); x.fill(); }
+  const size=withBg?118:160;
+  x.font=size+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+  x.textAlign='center'; x.textBaseline='alphabetic';
+  // center on the glyph's drawn box; emoji fonts sit differently on the baseline
+  const m=x.measureText(emoji), up=m.actualBoundingBoxAscent||size*0.8, down=m.actualBoundingBoxDescent||size*0.2;
+  x.fillText(emoji, S/2, S/2 + (up-down)/2);
+  return c;
+}
+$('fEmojiUse').onclick=()=>{
+  const e=($('fEmoji').value.trim()||emojiPick); if(!e) return;
+  const c=emojiLogo(e, $('fEmojiBg').checked);
+  let out=c.toDataURL('image/png');
+  if(out.length>=45000){ const d=document.createElement('canvas'); d.width=128; d.height=128; d.getContext('2d').drawImage(c,0,0,128,128); out=d.toDataURL('image/png'); }
+  logo=out; logoChanged=true; $('emojiPanel').hidden=true; changed();
+};
+$('fLogoRemove').onclick=()=>{ logo=''; logoChanged=true; changed(); };
+$('fLogoFile').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  try{
+    const img=await createImageBitmap(f);
+    // the logo is stored in the database as text, so keep it small
+    let out='';
+    for(const side of [192,160,128,96,72]){
+      const k=Math.min(1, side/Math.max(img.width,img.height));
+      const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      out=c.toDataURL('image/png'); if(out.length<45000) break;
+      out=c.toDataURL('image/webp',0.85); if(out.startsWith('data:image/webp') && out.length<45000) break;
+      out='';
+    }
+    if(!out){ $('saveMsg').textContent='That image is too detailed to use as a logo. Try a simpler one.'; $('saveMsg').className='msg bad'; return; }
+    logo=out; logoChanged=true; changed();
+  }catch(err){ $('saveMsg').textContent='Can’t open that image.'; $('saveMsg').className='msg bad'; }
+};
+
+/* ---------- login ---------- */
+async function login(code){
+  $('loginBtn').disabled=true; $('loginMsg').className='msg'; $('loginMsg').textContent='Checking…';
+  try{
+    const j=await post({action:'adminLogin', adminCode:code});
+    if(!j.ok){ $('loginMsg').className='msg bad'; $('loginMsg').textContent=j.error||'Wrong admin code'; try{ sessionStorage.removeItem('ps_admin'); }catch(e){} return; }
+    adminCode=code; try{ sessionStorage.setItem('ps_admin', code); }catch(e){}
+    const s=j.settings||{};
+    state=Object.assign({}, DEFAULTS, s, {features:Object.assign({}, DEFAULTS.features, s.features||{})});
+    logo=j.logo||String(FILE.LOGO_URL||''); logoChanged=false; dirty=false;
+    $('firstCode').hidden=!j.firstCode;
+    $('loginForm').hidden=true; $('panel').hidden=false; $('saveBar').hidden=false;
+    $('saveMsg').textContent='Changes apply to every phone the next time the scanner opens.'; $('saveMsg').className='msg';
+    fillForm(); loadKeys();
+  }catch(e){ $('loginMsg').className='msg bad'; $('loginMsg').textContent='Can’t connect. Check the internet connection.'; }
+  finally{ $('loginBtn').disabled=false; }
+}
+$('loginForm').onsubmit=e=>{ e.preventDefault(); const c=$('code').value.trim(); if(c) login(c); };
+$('logoutBtn').onclick=()=>{ try{ sessionStorage.removeItem('ps_admin'); }catch(e){} location.reload(); };
+
+/* ---------- save ---------- */
+$('saveBtn').onclick=async()=>{
+  const b=$('saveBtn'), m=$('saveMsg'); b.disabled=true; m.className='msg'; m.textContent='Saving…';
+  try{
+    const body={action:'saveSettings', adminCode, settings:{appName:state.appName.trim()||DEFAULTS.appName, color:state.color, theme:state.theme, beep:state.beep, features:state.features}};
+    if(logoChanged) body.logo=logo;
+    const j=await post(body);
+    if(j.ok){ dirty=false; logoChanged=false; m.className='msg ok'; m.textContent='Saved. Phones update the next time the scanner opens.'; }
+    else { m.className='msg bad'; m.textContent=j.error||'Not saved'; }
+  }catch(e){ m.className='msg bad'; m.textContent='Not saved. Can’t connect.'; }
+  finally{ b.disabled=false; }
+};
+window.addEventListener('beforeunload', e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------- change admin code ---------- */
+$('codeBtn').onclick=async()=>{
+  const a=$('newCode').value.trim(), b=$('newCode2').value.trim(), m=$('codeMsg');
+  m.className='msg bad';
+  if(a.length<6){ m.textContent='Use at least 6 characters.'; return; }
+  if(a!==b){ m.textContent='The two codes don’t match.'; return; }
+  m.className='msg'; m.textContent='Changing…';
+  try{
+    const j=await post({action:'changeAdminCode', adminCode, newCode:a});
+    if(j.ok){ adminCode=a; try{ sessionStorage.setItem('ps_admin', a); }catch(e){} $('newCode').value=''; $('newCode2').value=''; $('firstCode').hidden=true; m.className='msg ok'; m.textContent='Admin code changed.'; }
+    else { m.className='msg bad'; m.textContent=j.error||'Not changed'; }
+  }catch(e){ m.className='msg bad'; m.textContent='Not changed. Can’t connect.'; }
+};
+
+/* ---------- start ---------- */
+if(!window.PotatoBackend || !PotatoBackend.connected){ $('noSheet').hidden=false; }
+else {
+  $('loginForm').hidden=false;
+  let saved=''; try{ saved=sessionStorage.getItem('ps_admin')||''; }catch(e){}
+  if(saved) login(saved); else $('code').focus();
+}
+})();
+</script>
+</body>
+</html>

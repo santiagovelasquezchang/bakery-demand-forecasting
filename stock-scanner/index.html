@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1312">
+<title>Potato Scan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Potato Scan — layout: phone-first single column — status bar, live camera stage, Start scanning button, fallback actions, last item, recent scans; bottom sheets for add / no-barcode / settings */
+:root{
+  /* Dark theme (default). The accent color and theme are set on the /admin page */
+  --bg:#1a1312; --surface:#251b19; --ink:#f6ebe8; --muted:#b9a29c; --line:#3d2c29;
+  --brand:#ff8f8a; --brand-ink:#2b0d0b; --in:#5fd394; --out:#f5b14c; --bad:#ff5468; --stage:#0e0a09;
+  --f-ui:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#faf6f5; --surface:#ffffff; --ink:#1f1715; --muted:#6e5d59; --line:#e6dbd8;
+  --in:#15803d; --out:#b45309; --bad:#c2281d; --stage:#1a1312; color-scheme:light;
+}
+@media (prefers-color-scheme: light){:root[data-theme="auto"]{
+  --bg:#faf6f5; --surface:#ffffff; --ink:#1f1715; --muted:#6e5d59; --line:#e6dbd8;
+  --in:#15803d; --out:#b45309; --bad:#c2281d; --stage:#1a1312; color-scheme:light;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.45;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:560px;margin:0 auto;padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:1.25rem;font-weight:800;margin:0;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:40px;height:40px;border-radius:10px;object-fit:contain;background:var(--surface);flex:none}
+.look h3{margin:0;font-size:.85rem;font-weight:600}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sw{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);padding:0;background:var(--c)}
+.sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.sw-custom{position:relative;width:38px;height:38px;border-radius:50%;border:2px dashed var(--muted);display:grid;place-items:center;font-size:1.1rem;color:var(--muted);overflow:hidden}
+.sw-custom input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.logo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo-prev{width:56px;height:56px;border-radius:12px;object-fit:contain;background:var(--bg);border:1px solid var(--line)}
+.adminlink{align-self:flex-start;font-size:.85rem;color:var(--muted)}
+.logo-empty{width:56px;height:56px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:.75rem}
+.conn{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.dot.ok{background:var(--in)} .dot.warn{background:var(--out)} .dot.bad{background:var(--bad)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.icon-btn svg{width:20px;height:20px}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:10px 4px;background:transparent;color:var(--ink);font-weight:600}
+.seg button[aria-pressed="true"].in{background:var(--in);color:#08200f}
+.seg button[aria-pressed="true"].out{background:var(--out);color:#2a1700}
+.qty{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qty button{border:0;background:transparent;color:var(--ink);width:52px;height:48px;font-size:1.4rem}
+.qty input{width:64px;border:0;background:transparent;color:var(--ink);text-align:center;font:600 1.35rem var(--f-mono);-moz-appearance:textfield}
+.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+
+.stage{position:relative;background:var(--stage);border-radius:14px;aspect-ratio:4/3;max-width:100%;overflow:hidden;display:grid;place-items:center}
+.stage video,.stage canvas{width:100%;height:100%;object-fit:cover;display:block;grid-area:1/1}
+.stage canvas{object-fit:contain}
+.stage .idle{grid-area:1/1;color:#aab5a5;text-align:center;font-size:.95rem;padding:20px;line-height:1.5}
+.frame{position:absolute;inset:26% 9%;border:3px solid rgba(255,255,255,.75);border-radius:12px;pointer-events:none;transition:border-color .2s}
+.frame.reading{border-color:#facc15}
+.frame.got{border-color:#5fd394}
+.beam{position:absolute;left:9%;right:9%;top:50%;height:2px;background:var(--brand);box-shadow:0 0 12px var(--brand);animation:sweep 1.6s ease-in-out infinite alternate}
+@keyframes sweep{from{top:30%}to{top:70%}}
+@media (prefers-reduced-motion: reduce){.beam{animation:none}}
+.flash{position:absolute;inset:0;background:#22c55e;opacity:0;pointer-events:none;transition:opacity .35s}
+.flash.on{opacity:.35;transition:none}
+.badge{position:absolute;top:10px;left:10px;right:10px;width:max-content;max-width:calc(100% - 20px);background:rgba(0,0,0,.65);color:#fff;font-size:.8rem;padding:5px 10px;border-radius:99px}
+.guide{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;color:#fff;font-size:.82rem;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+
+.scan-btn{border:0;border-radius:14px;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:1.15rem;padding:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.scan-btn.on{background:var(--ink);color:var(--bg)}
+.scan-btn svg{width:24px;height:24px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:430px){.row{grid-template-columns:repeat(2,1fr)}}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:11px 6px;font-weight:500;font-size:.9rem}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+
+.failbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--out);border-radius:12px;padding:10px 12px}
+.failbar p{margin:0;flex:1 1 180px;font-size:.9rem}
+
+.manual{display:flex;gap:8px}
+.manual input,.field input,.search{flex:1;min-width:0;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:11px 12px;font:500 1rem var(--f-ui)}
+.manual input{font-family:var(--f-mono)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card .name{font-weight:600;font-size:1.08rem;text-wrap:balance;cursor:pointer}
+.card .name.unknown{color:var(--out);text-decoration:underline dotted;text-underline-offset:3px}
+.card .name .size{color:var(--muted);font-weight:400}
+.card .code{font:500 1.05rem var(--f-mono);word-break:break-all}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font:500 .72rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 8px}
+.pill.in,.pill.ok{color:var(--in);border-color:var(--in)}
+.pill.out,.pill.wait{color:var(--out);border-color:var(--out)}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+.tc{font-size:.9rem;color:var(--muted)} .tc b{font-family:var(--f-mono);color:var(--ink);font-weight:500}
+.muted{color:var(--muted);font-size:.9rem;margin:0}
+
+.recent h2{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:6px 0;display:flex;justify-content:space-between}
+.recent h2 button{border:0;background:none;color:var(--brand);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;padding:0}
+.recent ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.recent li{display:grid;grid-template-columns:auto 1fr auto auto;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.recent .d{font:600 .95rem var(--f-mono);grid-row:1/3;min-width:36px;text-align:center}
+.recent .d.in{color:var(--in)} .recent .d.out{color:var(--out)}
+.recent .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.recent .c{grid-column:2;font:400 .8rem var(--f-mono);color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent .s{grid-row:1/3;grid-column:3}
+.recent .x{grid-row:1/3;grid-column:4;border:0;background:none;color:var(--muted);font-size:1.3rem;line-height:1;padding:6px 4px 6px 8px}
+.thumb{width:36px;height:36px;border-radius:8px;object-fit:cover;background:var(--line);grid-row:1/3}
+
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.panel{background:var(--surface);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;
+  padding:20px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.panel h2{margin:0;font-size:1.15rem}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.85rem;font-weight:600}
+.field label span{font-weight:400;color:var(--muted)}
+.field small{color:var(--muted)}
+.cf-size{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 12px;background:var(--surface)}
+.cf-size .lbl{font-size:.85rem;font-weight:600}
+.cf-size b{font:500 1rem var(--f-mono);flex:1;min-width:0}
+.cf-size b.none{font:400 .92rem var(--f-ui);color:var(--muted)}
+.cf-size input{flex:1 1 120px;min-width:0;border:1px solid var(--brand);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 10px;font:500 1rem var(--f-mono)}
+.cf-units{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.steps{margin:0;padding-left:20px;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.steps code{font-family:var(--f-mono);color:var(--ink);font-size:.85em}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.check{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;font-size:.9rem;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--brand)}
+.check small{grid-column:2;color:var(--muted);font-weight:400}
+
+.cf-top{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.cf-photo{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--line)}
+.cf-code{font:500 1.1rem var(--f-mono);word-break:break-all}
+.cf-row{display:flex;flex-direction:column;gap:10px}
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qty-row label{font-size:.85rem;font-weight:600}
+.exp{display:flex;gap:8px;align-items:center}
+.exp input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font:500 1rem var(--f-ui)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:5px 10px;font-size:.82rem}
+.cf-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.cf-add{padding:15px;font-size:1.05rem}
+.cf-link{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.9rem;color:var(--muted)}
+.cf-link a{color:var(--brand);word-break:break-all;min-width:0}
+.linkbtn{border:0;background:none;color:var(--bad);padding:0;font-size:.85rem}
+
+.nb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.nb-list li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.nb-list .nn{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-list .nc{grid-column:2;font:400 .78rem var(--f-mono);color:var(--muted)}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.92rem;z-index:30;max-width:calc(100% - 32px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <img class="logo" id="logo" alt="" hidden>
+      <div>
+      <h1 id="appName">Potato Scan</h1>
+      <div class="conn"><span class="dot" id="connDot"></span><span id="connText">Not connected</span></div>
+      </div>
+    </div>
+    <button class="icon-btn" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+
+  <div class="stage" id="stage">
+    <video id="video" playsinline muted hidden></video>
+    <canvas id="preview" hidden></canvas>
+    <div class="idle" id="idle">Tap <b>Start scanning</b> and hold the barcode in the box.</div>
+    <div class="frame" id="frame" hidden></div>
+    <div class="beam" id="beam" hidden></div>
+    <div class="badge" id="badge" hidden></div>
+    <div class="guide" id="guide" hidden>Hold the barcode inside the box</div>
+    <div class="flash" id="flash"></div>
+  </div>
+
+  <button class="scan-btn" id="liveBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
+    <span id="liveLabel">Start scanning</span>
+  </button>
+  <div class="row">
+    <button class="btn" id="photoBtn">Photo</button>
+    <button class="btn" id="uploadBtn">Upload</button>
+    <button class="btn" id="typeBtn">Type code</button>
+    <button class="btn" id="nbBtn">No barcode</button>
+  </div>
+  <div class="failbar" id="failBar" hidden>
+    <p>No barcode found in this photo.</p>
+    <button class="btn" id="failRetry" type="button">Try again</button>
+    <button class="btn primary" id="failManual" type="button">Add without barcode</button>
+  </div>
+  <form class="manual" id="manualForm" hidden>
+    <input id="manualCode" placeholder="Barcode number" autocomplete="off" autocapitalize="characters" inputmode="numeric">
+    <button class="btn primary" type="submit">Next</button>
+  </form>
+  <input id="fileCapture" type="file" accept="image/*" capture="environment" hidden>
+  <input id="fileUpload" type="file" accept="image/*" hidden>
+  <input id="nbCapture" type="file" accept="image/*" capture="environment" hidden>
+
+  <section class="card" id="last" aria-live="polite">
+    <p class="muted" id="lastEmpty">No items added yet.</p>
+    <div id="lastBody" hidden>
+      <div class="name" id="lName"></div>
+      <div class="code" id="lCode"></div>
+      <div class="tc" id="lTc" hidden>Walmart TC <b id="lTcVal"></b></div>
+      <div class="meta"><span class="pill" id="lDelta"></span><span class="pill" id="lFmt"></span><span class="pill" id="lExp" hidden></span><span class="pill" id="lSync"></span><span class="pill" id="lOnHand" hidden></span></div>
+    </div>
+  </section>
+
+  <section class="recent">
+    <h2><span>Recent scans</span><button id="retryBtn" hidden>Retry sync</button></h2>
+    <ol id="recent"></ol>
+  </section>
+</div>
+
+<!-- Add to stock -->
+<div class="sheet" id="confirm" hidden>
+  <form class="panel" id="confirmForm" autocomplete="off">
+    <div class="cf-top">
+      <img class="cf-photo" id="cfPhoto" alt="" hidden>
+      <div>
+        <div class="meta"><span class="pill" id="cfStatus"></span><span class="pill" id="cfFmt"></span></div>
+        <div class="cf-code" id="cfCode"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="cfName">Product name</label>
+      <input id="cfName" type="text" placeholder="e.g. Axe Deodorant 3 oz" enterkeyhint="next">
+      <small id="cfHint"></small>
+    </div>
+    <div class="cf-size" id="cfSizeRow">
+      <span class="lbl">Size</span>
+      <b id="cfSizeText"></b>
+      <input id="cfSize" type="text" inputmode="text" placeholder="e.g. 1.5 oz" enterkeyhint="done" aria-label="Size or volume" hidden>
+      <button type="button" class="chip" id="cfSizeEdit">Edit</button>
+      <div class="cf-units" id="cfUnits" hidden>
+        <button type="button" class="chip" data-u="oz">oz</button><button type="button" class="chip" data-u="fl oz">fl oz</button>
+        <button type="button" class="chip" data-u="lb">lb</button><button type="button" class="chip" data-u="g">g</button>
+        <button type="button" class="chip" data-u="kg">kg</button><button type="button" class="chip" data-u="ml">ml</button>
+        <button type="button" class="chip" data-u="L">L</button><button type="button" class="chip" data-u="ct">ct</button>
+      </div>
+    </div>
+    <div class="tc" id="cfTc" hidden>Walmart TC <b id="cfTcVal"></b></div>
+    <div class="cf-link" id="cfLinkRow" hidden>
+      <span>Product link from QR</span>
+      <a id="cfLink" target="_blank" rel="noopener noreferrer"></a>
+      <button type="button" class="linkbtn" id="cfLinkRemove">Remove</button>
+    </div>
+    <div class="cf-row">
+      <div class="seg" id="cfDir" role="group" aria-label="Stock direction">
+        <button type="button" class="in" id="cfIn" aria-pressed="true">+ Stock in</button>
+        <button type="button" class="out" id="cfOut" aria-pressed="false">− Stock out</button>
+      </div>
+      <div class="qty-row">
+        <label for="cfQty">Quantity</label>
+        <div class="qty">
+          <button type="button" id="cfMinus" aria-label="Decrease quantity">−</button>
+          <input id="cfQty" type="number" inputmode="numeric" min="1" value="1">
+          <button type="button" id="cfPlus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="field" id="cfExpField">
+      <label for="cfExp">Expiry date <span>(optional)</span></label>
+      <div class="exp">
+        <input id="cfExp" type="date">
+        <button type="button" class="chip" id="cfExpClear">Clear</button>
+      </div>
+      <div class="chips" id="cfExpChips">
+        <button type="button" class="chip" data-m="1">+1 month</button>
+        <button type="button" class="chip" data-m="3">+3 months</button>
+        <button type="button" class="chip" data-m="6">+6 months</button>
+        <button type="button" class="chip" data-m="12">+1 year</button>
+      </div>
+    </div>
+    <div class="cf-actions">
+      <button class="btn primary cf-add" type="submit" id="cfAdd">Add 1 to stock</button>
+      <button class="btn" type="button" id="cfCancel">Cancel</button>
+    </div>
+    <p class="muted" id="cfTip" hidden>Show the QR code on the packet to save its link.</p>
+  </form>
+</div>
+
+<!-- Products without a barcode -->
+<div class="sheet" id="nbSheet" hidden>
+  <div class="panel">
+    <h2>Items without a barcode</h2>
+    <button class="btn primary cf-add" type="button" id="nbNew">+ New item (take photo)</button>
+    <input class="search" id="nbSearch" type="search" placeholder="Search items" autocomplete="off">
+    <ol class="nb-list" id="nbList"></ol>
+    <p class="muted" id="nbEmpty">Items without a barcode will show here.</p>
+    <button class="btn" type="button" id="nbClose">Close</button>
+  </div>
+</div>
+
+<!-- Settings for this phone. Shop-wide settings are on the /admin page -->
+<div class="sheet" id="settings" hidden>
+  <form class="panel" id="settingsForm">
+    <h2>Settings</h2>
+    <p class="muted" id="setConn"></p>
+    <div class="field">
+      <label for="sDevice">Name for this phone <span>(optional)</span></label>
+      <input id="sDevice" type="text" placeholder="e.g. Front counter" autocomplete="off">
+      <small>Saved with each scan, so you can tell phones apart.</small>
+    </div>
+    <div class="row2">
+      <button class="btn primary" type="submit">Save</button>
+      <button class="btn" type="button" id="closeSettings">Close</button>
+    </div>
+    <a class="muted adminlink" href="admin/">Admin</a>
+  </form>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="backend.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* ---------- storage ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('ss_'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('ss_'+k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+};
+// Connection details come from config.js. Shop settings (name, look, features) come from the
+// /admin page via the database and are cached here. Only the phone's name is per phone.
+const FILE = window.POTATO_CONFIG || {};
+const local = store.get('cfg', {});
+let cfg = {
+  url:  window.PotatoBackend && PotatoBackend.connected ? 'supabase' : '',   // truthy when the database is set up
+  usda: String(FILE.USDA_API_KEY || '').trim(),
+  device: local.device || ''
+};
+const SHOP_DEFAULT = {
+  appName:'Potato Scan', color:String(FILE.ACCENT_COLOR||'#ff8f8a'), theme:'dark', beep:FILE.BEEP!==false,
+  features:{live:true, photo:true, upload:true, typeCode:true, noBarcode:true, expiry:true, stockOut:true,
+            lookup:true, qrLinks:true, ean8:FILE.READ_EAN8===true, deleteScans:true}
+};
+function mergeShop(x){ x=x||{}; return Object.assign({}, SHOP_DEFAULT, x, {features:Object.assign({}, SHOP_DEFAULT.features, x.features||{})}); }
+let shop = mergeShop(store.get('shop', null));
+let shopLogo = store.get('shopLogo', String(FILE.LOGO_URL||''));
+const feat = k => shop.features[k]!==false;
+let scans = store.get('scans', []);        // newest first: {id,code,format,delta,expiry,t,status,product,onHand,tc,error}
+let products = store.get('products', {});  // code -> {name,size,link,thumb,photoId,photoPending,noBarcode}
+let dirty = store.get('dirty', []);        // codes whose name/link/photo changed here and must be sent to the database
+let direction = store.get('direction', 'in');
+
+/* ---------- barcode numbers: one canonical form per product ---------- */
+function upcEtoA(e){
+  const ns=e[0], d=e.slice(1,7), ck=e[7], l=d[5];
+  let m;
+  if('012'.includes(l)) m=d.slice(0,2)+l+'0000'+d.slice(2,5);
+  else if(l==='3') m=d.slice(0,3)+'00000'+d.slice(3,5);
+  else if(l==='4') m=d.slice(0,4)+'00000'+d[4];
+  else m=d.slice(0,5)+'0000'+l;
+  return ns+m+ck;
+}
+// 079400523334, 0079400523334 and 00079400523334 are the same product → 079400523334
+function canon(code, format){
+  code=String(code).trim();
+  if(format==='UPC-E' && /^\d{8}$/.test(code)) code=upcEtoA(code);
+  if(/^\d{12,14}$/.test(code)){
+    const s=code.replace(/^0+/,'');
+    return s.length<=12 ? s.padStart(12,'0') : s.padStart(13,'0');
+  }
+  return code;
+}
+const LINK_FORMATS=/^(QR CODE|DATA MATRIX|AZTEC|PDF ?417|MAXICODE|MICRO QR CODE)$/;
+const isLink = r => !!r.is2D || LINK_FORMATS.test(r.format) || /:\/\//.test(r.code) || r.code.length>48;
+const acceptable = r => feat('ean8') || r.format!=='EAN-8';   // partial reads of curved UPCs often look like EAN-8
+const isNoBarcode = code => /^NB-/.test(code);
+
+/* ---------- one-time clean-up of data from earlier versions ---------- */
+(function migrate(){
+  const old=store.get('names',null);
+  if(old){ for(const k in old){ const c=canon(k); if(!products[c]) products[c]={name:old[k].product||'', size:old[k].size||'', link:''}; } try{ localStorage.removeItem('ss_names'); }catch(e){} }
+  scans=scans.filter(s=>!(isLink({code:s.code,format:s.format||''}) && s.status!=='ok'));
+  scans.forEach(s=>{ s.code=canon(s.code,s.format); if(!s.product && products[s.code]) s.product=products[s.code].name; delete s.lookup; delete s.renamePending; });
+  store.set('products',products); store.set('scans',scans);
+})();
+
+/* ---------- libraries (bundled in lib/, CDN as fallback) ---------- */
+function loadScript(urls){
+  return new Promise(res=>{
+    const next=i=>{ if(i>=urls.length) return res(false);
+      const s=document.createElement('script'); s.src=urls[i];
+      s.onload=()=>res(true); s.onerror=()=>{ s.remove(); next(i+1); };
+      document.head.appendChild(s); };
+    next(0);
+  });
+}
+const wasmReady = loadScript(['lib/zxing-wasm-reader.js','https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.6/dist/iife/reader/index.js']).then(ok=>{
+  if(!ok || !window.ZXingWASM) return false;
+  try{
+    ZXingWASM.prepareZXingModule({overrides:{locateFile:(path,prefix)=> path.endsWith('.wasm') ? new URL('lib/'+path, location.href).href : prefix+path}});
+  }catch(e){ return false; }
+  return true;
+});
+const libsReady = Promise.all([
+  wasmReady,
+  loadScript(['lib/zxing.min.js','https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js']),
+  loadScript(['lib/quagga.min.js','https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.8.4/dist/quagga.min.js'])
+]);
+
+/* ---------- decoders ----------
+   1. the phone's built-in reader (Android Chrome: Google's ML barcode model)
+   2. ZXing C++ compiled to WebAssembly (iPhone and others)
+   3. ZXing JavaScript + Quagga2 as last resorts for still photos */
+let native, wasmBroken=false, zx1d=null, zx2d=null;
+async function nativeDetector(){
+  if(native!==undefined) return native;
+  native=null;
+  try{ if('BarcodeDetector' in window){ const f=await BarcodeDetector.getSupportedFormats(); if(f.includes('ean_13')||f.includes('upc_a')) native=new BarcodeDetector({formats:f}); } }catch(e){}
+  return native;
+}
+const fmtName = f => String(f).toUpperCase().replace(/_/g,' ').replace(/^(EAN|UPC) (\d+|[AE])$/,'$1-$2');
+const WASM_FMT={EAN13:'EAN-13',EAN8:'EAN-8',UPCA:'UPC-A',UPCE:'UPC-E',ISBN:'EAN-13',Code128:'CODE 128',Code39:'CODE 39',Code39Std:'CODE 39',Code39Ext:'CODE 39',Code93:'CODE 93',Codabar:'CODABAR',ITF:'ITF',ITF14:'ITF'};
+const WASM_2D=/^(QRCode|MicroQRCode|RMQRCode|DataMatrix|Aztec|PDF417|MaxiCode)$/;
+function split(found){
+  return {product:found.find(r=>!isLink(r) && acceptable(r))||null, link:found.find(isLink)||null};
+}
+async function readNative(c){
+  const d=await nativeDetector(); if(!d) return null;
+  try{ return split((await d.detect(c)).map(r=>({code:r.rawValue, format:fmtName(r.format)}))); }catch(e){ return null; }
+}
+async function readWasm(c, opts){
+  if(wasmBroken || !(await wasmReady)) return null;
+  try{
+    const img=c.getContext('2d').getImageData(0,0,c.width,c.height);
+    const formats=['EAN13','UPCA','UPCE','Code128','Code39','Code93','Codabar','ITF'].concat(feat('ean8')?['EAN8']:[]).concat(opts.link?['QRCode','DataMatrix']:[]);
+    const res=await ZXingWASM.readBarcodes(img,{tryHarder:true, tryRotate:true, tryInvert:false, formats, maxNumberOfSymbols:opts.link?3:1});
+    return split(res.filter(r=>r.isValid!==false && r.text).map(r=>({code:r.text, format:WASM_FMT[r.format]||fmtName(r.format), is2D:WASM_2D.test(r.symbology||r.format)})));
+  }catch(e){ console.warn('WebAssembly reader failed', e); wasmBroken=true; return null; }
+}
+function zxReaders(){
+  if(zx1d || !window.ZXing) return;
+  const F=ZXing.BarcodeFormat, H=ZXing.DecodeHintType;
+  const h1=new Map(); h1.set(H.TRY_HARDER,true);
+  h1.set(H.POSSIBLE_FORMATS,[F.EAN_13,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39,F.CODE_93,F.CODABAR,F.ITF].concat(feat('ean8')?[F.EAN_8]:[]));
+  zx1d=new ZXing.BrowserMultiFormatReader(h1);
+  const h2=new Map(); h2.set(H.TRY_HARDER,true); h2.set(H.POSSIBLE_FORMATS,[F.QR_CODE,F.DATA_MATRIX,F.AZTEC]);
+  zx2d=new ZXing.BrowserMultiFormatReader(h2);
+}
+async function zxTry(reader, c){
+  if(!reader) return null;
+  try{ const res=await reader.decodeFromImageUrl(c.toDataURL('image/jpeg',.92)); return {code:res.getText(), format:fmtName(ZXing.BarcodeFormat[res.getBarcodeFormat()])}; }
+  catch(e){ return null; }
+}
+const QREADERS_ALL=['ean_reader','ean_8_reader','upc_reader','upc_e_reader','code_128_reader','code_39_reader','code_93_reader','codabar_reader','i2of5_reader'];
+const QFMT={ean_13:'EAN-13',ean_8:'EAN-8',upc_a:'UPC-A',upc_e:'UPC-E',code_128:'CODE 128',code_39:'CODE 39',code_93:'CODE 93',codabar:'CODABAR',i2of5:'ITF'};
+function quaggaDecode(c, size){
+  if(!window.Quagga) return Promise.resolve(null);
+  return new Promise(res=>{
+    try{
+      Quagga.decodeSingle({src:c.toDataURL('image/jpeg',.92), numOfWorkers:0, locate:true, inputStream:{size},
+        locator:{patchSize:'medium', halfSample:true}, decoder:{readers:QREADERS_ALL.filter(x=>feat('ean8')||x!=='ean_8_reader')}},
+        r=>res(r && r.codeResult && r.codeResult.code ? {code:r.codeResult.code, format:QFMT[r.codeResult.format]||fmtName(r.codeResult.format)} : null));
+    }catch(e){ res(null); }
+  });
+}
+function flatCanvas(src, maxSide, rotate){
+  const sw=src.videoWidth||src.width, sh=src.videoHeight||src.height;
+  const s=Math.min(1, maxSide/Math.max(sw,sh)), w=Math.round(sw*s), h=Math.round(sh*s);
+  const c=document.createElement('canvas'); c.width=rotate?h:w; c.height=rotate?w:h;
+  const x=c.getContext('2d',{willReadFrequently:true}); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height);
+  if(rotate){ x.translate(h,0); x.rotate(Math.PI/2); }
+  x.drawImage(src,0,0,w,h); return c;
+}
+// Thorough decode for still photos
+async function decodeStill(src){
+  await libsReady; zxReaders();
+  const big=flatCanvas(src,2000,false);
+  let r=(await readNative(big)) || (await readWasm(big,{link:true})) || {product:null, link:null};
+  let {product, link}=r;
+  if(!product){
+    outer: for(const rot of [false,true]) for(const size of [1600,1000,640]){
+      const p=await zxTry(zx1d, flatCanvas(src,size,rot)); if(p && acceptable(p)){ product=p; break outer; }
+    }
+  }
+  if(!product){ for(const size of [800,1280]){ const p=await quaggaDecode(big,size); if(p && acceptable(p)){ product=p; break; } } }
+  if(!link) link=await zxTry(zx2d, flatCanvas(src,1400,false));
+  return {product, link};
+}
+// Fast decode for live frames
+let frameN=0;
+async function decodeFrame(video, wantLink){
+  const c=flatCanvas(video,1280,false);
+  if(await nativeDetector()) return (await readNative(c)) || {product:null,link:null};
+  const w=await readWasm(c,{link:wantLink});
+  if(w) return w;
+  zxReaders(); frameN++;
+  return {product: await zxTry(zx1d,c), link: wantLink && frameN%2===0 ? await zxTry(zx2d,c) : null};
+}
+
+/* ---------- Walmart / Sam's receipt barcode → TC number (port of Ivan Kirk's formula) ---------- */
+const CODE39='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/%+';
+const WM_BASE=770703657979556619143070n;
+function walmartTC(barcode){
+  if(!/^[0-9A-Z\-. $\/%+]{16}$/.test(barcode)) return null;
+  let n=0n; for(const ch of barcode) n=n*43n+BigInt(CODE39.indexOf(ch));
+  n-=WM_BASE; if(n<0n) return null;
+  const digits=Number(n/10n**24n)-31;
+  const raw=(n%10n**24n).toString();
+  if(digits<raw.length || digits>24 || digits<10) return null;
+  return raw.padStart(digits,'0');
+}
+
+/* ---------- product names from public databases (first scan of a product only) ---------- */
+function withTimeout(url, ms){
+  const ac=new AbortController(); const t=setTimeout(()=>ac.abort(),ms);
+  return fetch(url,{signal:ac.signal}).finally(()=>clearTimeout(t));
+}
+const titleCase = t => t.toLowerCase().replace(/\b([a-z])/g, m=>m.toUpperCase());
+async function lookupOFF(code){
+  for(const c of [...new Set([code, code.length===12?'0'+code:code])]){
+    try{
+      const r=await withTimeout('https://world.openfoodfacts.org/api/v2/product/'+c+'.json?fields=product_name,product_name_en,generic_name,brands,quantity',7000);
+      if(!r.ok) continue;
+      const j=await r.json();
+      if(j.status===1 && j.product){
+        const p=j.product, name=p.product_name_en||p.product_name||p.generic_name||'';
+        const brand=String(p.brands||'').split(',')[0].trim();
+        if(name||brand) return {name:[brand,name].filter(Boolean).join(' '), size:p.quantity||''};
+      }
+    }catch(e){}
+  }
+  return null;
+}
+async function lookupUSDA(code){
+  try{
+    const r=await withTimeout('https://api.nal.usda.gov/fdc/v1/foods/search?api_key='+encodeURIComponent(cfg.usda||'DEMO_KEY')+'&dataType=Branded&pageSize=10&query='+encodeURIComponent(code),8000);
+    if(!r.ok) return null;
+    const j=await r.json(), want=code.replace(/^0+/,'');
+    const f=(j.foods||[]).find(x=>String(x.gtinUpc||'').replace(/^0+/,'')===want);
+    if(!f) return null;
+    const brand=f.brandName||f.brandOwner||'';
+    let name=titleCase(f.description||'');
+    if(brand && !name.toLowerCase().includes(brand.toLowerCase())) name=titleCase(brand)+' '+name;
+    return name ? {name, size:f.packageWeight||''} : null;
+  }catch(e){ return null; }
+}
+async function lookupUPCitemdb(code){
+  try{
+    const r=await withTimeout('https://api.upcitemdb.com/prod/trial/lookup?upc='+encodeURIComponent(code),7000);
+    if(!r.ok) return null;
+    const it=((await r.json()).items||[])[0];
+    return it && it.title ? {name:it.title, size:it.size||''} : null;
+  }catch(e){ return null; }
+}
+async function lookupOnline(code){
+  if(!/^\d{8,14}$/.test(code)) return null;
+  return (await lookupOFF(code)) || (await lookupUSDA(code)) || (await lookupUPCitemdb(code));
+}
+function saveProduct(code, patch, markDirty){
+  products[code]=Object.assign({name:'',size:'',link:''}, products[code], patch);
+  if(!store.set('products',products) && products[code].photoPending){
+    // phone storage full: keep the small thumbnail, drop the full photo
+    delete products[code].photoPending; store.set('products',products); toast('Phone storage is full. Photo not saved.');
+  }
+  if(markDirty && !dirty.includes(code)){ dirty.push(code); store.set('dirty',dirty); }
+}
+const photoSrc = p => (p && p.thumb) || '';
+
+/* ---------- images ---------- */
+async function fileToImage(file){
+  if(window.createImageBitmap){ try{ return await createImageBitmap(file); }catch(e){} }
+  const url=await new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=rej; fr.readAsDataURL(file); });
+  return await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; });
+}
+function jpeg(src, maxSide, q){ return flatCanvas(src,maxSide,false).toDataURL('image/jpeg',q); }
+
+/* ---------- feedback: flash, vibrate, beep ---------- */
+let audio=null;
+function unlockAudio(){ try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); if(audio.state==='suspended') audio.resume(); }catch(e){} }
+function beep(){
+  if(!shop.beep || !audio) return;
+  try{
+    const o=audio.createOscillator(), g=audio.createGain();
+    o.type='square'; o.frequency.value=1760; g.gain.value=0.06;
+    o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime+0.09);
+  }catch(e){}
+}
+let toastT;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2800); }
+function flash(){ const f=$('flash'); f.classList.add('on'); requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('on'))); if(navigator.vibrate) try{navigator.vibrate(60);}catch(e){} }
+function showImage(src){
+  const p=$('preview'); p.width=src.videoWidth||src.width; p.height=src.videoHeight||src.height;
+  const x=p.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,p.width,p.height); x.drawImage(src,0,0);
+  p.hidden=false; $('idle').hidden=true;
+}
+
+/* ---------- rendering ---------- */
+const nameOf = code => (products[code] && products[code].name) || '';
+const fmtDate = d => { if(!d) return ''; const [y,m,dd]=d.split('-'); return new Date(+y,+m-1,+dd).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}); };
+function syncLabel(s){
+  return s.status==='ok' ? ['ok','Saved'] : s.status==='error' ? ['bad', s.error||'Failed'] : !cfg.url ? ['wait','Saved on phone'] : ['wait','Sending…'];
+}
+function renderLast(){
+  const s=scans[0];
+  $('lastEmpty').hidden=!!s; $('lastBody').hidden=!s; if(!s) return;
+  const nm=$('lName'), name=nameOf(s.code)||s.product;
+  nm.textContent = name || 'No name · tap to add';
+  nm.classList.toggle('unknown', !name);
+  const size=(products[s.code]||{}).size;
+  if(size) nm.appendChild(Object.assign(document.createElement('span'),{className:'size',textContent:' · '+size}));
+  $('lCode').textContent = isNoBarcode(s.code) ? 'No barcode · '+s.code : s.code;
+  $('lTc').hidden=!s.tc; $('lTcVal').textContent=s.tc||'';
+  const d=$('lDelta'); d.className='pill '+(s.delta>0?'in':'out'); d.textContent=(s.delta>0?'+':'')+s.delta;
+  $('lFmt').textContent=s.format;
+  $('lExp').hidden=!s.expiry; $('lExp').textContent='Exp '+fmtDate(s.expiry);
+  const [k,txt]=syncLabel(s); const y=$('lSync'); y.className='pill '+k; y.textContent=txt;
+  const o=$('lOnHand'); o.hidden=s.onHand==null; o.textContent='On hand '+s.onHand;
+}
+function renderRecent(){
+  const ol=$('recent'); ol.innerHTML='';
+  if(!scans.length){ const li=document.createElement('li'); li.style.display='block'; li.className='muted'; li.textContent='No scans yet.'; ol.appendChild(li); }
+  scans.slice(0,40).forEach(s=>{
+    const li=document.createElement('li');
+    const p=products[s.code], src=photoSrc(p);
+    let lead;
+    if(src){ lead=document.createElement('img'); lead.className='thumb'; lead.src=src; lead.alt=''; }
+    else { lead=document.createElement('span'); lead.className='d '+(s.delta>0?'in':'out'); lead.textContent=(s.delta>0?'+':'')+s.delta; }
+    const n=document.createElement('span'); n.className='n';
+    n.textContent=(src?(s.delta>0?'+':'')+s.delta+' · ':'')+(nameOf(s.code)||s.product||'No name');
+    const c=document.createElement('span'); c.className='c';
+    c.textContent=(isNoBarcode(s.code)?'No barcode':s.code)+(s.expiry?' · exp '+fmtDate(s.expiry):'')+(s.tc?' · TC '+s.tc:'')+' · '+new Date(s.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    const st=document.createElement('span'); const [k,txt]=syncLabel(s); st.className='pill s '+k; st.textContent=k==='ok'?'Saved':k==='bad'?'Failed':'Pending'; st.title=txt;
+    li.append(lead,n,st,c);
+    if(s.status!=='ok' && feat('deleteScans')){
+      const x=document.createElement('button'); x.className='x'; x.type='button'; x.textContent='×'; x.setAttribute('aria-label','Delete this scan');
+      x.onclick=ev=>{ ev.stopPropagation(); deleteScan(s.id); };
+      li.appendChild(x);
+    }
+    li.onclick=()=>openConfirm({code:s.code, format:s.format});
+    ol.appendChild(li);
+  });
+  $('retryBtn').hidden=!scans.some(s=>s.status!=='ok') || !cfg.url;
+}
+function deleteScan(id){
+  const s=scans.find(x=>x.id===id); if(!s) return;
+  scans=scans.filter(x=>x.id!==id);
+  // a misread number that never reached the database: forget its product too
+  if(!scans.some(x=>x.code===s.code) && !(products[s.code]||{}).photoId){
+    delete products[s.code]; dirty=dirty.filter(c=>c!==s.code); store.set('products',products); store.set('dirty',dirty);
+  }
+  store.set('scans',scans); render(); toast('Scan deleted');
+}
+function renderConn(){
+  const pending=scans.filter(s=>s.status!=='ok').length;
+  const dot=$('connDot'), t=$('connText'), count=Object.keys(products).length;
+  const known=count ? ' · '+count+' product'+(count===1?'':'s')+' saved' : '';
+  if(!cfg.url){ dot.className='dot warn'; t.textContent='Not connected · saved on this phone'+known; }
+  else if(pending){ dot.className='dot warn'; t.textContent=pending+' waiting to sync'+known; }
+  else { dot.className='dot ok'; t.textContent='Connected'+known; }
+}
+function render(){ renderLast(); renderRecent(); renderConn(); }
+$('lName').onclick=()=>{ const s=scans[0]; if(s) openConfirm({code:s.code, format:s.format}); };
+
+/* ---------- add-to-stock card: name, quantity, optional expiry ---------- */
+let pending=null;   // {code, format, tc, link, size, photo, thumb, nameTouched, isNew}
+function setDir(d){
+  direction=d; store.set('direction',d);
+  $('cfIn').setAttribute('aria-pressed',d==='in'); $('cfOut').setAttribute('aria-pressed',d==='out');
+  updateAddLabel();
+}
+function cfQty(){ const v=parseInt($('cfQty').value,10); return v>0?v:1; }
+function updateAddLabel(){
+  const q=cfQty(), b=$('cfAdd');
+  b.textContent = direction==='in' ? 'Add '+q+' to stock' : 'Remove '+q+' from stock';
+  b.disabled = !!(pending && isNoBarcode(pending.code) && !$('cfName').value.trim());   // no barcode → the name is how you find it again
+}
+function setLink(url){
+  if(!pending) return;
+  pending.link=url||'';
+  $('cfLinkRow').hidden=!pending.link;
+  $('cfLink').textContent=pending.link; $('cfLink').href=/^https?:\/\//i.test(pending.link)?pending.link:'#';
+}
+function setExpiry(v){ $('cfExp').value=v||''; }
+// Size / volume: shown as text with an Edit button; online lookups get it wrong sometimes (15 oz for a 1.5 oz packet)
+function showSize(v, editing){
+  if(!pending) return;
+  pending.size=v||'';
+  $('cfSize').value=pending.size;
+  $('cfSizeText').textContent=pending.size||'Not found';
+  $('cfSizeText').className=pending.size?'':'none';
+  $('cfSizeText').hidden=!!editing; $('cfSize').hidden=!editing; $('cfUnits').hidden=!editing;
+  $('cfSizeEdit').textContent=editing?'Done':(pending.size?'Edit':'Add');
+}
+function editSize(){
+  showSize(pending.size, true);
+  setTimeout(()=>{ $('cfSize').focus(); $('cfSize').select(); },30);
+}
+$('cfSizeEdit').onclick=()=>{ if(!pending) return; if($('cfSize').hidden) editSize(); else { pending.sizeTouched=true; showSize($('cfSize').value.trim(), false); } };
+$('cfSize').oninput=()=>{ if(pending){ pending.sizeTouched=true; pending.size=$('cfSize').value.trim(); } };
+$('cfSize').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('cfSizeEdit').click(); } };
+$('cfUnits').onclick=e=>{
+  const u=e.target.dataset && e.target.dataset.u; if(!u || !pending) return;
+  const m=$('cfSize').value.match(/\d+(?:[.,]\d+)?/);
+  $('cfSize').value=(m?m[0].replace(',','.'):'')+' '+u; pending.sizeTouched=true; pending.size=$('cfSize').value.trim();
+  $('cfSize').focus(); const n=m?m[0].length:0; $('cfSize').setSelectionRange(0,n);
+};
+async function openConfirm(r){
+  const code=canon(r.code, r.format);
+  const p=products[code];
+  pending={code, format:r.format||(isNoBarcode(code)?'NO BARCODE':'MANUAL'), tc:walmartTC(code), link:(p&&p.link)||'', nameTouched:false,
+           photo:r.photo||null, thumb:r.thumb||null, size:(p&&p.size)||'', sizeTouched:false};
+  showSize(pending.size, false);
+  $('cfCode').textContent=isNoBarcode(code) ? 'No barcode' : code; $('cfFmt').textContent=pending.format;
+  $('cfTc').hidden=!pending.tc; $('cfTcVal').textContent=pending.tc||'';
+  $('cfName').value=(p&&p.name)||'';
+  $('cfQty').value=1; setExpiry(''); setDir(feat('stockOut') ? direction : 'in');
+  setLink(r.link ? r.link.code : pending.link);
+  const src=pending.thumb || photoSrc(p);
+  $('cfPhoto').hidden=!src; if(src) $('cfPhoto').src=src;
+  $('cfTip').hidden=!stream || isNoBarcode(code) || !feat('qrLinks');
+  const st=$('cfStatus');
+  $('confirm').hidden=false;
+  updateAddLabel();
+  if(p && p.name){
+    st.className='pill ok'; st.textContent='Saved product';
+    $('cfHint').textContent='Check the size, then enter quantity and expiry date.';
+    setTimeout(()=>{ $('cfQty').focus(); $('cfQty').select(); },50);
+  } else if(isNoBarcode(code)){
+    st.className='pill wait'; st.textContent='New product';
+    $('cfHint').textContent='Enter a name for this item.';
+    setTimeout(()=>$('cfName').focus(),50);
+  } else {
+    st.className='pill wait'; st.textContent='New product';
+    $('cfHint').textContent=/^\d{8,14}$/.test(code) ? 'Searching for name…' : 'Enter product name.';
+    const mine=pending;
+    const hit=feat('lookup') ? await lookupOnline(code) : null;
+    if(pending!==mine) return;
+    if(hit && !mine.nameTouched && !$('cfName').value){ $('cfName').value=hit.name; $('cfHint').textContent='Name found. Check the size before saving.'; }
+    if(hit && hit.size && !mine.sizeTouched) showSize(hit.size, !$('cfSize').hidden);
+    else if(!hit) $('cfHint').textContent='Name not found. Please type it.';
+    updateAddLabel();
+    if(!$('cfName').value) $('cfName').focus();
+  }
+}
+function closeConfirm(){ $('confirm').hidden=true; if(pending){ lastCode=pending.code; lastAt=Date.now(); } pending=null; setFrame(''); }
+$('cfName').oninput=()=>{ if(pending) pending.nameTouched=true; updateAddLabel(); };
+$('cfIn').onclick=()=>setDir('in');
+$('cfOut').onclick=()=>setDir('out');
+$('cfMinus').onclick=()=>{ $('cfQty').value=Math.max(1,cfQty()-1); updateAddLabel(); };
+$('cfPlus').onclick=()=>{ $('cfQty').value=cfQty()+1; updateAddLabel(); };
+$('cfQty').oninput=updateAddLabel;
+$('cfLinkRemove').onclick=()=>setLink('');
+$('cfExpClear').onclick=()=>setExpiry('');
+$('cfExpChips').onclick=e=>{
+  const m=e.target.dataset && e.target.dataset.m; if(!m) return;
+  const d=new Date(); d.setMonth(d.getMonth()+Number(m));
+  setExpiry(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));
+};
+$('cfCancel').onclick=closeConfirm;
+$('confirm').onclick=e=>{ if(e.target.id==='confirm') closeConfirm(); };
+$('confirmForm').onsubmit=e=>{
+  e.preventDefault(); if(!pending || $('cfAdd').disabled) return;
+  const code=pending.code, name=$('cfName').value.trim(), old=products[code]||{};
+  const size=(!$('cfSize').hidden ? $('cfSize').value : pending.size || '').trim();
+  const patch={name, size:size||old.size||'', link:pending.link};
+  if(pending.photo){ patch.photoPending=pending.photo; patch.thumb=pending.thumb; patch.noBarcode=isNoBarcode(code); }
+  const sizeChanged = !!size && size!==(old.size||'');   // a corrected size is sent to the database and to every phone
+  const changed = name!==(old.name||'') || pending.link!==(old.link||'') || !!pending.photo || sizeChanged;
+  saveProduct(code, patch, changed && (!!old.name || !!pending.photo || sizeChanged));
+  record({code, format:pending.format, tc:pending.tc, delta:(direction==='in'||!feat('stockOut')?1:-1)*cfQty(), expiry:feat('expiry')?($('cfExp').value||''):''});
+  closeConfirm();
+};
+
+/* ---------- record + sync ---------- */
+function record(r){
+  const p=products[r.code]||{};
+  const s={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), code:r.code, format:r.format,
+    delta:r.delta, expiry:r.expiry||'', t:Date.now(), status:'pending', tc:r.tc||null, product:p.name||''};
+  scans.unshift(s); scans=scans.slice(0,200); store.set('scans',scans);
+  render(); sync();
+  toast((s.delta>0?'Added ':'Removed ')+Math.abs(s.delta)+' × '+(p.name||s.code)+(s.expiry?' · exp '+fmtDate(s.expiry):''));
+}
+let syncing=false;
+const post = body => PotatoBackend.post(body);
+function photoDone(code, j){
+  if(j && j.photoId){ const p=products[code]; if(p){ p.photoId=j.photoId; delete p.photoPending; store.set('products',products); } }
+}
+async function sync(){
+  if(syncing || !cfg.url) return; syncing=true;
+  try{
+    const queue=scans.filter(s=>s.status!=='ok').reverse(); // oldest first
+    for(const s of queue){
+      const p=products[s.code]||{};
+      try{
+        const j=await post({action:'scan', id:s.id, code:s.code, format:s.format, delta:s.delta, expiry:s.expiry||'',
+          name:p.name||s.product||'', size:p.size||'', link:p.link||'', photo:p.photoPending||'', thumb:p.thumb||'',
+          tc:s.tc||'', device:cfg.device||'', scannedAt:new Date(s.t).toISOString()});
+        if(j.ok){ s.status='ok'; s.onHand=j.onHand; s.error=''; photoDone(s.code,j); if(j.product && !p.name) saveProduct(s.code,{name:j.product}); }
+        else { s.status='error'; s.error=j.error||'Not saved'; }
+      }catch(e){ store.set('scans',scans); render(); return; } // offline: keep queued
+      store.set('scans',scans); render();
+    }
+    for(const code of dirty.slice()){
+      const p=products[code]; if(!p){ dirty=dirty.filter(c=>c!==code); continue; }
+      try{
+        const j=await post({action:'product', code, name:p.name||'', size:p.size||'', link:p.link||'', photo:p.photoPending||'', thumb:p.thumb||''});
+        if(j.ok){ photoDone(code,j); dirty=dirty.filter(c=>c!==code); }
+      }catch(e){ break; }
+    }
+    store.set('dirty',dirty); render();
+  } finally { syncing=false; }
+}
+// The products table in Supabase is the shared product database
+async function pullCatalog(){
+  if(!cfg.url) return;
+  try{
+    const j=await post({action:'catalog'});
+    if(!j.ok || !Array.isArray(j.items)) return;
+    j.items.forEach(it=>{
+      const code=canon(it.code); if(!code || dirty.includes(code)) return;
+      const cur=products[code]||{};
+      products[code]=Object.assign({}, cur, {name:it.name||cur.name||'', size:it.size||cur.size||'', link:it.link||cur.link||'', thumb:it.thumb||cur.thumb||'', noBarcode:isNoBarcode(code)});
+    });
+    store.set('products',products); render();
+  }catch(e){}
+}
+$('retryBtn').onclick=()=>{ scans.forEach(s=>{ if(s.status==='error') s.status='pending'; }); render(); sync(); };
+window.addEventListener('online', sync);
+setInterval(sync, 30000);
+
+/* ---------- single photo / upload (fallback for slow cameras) ---------- */
+let lastPhoto=null;
+async function handleFile(file){
+  if(!file) return;
+  stopLive(); $('failBar').hidden=true;
+  const badge=$('badge'); badge.hidden=false; badge.textContent='Reading barcode…'; $('beam').hidden=false;
+  try{
+    const img=await fileToImage(file); showImage(img); lastPhoto=img;
+    const {product, link}=await decodeStill(img);
+    if(product){ badge.textContent='Read '+canon(product.code,product.format); flash(); beep(); openConfirm({code:product.code, format:product.format, link}); }
+    else if(link && pending && feat('qrLinks')){ setLink(link.code); badge.textContent='QR link saved to this product'; }
+    else { badge.textContent=link?'Only a QR code found':'No barcode found'; $('failBar').hidden=false; }
+  }catch(e){ badge.textContent='Can’t open image'; toast('Can’t open this image. Try a JPG or PNG.'); }
+  finally{ $('beam').hidden=true; }
+}
+$('photoBtn').onclick=()=>{ unlockAudio(); $('fileCapture').click(); };
+$('uploadBtn').onclick=()=>$('fileUpload').click();
+$('fileCapture').onchange=e=>{ handleFile(e.target.files[0]); e.target.value=''; };
+$('fileUpload').onchange=e=>{ handleFile(e.target.files[0]); e.target.value=''; };
+$('failRetry').onclick=()=>{ $('failBar').hidden=true; $('fileCapture').click(); };
+$('failManual').onclick=()=>{ $('failBar').hidden=true; if(lastPhoto) newNoBarcode(lastPhoto); };
+window.addEventListener('paste',e=>{ const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/')); if(it){ e.preventDefault(); handleFile(it.getAsFile()); } });
+
+/* ---------- type a barcode ---------- */
+$('typeBtn').onclick=()=>{ const f=$('manualForm'); f.hidden=!f.hidden; $('typeBtn').classList.toggle('on',!f.hidden); if(!f.hidden) $('manualCode').focus(); };
+$('manualForm').onsubmit=e=>{ e.preventDefault(); const v=$('manualCode').value.trim().toUpperCase(); if(!v) return; openConfirm({code:v,format:'MANUAL'}); $('manualCode').value=''; };
+
+/* ---------- products without a barcode: photo + details ---------- */
+function newNoBarcode(img){
+  const code='NB-'+Date.now().toString(36).toUpperCase();
+  closeNb();
+  openConfirm({code, format:'NO BARCODE', photo:jpeg(img,800,.72), thumb:jpeg(img,160,.7)});
+}
+function renderNb(){
+  const q=$('nbSearch').value.trim().toLowerCase(), ol=$('nbList'); ol.innerHTML='';
+  const items=Object.keys(products).filter(c=>isNoBarcode(c) && products[c].name)
+    .filter(c=>!q || products[c].name.toLowerCase().includes(q))
+    .sort((a,b)=>products[a].name.localeCompare(products[b].name));
+  $('nbEmpty').hidden=items.length>0;
+  items.forEach(code=>{
+    const p=products[code], li=document.createElement('li');
+    const img=document.createElement('img'); img.className='thumb'; img.alt=''; const src=photoSrc(p); if(src) img.src=src;
+    const n=document.createElement('span'); n.className='nn'; n.textContent=p.name;
+    const c=document.createElement('span'); c.className='nc'; c.textContent=(p.size?p.size+' · ':'')+code;
+    li.append(img,n,c);
+    li.onclick=()=>{ closeNb(); openConfirm({code, format:'NO BARCODE'}); };
+    ol.appendChild(li);
+  });
+}
+function closeNb(){ $('nbSheet').hidden=true; }
+$('nbBtn').onclick=()=>{ $('nbSearch').value=''; renderNb(); $('nbSheet').hidden=false; };
+$('nbSearch').oninput=renderNb;
+$('nbClose').onclick=closeNb;
+$('nbSheet').onclick=e=>{ if(e.target.id==='nbSheet') closeNb(); };
+$('nbNew').onclick=()=>$('nbCapture').click();
+$('nbCapture').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  try{ newNoBarcode(await fileToImage(f)); }catch(err){ toast('Can’t open this photo.'); }
+};
+
+/* ---------- live scanning (main mode) ---------- */
+let stream=null, loop=null, lastCode='', lastAt=0, cand={code:'',n:0,t:0};
+function setFrame(state){ const f=$('frame'); f.classList.toggle('reading',state==='reading'); f.classList.toggle('got',state==='got'); }
+async function startLive(fromTap){
+  if(fromTap) unlockAudio();
+  $('failBar').hidden=true;
+  try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}}); }
+  catch(e){ if(fromTap) toast('Camera is blocked. Allow it in browser settings, or use Photo.'); return; }
+  const v=$('video'); v.srcObject=stream; v.hidden=false; $('preview').hidden=true; $('idle').hidden=true;
+  await v.play().catch(()=>{});
+  $('frame').hidden=false; $('beam').hidden=false; $('guide').hidden=false; $('badge').hidden=true;
+  $('liveBtn').classList.add('on'); $('liveLabel').textContent='Stop scanning';
+  try{ localStorage.setItem('ss_camOk','1'); }catch(e){}
+  await libsReady;
+  let busy=false;
+  loop=setInterval(async()=>{
+    if(busy||!v.videoWidth||!stream) return; busy=true;
+    try{
+      const open=!!pending;
+      const {product, link}=await decodeFrame(v, open && feat('qrLinks') && !pending.link && !isNoBarcode(pending.code));
+      if(open){
+        if(pending && link && !pending.link && !isNoBarcode(pending.code)){ setLink(link.code); flash(); beep(); toast('QR link saved to this product'); }
+        return;   // the card is open: never start a second product
+      }
+      if(!product || !acceptable(product)) return;
+      const code=canon(product.code, product.format);
+      if(code===lastCode && Date.now()-lastAt<2500) return;
+      // same number in several frames in a row before it counts (short codes need more)
+      const need = code.length>=12 ? 2 : 3;
+      if(cand.code===code && Date.now()-cand.t<1500) cand.n++; else cand={code, n:1, t:0};
+      cand.t=Date.now();
+      if(cand.n<need){ setFrame('reading'); $('guide').textContent='Reading… hold still'; return; }
+      cand={code:'',n:0,t:0};
+      lastCode=code; lastAt=Date.now();
+      setFrame('got'); $('guide').textContent='Hold the barcode inside the box';
+      flash(); beep();
+      openConfirm({code:product.code, format:product.format, link});
+    } finally{ busy=false; }
+  }, 200);
+}
+function stopLive(){
+  clearInterval(loop); loop=null;
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  const v=$('video'); v.srcObject=null; v.hidden=true;
+  $('frame').hidden=true; $('beam').hidden=true; $('guide').hidden=true; setFrame('');
+  $('liveBtn').classList.remove('on'); $('liveLabel').textContent='Start scanning';
+  if($('preview').hidden) $('idle').hidden=false;
+  $('cfTip').hidden=true;
+}
+$('liveBtn').onclick=()=> stream ? stopLive() : startLive(true);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden && stream) stopLive(); });
+
+/* ---------- settings (per phone) ---------- */
+/* ---------- shop settings from /admin: name, logo, color, theme, beep, features ---------- */
+function hexToRgb(h){ const m=/^#?([0-9a-f]{6})$/i.exec(h||''); if(!m) return null; const n=parseInt(m[1],16); return [n>>16&255,n>>8&255,n&255]; }
+function inkFor(hex){ // dark text on light colors, light text on dark colors
+  const c=hexToRgb(hex); if(!c) return '#2b0d0b';
+  const L=c.map(v=>{ v/=255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); });
+  return (0.2126*L[0]+0.7152*L[1]+0.0722*L[2]) > 0.25 ? '#1a1312' : '#ffffff';
+}
+function applyShop(){
+  const root=document.documentElement, color=hexToRgb(shop.color) ? shop.color : SHOP_DEFAULT.color;
+  root.dataset.theme=shop.theme||'dark';
+  root.style.setProperty('--brand', color); root.style.setProperty('--brand-ink', inkFor(color));
+  const name=String(shop.appName||'').trim()||SHOP_DEFAULT.appName;
+  document.title=name; $('appName').textContent=name;
+  requestAnimationFrame(()=>{ const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=getComputedStyle(root).getPropertyValue('--bg').trim(); });
+  const img=$('logo'); img.hidden=!shopLogo; if(shopLogo) img.src=shopLogo;
+  let icon=document.querySelector('link[rel="icon"]');
+  if(shopLogo){ if(!icon){ icon=document.createElement('link'); icon.rel='icon'; document.head.appendChild(icon); } icon.href=shopLogo; } else if(icon) icon.remove();
+  // features
+  $('liveBtn').hidden=!feat('live'); if(!feat('live') && stream) stopLive();
+  $('photoBtn').hidden=!feat('photo'); $('uploadBtn').hidden=!feat('upload');
+  $('typeBtn').hidden=!feat('typeCode'); if(!feat('typeCode')) $('manualForm').hidden=true;
+  $('nbBtn').hidden=!feat('noBarcode'); $('failManual').hidden=!feat('noBarcode');
+  $('cfExpField').hidden=!feat('expiry'); $('cfDir').hidden=!feat('stockOut');
+  $('idle').innerHTML = feat('live') ? 'Tap <b>Start scanning</b> and hold the barcode in the box.' : 'Tap <b>Photo</b> to scan a barcode.';
+  zx1d=null; zx2d=null;   // EAN-8 setting may have changed
+  render();
+}
+async function fetchShop(){
+  if(!cfg.url) return;
+  try{
+    const j=await post({action:'settings'});
+    if(!j.ok) return;
+    shop=mergeShop(j.settings); shopLogo=j.logo||String(FILE.LOGO_URL||'');
+    store.set('shop', j.settings||{}); store.set('shopLogo', shopLogo);
+    applyShop();
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) fetchShop(); });
+
+/* ---------- settings (this phone) ---------- */
+async function openSettings(){
+  $('sDevice').value=cfg.device; $('settings').hidden=false;
+  const m=$('setConn');
+  if(!cfg.url){ m.textContent='Not connected. Scans are saved on this phone.'; return; }
+  m.textContent='Checking connection…';
+  try{ const j=await post({action:'ping'}); m.textContent = j.ok ? 'Connected. Scans are saved online.' : 'Connection failed: '+(j.error||'unknown error'); }
+  catch(e){ m.textContent='Can’t connect right now. Scans will send when the internet is back.'; }
+}
+function closeSettings(){ $('settings').hidden=true; }
+$('openSettings').onclick=openSettings;
+$('closeSettings').onclick=closeSettings;
+$('settings').onclick=e=>{ if(e.target.id==='settings') closeSettings(); };
+$('settingsForm').onsubmit=e=>{
+  e.preventDefault();
+  cfg.device=$('sDevice').value.trim();
+  store.set('cfg',{device:cfg.device});
+  $('settings').hidden=true; toast('Saved'); render();
+};
+
+/* ---------- start ---------- */
+applyShop();
+fetchShop();
+document.addEventListener('pointerdown', unlockAudio, {once:true});
+render();
+if(cfg.url) pullCatalog().then(sync);
+// Open the camera straight away when this phone has already allowed it
+(async()=>{
+  let ok=false;
+  try{ ok=(await navigator.permissions.query({name:'camera'})).state==='granted'; }catch(e){ try{ ok=localStorage.getItem('ss_camOk')==='1'; }catch(_){} }
+  if(ok && feat('live')) startLive(false);
+})();
+window.__ss={canon, upcEtoA, isLink, walmartTC, decodeStill, readWasm, flatCanvas, get scans(){return scans;}, get products(){return products;}};
+})();
+</script>
+</body>
+</html>
